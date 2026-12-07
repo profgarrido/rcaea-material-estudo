@@ -1627,11 +1627,16 @@ export function exportarRelatorio(formato: string): void {
               <p class="s47-p" style="font-size:.84rem;margin-bottom:12px"><strong>Como o código está estruturado?</strong> Clique em um nó.</p>
               <div class="ast-tree" role="group" aria-label="Árvore AST de exec(comando)">
                 <button class="ast-nd root" data-ast="call" aria-pressed="false" tabindex="0">CallExpression</button>
-                <div class="ast-conn">
-                  <div style="flex:1;display:flex;justify-content:center"><div class="ast-vline"></div></div>
-                  <div style="flex:1;display:flex;justify-content:center"><div class="ast-vline"></div></div>
+                <!-- stem do root -->
+                <div style="width:1.5px;height:12px;background:var(--muted);margin:0 auto"></div>
+                <!-- barra H: linha de 25% a 75% + duas hastes de descida alinhadas com centros dos filhos -->
+                <div style="position:relative;width:76%;margin:0 auto;height:14px">
+                  <div style="position:absolute;top:0;left:25%;right:25%;height:1.5px;background:var(--muted)"></div>
+                  <div style="position:absolute;top:0;left:calc(25% - 0.75px);width:1.5px;height:100%;background:var(--muted)"></div>
+                  <div style="position:absolute;top:0;right:calc(25% - 0.75px);width:1.5px;height:100%;background:var(--muted)"></div>
                 </div>
-                <div style="display:flex;width:85%;justify-content:space-between;padding:0 10px;gap:8px">
+                <!-- filhos: space-around alinha centros em 25% e 75% — igual às hastes acima -->
+                <div style="display:flex;width:76%;margin:0 auto;justify-content:space-around;gap:8px">
                   <div style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1">
                     <button class="ast-nd" data-ast="callee" aria-pressed="false" tabindex="0">Callee</button>
                     <div class="ast-vline"></div>
