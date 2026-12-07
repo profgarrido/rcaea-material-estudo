@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -38,201 +38,580 @@
 <!-- ═══════════════════════ WARM-UP 04 ═══════════════════════ -->
 <section class="cena" data-nome="Warm-up" id="warmup">
 <style>
-.wu-provoc{background:var(--sunk);border-left:5px solid var(--orange);border-radius:0 12px 12px 0;padding:22px 26px;margin:0 0 6px}
-.wu-provoc p{margin:0 0 10px;font-size:1.05rem;line-height:1.6;color:var(--ink)}
-.wu-provoc p:last-child{margin:0}
-.wu-provoc strong{color:var(--orange-ink)}
-.wu-caso{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:18px 22px}
-.wu-caso .eyebrow{margin-bottom:6px}
-.wu-caso p{margin:0 0 8px;font-size:.93rem;color:var(--ink-2);line-height:1.6}
-.wu-caso p:last-child{margin:0}
-.wu-caso a{color:var(--orange-ink)}
-.wu-choices{display:grid;gap:10px;margin:16px 0 0}
-.wu-choice{display:block;width:100%;text-align:left;font:inherit;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .14s,background .14s;line-height:1.5}
-.wu-choice:hover,.wu-choice:focus-visible{border-color:var(--orange)}
-.wu-choice[aria-pressed="true"]{border-color:var(--orange);box-shadow:inset 5px 0 0 var(--orange);background:var(--orange-soft)}
-.wu-choice[data-correct="true"][aria-pressed="true"]{border-color:var(--good);box-shadow:inset 5px 0 0 var(--good);background:var(--good-soft)}
-.wu-feedback{border-left:5px solid var(--orange);border-radius:8px;padding:14px 16px;background:var(--sunk);margin-top:14px;line-height:1.6;font-size:.95rem;color:var(--ink)}
-.wu-feedback[hidden]{display:none}
-.wu-fechamento{background:var(--sunk);border-radius:14px;padding:20px 24px}
-.wu-fechamento p{margin:0;font-size:1rem;line-height:1.65;color:var(--ink)}
-.wu-fechamento strong{color:var(--orange-ink)}
-/* Fluxo explorável */
-.taint-flow{display:flex;flex-direction:column;align-items:center;gap:0;margin:14px 0;max-width:420px}
-.tf-step{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:0;cursor:pointer;text-align:left;font:inherit;transition:background .14s,border-color .14s}
-.tf-step:hover,.tf-step:focus-visible{background:var(--sunk);border-color:var(--orange);outline:none}
-.tf-step.active{border-color:var(--orange);background:var(--orange-soft)}
-.tf-step.source{border-color:var(--warn);background:var(--warn-soft)}
-.tf-step.prop{border-color:var(--muted)}
-.tf-step.sink{border-color:var(--bad,#C0392B);background:var(--bad-soft,#FDF0EE)}
-.tf-step-inner{padding:14px 18px}
-.tf-step-label{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-.tf-step-label.lbl-source{color:var(--warn)}
-.tf-step-label.lbl-sink{color:var(--bad,#C0392B)}
-.tf-step-label.lbl-prop{color:var(--muted)}
-.tf-step-name{font-family:var(--f-disp);font-weight:700;font-size:1rem;color:var(--ink)}
-.tf-step-sub{font-size:.83rem;color:var(--ink-2);margin-top:3px}
-.tf-arrow{color:var(--orange);font-size:1.3rem;line-height:1;padding:3px 0}
-.tf-detail{background:var(--sunk);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;font-size:.9rem;line-height:1.6;color:var(--ink)}
-.tf-detail[hidden]{display:none}
-/* Cartões de alteração */
-.change-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
-.change-card{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
-.change-card strong{display:block;font-size:.93rem;margin-bottom:6px}
-.change-card p{font-size:.85rem;color:var(--ink-2);margin:0 0 10px;line-height:1.5}
-.change-card button{font:inherit;background:var(--sunk);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.82rem}
-.change-card button:hover{border-color:var(--orange)}
-.change-answer{font-size:.85rem;line-height:1.5;padding:8px 12px;border-radius:8px;margin-top:8px}
-.change-answer[hidden]{display:none}
-.change-answer.no{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn)}
-.change-answer.yes{background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
-/* IA card */
-.ai-card{background:var(--sunk);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
-.ai-label{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.ai-quote{font-style:italic;font-size:.97rem;color:var(--ink);line-height:1.6;border-left:3px solid var(--line);padding-left:12px;margin:0 0 12px}
+.wu-transition{background:var(--sunk);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:16px 20px;font-size:.95rem;color:var(--ink-2);line-height:1.6;margin-bottom:0}
+.wu-transition strong{color:var(--orange-ink)}
+.wu-inc-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.wu-inc-date{background:var(--sunk);color:var(--muted);font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:20px;border:1px solid var(--line)}
+.wu-inc-cve{background:var(--orange-soft);color:var(--orange-ink);font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:20px;border:1px solid var(--orange);font-family:var(--f-mono)}
+.wu-inc-name{font-family:var(--f-disp);font-size:1.6rem;font-weight:700;color:var(--orange-ink);margin:0 0 10px}
+.wu-inc-desc{font-size:.93rem;line-height:1.65;color:var(--ink-2);margin:0 0 16px}
+.wu-inc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:0 0 14px}
+.wu-inc-card{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.wu-inc-card-label{display:block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.wu-inc-card p{margin:0;font-size:.86rem;color:var(--ink);line-height:1.5}
+.wu-inc-refs{font-size:.82rem;color:var(--muted);margin:0 0 14px}
+.wu-inc-refs a{color:var(--orange-ink)}
+.wu-inc-q{background:var(--sunk);border-radius:10px;padding:14px 18px;margin-top:4px}
+.wu-inc-q p{margin:0 0 8px;font-size:.93rem;line-height:1.6;color:var(--ink)}
+.wu-inc-q p:last-child{margin:0;color:var(--ink-2)}
+.wu-inc-q strong{color:var(--orange-ink)}
+.wu-zones{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:14px 0}
+.wu-zone{border-radius:12px;padding:12px 14px}
+.wu-zone-ext{background:var(--surface);border:1.5px solid var(--line)}
+.wu-zone-app{background:var(--surface);border:2px solid var(--orange)}
+.wu-zone-dep{background:var(--sunk);border:2px dashed var(--muted)}
+.wu-zone-impact{text-align:center;padding:8px 14px;border:1.5px dashed #C0392B;border-radius:10px;background:var(--surface)}
+.wu-zone-label{display:block;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.wu-zone-ext .wu-zone-label{color:var(--muted)}
+.wu-zone-app .wu-zone-label{color:var(--orange-ink)}
+.wu-zone-dep .wu-zone-label{color:var(--muted)}
+.wu-impact-label{font-size:.78rem;color:#C0392B;font-weight:600;display:block}
+.wu-impact-note{font-size:.72rem;color:var(--muted);display:block;margin-top:2px}
+.wu-conn{display:flex;flex-direction:column;align-items:center;padding:3px 0}
+.wu-conn-line{width:2px;height:16px;background:var(--orange)}
+.wu-conn-arr{font-size:1rem;color:var(--orange);line-height:1}
+.wu-conn.dashed .wu-conn-line{background:repeating-linear-gradient(to bottom,var(--muted) 0,var(--muted) 4px,transparent 4px,transparent 8px)}
+.wu-conn.dashed .wu-conn-arr{color:var(--muted)}
+.wu-conn.danger .wu-conn-line{background:repeating-linear-gradient(to bottom,#C0392B 0,#C0392B 4px,transparent 4px,transparent 8px)}
+.wu-conn.danger .wu-conn-arr{color:#C0392B}
+.wu-comp{display:flex;align-items:flex-start;gap:8px;width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .14s,background .14s;margin-bottom:6px;position:relative}
+.wu-comp:last-child{margin-bottom:0}
+.wu-comp:hover,.wu-comp:focus-visible{border-color:var(--orange);outline:none}
+.wu-comp.active{border-color:var(--orange);background:var(--orange-soft);box-shadow:inset 4px 0 0 var(--orange)}
+.wu-comp.sink-comp.active{border-color:#C0392B;background:#FDF0EE;box-shadow:inset 4px 0 0 #C0392B}
+.wu-comp.visited::after{content:'✓';position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--good)}
+.wu-comp-role{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.role-src{background:var(--warn-soft);color:#9B7000}
+.role-prop{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.role-sink{background:#FDF0EE;color:#9B2020}
+.wu-comp-name{font-weight:600;font-size:.88rem;display:block}
+.wu-comp-sub{font-size:.76rem;color:var(--ink-2);display:block;margin-top:1px}
+.wu-inner-arr{text-align:center;font-size:.85rem;color:var(--orange);padding:2px 0}
+.wu-flow-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.wu-flow-ctr{font-size:.82rem;color:var(--muted);min-width:40px;text-align:center}
+.wu-detail{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
+.wu-detail[hidden]{display:none}
+.wu-det-head{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--sunk);border-bottom:1px solid var(--line)}
+.wu-det-role-badge{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:4px}
+.wu-det-name{font-weight:700;font-size:.93rem;color:var(--ink)}
+.wu-det-body{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+pre.wu-code{background:var(--sunk);border-radius:8px;padding:12px 14px;font-family:var(--f-mono);font-size:.79rem;line-height:1.6;margin:0;overflow-x:auto;color:var(--ink)}
+pre.wu-code .jkw{color:#0057ae}
+pre.wu-code .jann{color:#8f4e00}
+pre.wu-code .jcm{color:var(--muted);font-style:italic}
+pre.wu-code .jhl{background:var(--orange-soft);color:var(--orange-ink);border-radius:2px;padding:0 2px}
+pre.wu-code .jstr{color:#1a7a1a}
+pre.wu-code .jchg{background:#D4F5DA;color:#1a7a1a;border-radius:2px;padding:0 2px;text-decoration:underline;text-decoration-style:dashed;text-decoration-color:#1a7a1a}
+html[data-theme=dark] pre.wu-code .jkw{color:#78b0f0}
+html[data-theme=dark] pre.wu-code .jann{color:#f0a060}
+html[data-theme=dark] pre.wu-code .jhl{background:#3a2000;color:#f0c060}
+html[data-theme=dark] pre.wu-code .jstr{color:#78c878}
+html[data-theme=dark] pre.wu-code .jchg{background:#0a2a0a;color:#78c878}
+@media(prefers-color-scheme:dark){
+  pre.wu-code .jkw{color:#78b0f0}
+  pre.wu-code .jann{color:#f0a060}
+  pre.wu-code .jhl{background:#3a2000;color:#f0c060}
+  pre.wu-code .jstr{color:#78c878}
+  pre.wu-code .jchg{background:#0a2a0a;color:#78c878}
+}
+.wu-det-exp{font-size:.9rem;line-height:1.6;color:var(--ink)}
+.wu-det-q-box{background:var(--sunk);border-radius:8px;padding:12px 14px}
+.wu-det-q{margin:0 0 8px;font-size:.88rem;font-weight:600;color:var(--ink)}
+.wu-det-reveal{font:inherit;font-size:.82rem;background:none;border:1.5px solid var(--orange);color:var(--orange-ink);border-radius:6px;padding:5px 12px;cursor:pointer;transition:background .12s}
+.wu-det-reveal:hover{background:var(--orange-soft)}
+.wu-det-ans{font-size:.87rem;line-height:1.6;color:var(--ink-2);border-left:3px solid var(--orange);padding-left:10px;margin-top:8px}
+.wu-det-ans[hidden]{display:none}
+.wu-synth{background:var(--sunk);border-radius:12px;padding:16px 20px;margin-top:12px}
+.wu-synth[hidden]{display:none}
+.wu-synth h4{margin:0 0 10px;font-size:.93rem;color:var(--ink)}
+.wu-synth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-bottom:10px}
+.wu-synth-item{padding:8px 12px;border-radius:8px;border:1.5px solid var(--line)}
+.wu-synth-item dt{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.wu-synth-item dd{margin:0;font-size:.82rem;line-height:1.5;color:var(--ink-2)}
+.wu-synth-item.s-src{border-color:#E8A020;background:var(--warn-soft)}.wu-synth-item.s-src dt{color:#9B7000}
+.wu-synth-item.s-prp{border-color:var(--muted)}.wu-synth-item.s-prp dt{color:var(--muted)}
+.wu-synth-item.s-snk{border-color:#C0392B;background:#FDF0EE}.wu-synth-item.s-snk dt{color:#9B2020}
+.wu-exp{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--surface)}
+.wu-exp-title{font-weight:700;font-size:.93rem;color:var(--ink);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.wu-exp-num{background:var(--sunk);color:var(--muted);font-size:.72rem;font-weight:800;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.wu-exp-codes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:580px){.wu-exp-codes{grid-template-columns:1fr}}
+.wu-exp-code-lbl{display:block;font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.wu-exp-code-lbl.after{color:var(--orange-ink)}
+.wu-exp-q{font-size:.9rem;font-weight:600;color:var(--ink);margin:0 0 10px}
+.wu-exp-choices{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.wu-exp-opt{background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 13px;cursor:pointer;text-align:left;font:inherit;font-size:.86rem;color:var(--ink);line-height:1.5;transition:border-color .12s,background .12s;width:100%}
+.wu-exp-opt:hover,.wu-exp-opt:focus-visible{border-color:var(--orange);background:var(--orange-soft);outline:none}
+.wu-exp-opt[aria-pressed=true]{border-color:var(--orange);background:var(--orange-soft);box-shadow:inset 3px 0 0 var(--orange)}
+.wu-exp-opt:disabled{opacity:.6;cursor:default}
+.wu-exp-btn{font:inherit;font-size:.84rem;padding:7px 16px;border-radius:8px;cursor:pointer;border:1.5px solid var(--line);background:var(--sunk);color:var(--ink)}
+.wu-exp-btn:not(:disabled):hover{border-color:var(--orange);color:var(--orange-ink)}
+.wu-exp-btn:disabled{opacity:.45;cursor:default}
+.wu-exp-fb{margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--sunk);border-left:4px solid var(--orange);font-size:.88rem;line-height:1.6;color:var(--ink)}
+.wu-exp-fb[hidden]{display:none}
+.wu-exp-fb.ok{border-left-color:var(--good)}
+.wu-exp-fb.no{border-left-color:var(--warn)}
+.wu-exp-synth{margin-top:8px;font-size:.85rem;color:var(--ink-2);font-style:italic}
+.wu-exp-synth[hidden]{display:none}
+.wu-exp-tbl-wrap[hidden]{display:none}
+.wu-exp-final{background:var(--sunk);border-left:5px solid var(--orange);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:14px;font-size:.93rem;line-height:1.6;color:var(--ink)}
+.wu-exp-final[hidden]{display:none}
+.wu-exp-final strong{color:var(--orange-ink)}
+.wu-ai-stage[hidden]{display:none}
+.wu-ai-code-note{background:var(--warn-soft);border:1px solid var(--warn);border-radius:8px;padding:10px 13px;font-size:.84rem;color:var(--ink);margin-top:10px;display:flex;align-items:center;gap:8px}
+.wu-ai-code-note::before{content:'⚠';flex-shrink:0;color:#9B7000}
+.wu-ai-parecer{background:var(--sunk);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.wu-ai-plbl{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.wu-ai-parecer blockquote{margin:0;font-style:italic;font-size:.93rem;color:var(--ink);line-height:1.6;border-left:3px solid var(--line);padding-left:12px}
+.wu-ai-olbl{font-size:.88rem;font-weight:600;color:var(--ink);margin:0 0 10px}
+.wu-ai-opt{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 15px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);line-height:1.5;transition:border-color .12s,background .12s;width:100%;margin-bottom:8px}
+.wu-ai-opt:hover,.wu-ai-opt:focus-visible{border-color:var(--orange);background:var(--orange-soft);outline:none}
+.wu-ai-opt[aria-pressed=true]{border-color:var(--orange);background:var(--orange-soft);box-shadow:inset 4px 0 0 var(--orange)}
+.wu-ai-opt:disabled{opacity:.6;cursor:default}
+.wu-ai-opt strong{display:block;font-weight:700;margin-bottom:3px}
+.wu-ai-fb{padding:12px 14px;border-radius:8px;border-left:4px solid var(--orange);background:var(--sunk);font-size:.88rem;line-height:1.6;color:var(--ink);margin-bottom:8px}
+.wu-ai-fb[hidden]{display:none}
+.wu-ai-fb.ok{border-left-color:var(--good)}
+.wu-ai-parecer-rev{background:var(--good-soft);border:1.5px solid var(--good);border-radius:12px;padding:14px 18px;margin-top:14px}
+.wu-ai-parecer-rev[hidden]{display:none}
+.wu-ai-parecer-rev .wu-ai-plbl{color:var(--good)}
+.wu-ai-parecer-rev blockquote{border-left-color:var(--good)}
+.wu-ai-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wu-ai-cmp[hidden]{display:none}
+@media(max-width:560px){.wu-ai-cmp{grid-template-columns:1fr}}
+.wu-ai-col{border-radius:10px;padding:12px 14px}
+.wu-ai-col.bad{background:var(--warn-soft);border:1.5px solid var(--warn)}
+.wu-ai-col.good{background:var(--good-soft);border:1.5px solid var(--good)}
+.wu-ai-col dt{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.wu-ai-col.bad dt{color:#9B7000}
+.wu-ai-col.good dt{color:var(--good)}
+.wu-ai-col dd{margin:0;font-size:.84rem;color:var(--ink);line-height:1.55;padding:.2rem 0;border-top:1px solid rgba(0,0,0,.07)}
+.wu-ai-col dd:first-of-type{border-top:none}
+.wu-fechamento2{background:var(--sunk);border-radius:14px;padding:20px 24px}
+.wu-fechamento2 h3{margin:0 0 12px;font-size:.97rem;color:var(--ink)}
+.wu-fech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-bottom:12px}
+.wu-fech-item2{padding:10px 12px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px}
+.wu-fech-item2 dt{font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:4px}
+.wu-fech-item2 dd{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.5}
+.wu-fech-q2{background:var(--surface);border:1.5px dashed var(--orange);border-radius:10px;padding:12px 16px;font-size:.93rem;color:var(--ink);line-height:1.6}
+.wu-fech-q2 strong{color:var(--orange-ink)}
 </style>
   <div class="wrap pilha">
     <div>
       <p class="eyebrow">Warm-up · 15 minutos</p>
       <h2>Uma entrada inofensiva pode se tornar perigosa?</h2>
     </div>
+    <p style="font-size:.97rem;line-height:1.65;color:var(--ink-2)">Imagine uma aplicação que recebe uma requisição HTTP e registra informações sobre ela para facilitar o monitoramento. Até aqui, nada parece especialmente perigoso. Mas o que aconteceria se a biblioteca responsável pelo registro interpretasse parte do conteúdo como uma instrução? Em 2021, um incidente mostrou por que essa pergunta merece atenção.</p>
 
-    <div class="wu-caso">
-      <p class="eyebrow">Referência histórica · Log4Shell, CVE-2021-44228</p>
-      <p>Em dezembro de 2021, a vulnerabilidade Log4Shell demonstrou que conteúdo controlado por atacantes podia provocar comportamento perigoso em versões afetadas do Apache Log4j, via mecanismo de logging combinado com funcionalidades JNDI.</p>
-      <p><a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228" target="_blank" rel="noopener">NIST/NVD · CVE-2021-44228</a></p>
-    </div>
-
-    <div class="wu-provoc">
-      <p>Um desenvolvedor recebe um texto enviado pelo usuário e apenas registra essa informação no log da aplicação.</p>
-      <p><strong>Como uma operação aparentemente simples pode se transformar em um problema de segurança?</strong></p>
-    </div>
-
-    <!-- Interação 1: Fluxo explorável -->
+    <!-- ════ 1. INCIDENTE ════ -->
     <div class="cartao">
-      <p class="eyebrow">Rastreie o caminho dos dados</p>
-      <p style="margin:0 0 14px;font-size:.93rem;color:var(--ink-2)">Clique em cada bloco para identificar seu papel no fluxo: <strong>source</strong>, <strong>propagação</strong> ou <strong>sink</strong>.</p>
-      <div class="taint-flow" id="taint-flow">
-        <button class="tf-step source" data-key="http" tabindex="0">
-          <div class="tf-step-inner">
-            <div class="tf-step-label lbl-source">Source</div>
-            <div class="tf-step-name">Entrada HTTP</div>
-            <div class="tf-step-sub">Cabeçalho controlado pelo cliente</div>
-          </div>
-        </button>
-        <div class="tf-arrow">↓</div>
-        <button class="tf-step prop" data-key="app" tabindex="0">
-          <div class="tf-step-inner">
-            <div class="tf-step-label lbl-prop">Propagação</div>
-            <div class="tf-step-name">Aplicação</div>
-            <div class="tf-step-sub">Encaminha o valor ao mecanismo de logging</div>
-          </div>
-        </button>
-        <div class="tf-arrow">↓</div>
-        <button class="tf-step prop" data-key="lib" tabindex="0">
-          <div class="tf-step-inner">
-            <div class="tf-step-label lbl-prop">Componente</div>
-            <div class="tf-step-name">Biblioteca de logging</div>
-            <div class="tf-step-sub">Pode interpretar conteúdo de forma perigosa</div>
-          </div>
-        </button>
-        <div class="tf-arrow">↓</div>
-        <button class="tf-step sink" data-key="sink" tabindex="0">
-          <div class="tf-step-inner">
-            <div class="tf-step-label lbl-sink">Sink</div>
-            <div class="tf-step-name">Operação sensível</div>
-            <div class="tf-step-sub">Possível impacto no ambiente afetado</div>
-          </div>
-        </button>
+      <p class="eyebrow">1 · Conhecer o incidente · 2 min</p>
+      <div class="wu-inc-badges">
+        <span class="wu-inc-date">Dezembro de 2021</span>
+        <span class="wu-inc-cve">CVE-2021-44228</span>
       </div>
-      <div class="tf-detail" id="tf-detail" hidden></div>
-    </div>
-
-    <!-- Interação 2: O que interrompe o risco? -->
-    <div class="cartao">
-      <p class="eyebrow">O que realmente interrompe o risco?</p>
-      <p style="margin:0 0 14px;font-size:.93rem;color:var(--ink-2)">Para cada alteração hipotética, pense e clique para ver a análise.</p>
-      <div class="change-cards">
-        <div class="change-card">
-          <strong>A entrada passa por outra função intermediária sem mudar de conteúdo</strong>
-          <p>Encaminhar o dado para um wrapper diferente antes do logging.</p>
-          <button onclick="revealChange(this,'no','Mudar a função intermediária <strong>não elimina</strong> a propagação. O dado não-confiável ainda chega ao sink com o mesmo conteúdo.')">O risco desapareceu?</button>
-          <div class="change-answer no" hidden></div>
+      <p class="wu-inc-name">Log4Shell</p>
+      <p class="wu-inc-desc">O Apache Log4j é uma biblioteca utilizada por aplicações Java para registrar informações sobre o funcionamento do sistema. Em 10 de dezembro de 2021, foi divulgada uma vulnerabilidade crítica que afetava versões específicas do Log4j 2. O problema estava relacionado à forma como determinados conteúdos eram processados por funcionalidades de substituição de mensagens e JNDI. Em ambientes vulneráveis, dados controlados externamente podiam desencadear consultas a serviços externos e, dependendo das condições, resultar em execução remota de código.</p>
+      <div class="wu-inc-cards">
+        <div class="wu-inc-card">
+          <span class="wu-inc-card-label">Ponto de entrada</span>
+          <p>Dados controlados por clientes externos podiam entrar via requisições HTTP, incluindo cabeçalhos.</p>
         </div>
-        <div class="change-card">
-          <strong>O projeto usa uma versão da biblioteca não afetada pela vulnerabilidade específica</strong>
-          <p>Atualização confirmada e validada no ambiente relevante.</p>
-          <button onclick="revealChange(this,'yes','Atualizar para uma versão comprovadamente não afetada pode remover a condição específica: <strong>desde que a atualização tenha sido aplicada e confirmada no ambiente correto</strong>.')">A condição continua presente?</button>
-          <div class="change-answer yes" hidden></div>
+        <div class="wu-inc-card">
+          <span class="wu-inc-card-label">Componente afetado</span>
+          <p>Versões vulneráveis do <code>log4j-core</code> podiam processar conteúdos de forma insegura via funcionalidades de lookup e JNDI.</p>
         </div>
-        <div class="change-card">
-          <strong>A variável muda de nome ao ser passada entre funções</strong>
-          <p>Renomear <code>userInput</code> para <code>logEntry</code> antes de usar.</p>
-          <button onclick="revealChange(this,'no','Renomear uma variável <strong>não impede a propagação</strong> do dado não-confiável. O risco acompanha o valor, não o nome.')">O risco desapareceu?</button>
-          <div class="change-answer no" hidden></div>
+        <div class="wu-inc-card">
+          <span class="wu-inc-card-label">Consequência possível</span>
+          <p>Sob condições específicas, o processamento podia provocar interação externa perigosa e até execução remota de código.</p>
         </div>
       </div>
+      <p class="wu-inc-refs">Referências: <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228" target="_blank" rel="noopener">NIST/NVD · CVE-2021-44228</a> · <a href="https://logging.apache.org/security.html" target="_blank" rel="noopener">Apache Log4j Security</a></p>
+      <div class="wu-inc-q">
+        <p><strong>Se o desenvolvedor apenas registrou um texto recebido pela aplicação, em qual parte do sistema deveríamos procurar o problema?</strong></p>
+        <p>Para responder, precisamos acompanhar a informação desde sua entrada no sistema até o componente que pode processá-la de forma perigosa.</p>
+      </div>
     </div>
 
-    <!-- Interação 3: Crítica à IA -->
+    <div class="wu-transition"><strong>Como o dado chegou ao componente vulnerável?</strong> Vamos acompanhar o caminho percorrido pela informação, componente por componente.</div>
+
+    <!-- ════ 2. DIAGRAMA ════ -->
+    <div class="cartao" id="wu-flow">
+      <p class="eyebrow">2 · Rastreie o caminho dos dados · 5 min</p>
+      <h3 style="margin:0 0 6px">Do navegador à biblioteca: onde o comportamento muda?</h3>
+      <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Clique em cada componente para ver o código e sua função no fluxo. Use os botões para avançar em sequência.</p>
+      <div class="wu-zones">
+        <div class="wu-zone wu-zone-ext">
+          <span class="wu-zone-label">Cliente externo</span>
+          <button class="wu-comp" data-ci="0" aria-pressed="false">
+            <span class="wu-comp-role role-src">Source</span>
+            <span><span class="wu-comp-name">Requisição HTTP</span><span class="wu-comp-sub">Cabeçalho User-Agent controlado pelo cliente</span></span>
+          </button>
+        </div>
+        <div class="wu-conn" id="wuc0"><div class="wu-conn-line"></div><div class="wu-conn-arr">▼</div></div>
+        <div class="wu-zone wu-zone-app">
+          <span class="wu-zone-label">Aplicação</span>
+          <button class="wu-comp" data-ci="1" aria-pressed="false">
+            <span class="wu-comp-role role-prop">Propagação</span>
+            <span><span class="wu-comp-name">Controller</span><span class="wu-comp-sub">Extrai e encaminha o cabeçalho</span></span>
+          </button>
+          <div class="wu-inner-arr">↓</div>
+          <button class="wu-comp" data-ci="2" aria-pressed="false">
+            <span class="wu-comp-role role-prop">Propagação</span>
+            <span><span class="wu-comp-name">Service</span><span class="wu-comp-sub">Concatena e encaminha ao logging</span></span>
+          </button>
+          <div class="wu-inner-arr">↓</div>
+          <button class="wu-comp" data-ci="3" aria-pressed="false">
+            <span class="wu-comp-role role-prop">Entrada</span>
+            <span><span class="wu-comp-name">Serviço de logging</span><span class="wu-comp-sub">Encaminha à biblioteca de logging</span></span>
+          </button>
+        </div>
+        <div class="wu-conn dashed" id="wuc1"><div class="wu-conn-line"></div><div class="wu-conn-arr">▼</div></div>
+        <div class="wu-zone wu-zone-dep">
+          <span class="wu-zone-label">Dependência externa</span>
+          <button class="wu-comp sink-comp" data-ci="4" aria-pressed="false">
+            <span class="wu-comp-role role-sink">Sink</span>
+            <span><span class="wu-comp-name">Log4j (versão vulnerável)</span><span class="wu-comp-sub">Processa mensagens; lookup/JNDI no cenário vulnerável</span></span>
+          </button>
+        </div>
+        <div class="wu-conn danger" id="wuc2"><div class="wu-conn-line"></div><div class="wu-conn-arr">▼</div></div>
+        <div class="wu-zone-impact">
+          <span class="wu-impact-label">Possível impacto externo</span>
+          <span class="wu-impact-note">Apenas sob condições vulneráveis (versão e configuração específicas)</span>
+        </div>
+      </div>
+      <div class="wu-flow-nav" role="group" aria-label="Navegação">
+        <button class="btn" id="wu-prev" disabled>&#8592; Anterior</button>
+        <span class="wu-flow-ctr" id="wu-ctr" aria-live="polite">1 de 5</span>
+        <button class="btn prim" id="wu-next">Próximo &#8594;</button>
+        <button class="btn" id="wu-all">Fluxo completo</button>
+      </div>
+      <div class="wu-detail" id="wu-det" hidden>
+        <div class="wu-det-head">
+          <span class="wu-det-role-badge" id="wu-det-role"></span>
+          <span class="wu-det-name" id="wu-det-name"></span>
+        </div>
+        <div class="wu-det-body">
+          <pre class="wu-code" id="wu-det-code" tabindex="0"></pre>
+          <div id="wu-det-exp"></div>
+          <div class="wu-det-q-box">
+            <p class="wu-det-q" id="wu-det-q"></p>
+            <button class="wu-det-reveal" id="wu-det-rev">Ver resposta</button>
+            <div class="wu-det-ans" id="wu-det-ans" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="wu-synth" id="wu-synth" hidden>
+        <h4>Síntese do fluxo</h4>
+        <dl class="wu-synth-grid">
+          <div class="wu-synth-item s-src"><dt>Source</dt><dd>Cabeçalho HTTP controlado pelo cliente</dd></div>
+          <div class="wu-synth-item s-prp"><dt>Propagação</dt><dd>Controller e service encaminham e transformam a informação</dd></div>
+          <div class="wu-synth-item s-snk"><dt>Sink (cenário vulnerável)</dt><dd>Funcionalidade de lookup/JNDI dentro do Log4j</dd></div>
+        </dl>
+        <p style="font-size:.88rem;color:var(--ink-2);margin:0">O conteúdo pode atravessar várias funções sem perder sua origem externa. Para compreender o risco, precisamos acompanhar tanto sua propagação quanto o comportamento da operação que o recebe.</p>
+      </div>
+    </div>
+
+    <div class="wu-transition"><strong>Que alteração realmente interromperia o caminho?</strong> Agora que identificamos o fluxo, vamos experimentar quatro mudanças hipotéticas nesse mesmo código.</div>
+
+    <!-- ════ 3. LAB ════ -->
     <div class="cartao">
-      <p class="eyebrow">Você concorda com a IA?</p>
-      <div class="ai-card">
-        <div class="ai-label">Resposta fictícia de assistente de IA</div>
-        <p class="ai-quote">"O código não possui vulnerabilidade porque os dados são utilizados apenas para gerar logs."</p>
+      <p class="eyebrow">3 · Laboratório de hipóteses · 4 min</p>
+      <h3 style="margin:0 0 6px">O que realmente mudou no fluxo?</h3>
+      <p style="margin:0 0 16px;font-size:.88rem;color:var(--ink-2)">Em cada experimento: observe o antes e o depois, escolha sua interpretação e consulte a análise.</p>
+      <div class="wu-exp" id="exp-a">
+        <p class="wu-exp-title"><span class="wu-exp-num">A</span>Trocar o nome da variável</p>
+        <div class="wu-exp-codes">
+          <div><span class="wu-exp-code-lbl">Antes</span><pre class="wu-code"><span class="jkw">String</span> <span class="jhl">userAgent</span> = request.getHeader(<span class="jstr">"User-Agent"</span>);
+logger.info(<span class="jhl">userAgent</span>);</pre></div>
+          <div><span class="wu-exp-code-lbl after">Depois</span><pre class="wu-code"><span class="jkw">String</span> <span class="jchg">registroSeguro</span> = request.getHeader(<span class="jstr">"User-Agent"</span>);
+logger.info(<span class="jchg">registroSeguro</span>);</pre></div>
+        </div>
+        <p class="wu-exp-q">O novo nome da variável modifica a segurança do conteúdo?</p>
+        <div class="wu-exp-choices" role="group">
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="a" data-v="0">Sim. A variável agora indica que o registro é seguro.</button>
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="a" data-v="1" data-correct>Não. A origem e o destino dos dados continuam os mesmos.</button>
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="a" data-v="2">Depende exclusivamente do nome escolhido.</button>
+        </div>
+        <button class="wu-exp-btn" id="btn-a" disabled>Ver análise</button>
+        <div class="wu-exp-fb" id="fb-a" hidden></div>
+        <p class="wu-exp-synth" id="sy-a" hidden>O nome de uma variável não altera a origem do valor nem sua capacidade de alcançar uma operação sensível.</p>
       </div>
-      <p style="margin:0 0 14px;font-weight:600">Essa conclusão é tecnicamente suficiente?</p>
-      <div class="wu-choices" id="wu-ia-choices">
-        <button class="wu-choice" data-idx="0">Concordo. Dados de log são inofensivos.</button>
-        <button class="wu-choice" data-idx="1" data-correct="true">Discordo. A conclusão é insuficiente.</button>
-        <button class="wu-choice" data-idx="2">Preciso de mais informações antes de decidir.</button>
+      <div class="wu-exp" id="exp-b">
+        <p class="wu-exp-title"><span class="wu-exp-num">B</span>Normalizar o texto com <code>trim()</code></p>
+        <div class="wu-exp-codes">
+          <div><span class="wu-exp-code-lbl">Antes</span><pre class="wu-code">logger.info(<span class="jhl">userAgent</span>);</pre></div>
+          <div><span class="wu-exp-code-lbl after">Depois</span><pre class="wu-code"><span class="jkw">String</span> normalizado = <span class="jhl">userAgent</span>.<span class="jchg">trim()</span>;
+logger.info(normalizado);</pre></div>
+        </div>
+        <p class="wu-exp-q">A chamada <code>trim()</code> é suficiente para eliminar o risco discutido?</p>
+        <div class="wu-exp-choices" role="group">
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="b" data-v="0">Sim. Qualquer transformação torna o valor confiável.</button>
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="b" data-v="1" data-correct>Não. Remover espaços não neutraliza o conteúdo perigoso.</button>
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="b" data-v="2">Sim, desde que a variável tenha um nome adequado.</button>
+        </div>
+        <button class="wu-exp-btn" id="btn-b" disabled>Ver análise</button>
+        <div class="wu-exp-fb" id="fb-b" hidden></div>
+        <p class="wu-exp-synth" id="sy-b" hidden>Uma transformação só deve ser considerada proteção quando atende aos requisitos específicos do contexto e foi validada contra o comportamento que se pretende impedir.</p>
       </div>
-      <div class="quiz-actions" style="margin-top:14px">
-        <button class="btn" id="wu-ia-btn" disabled>Ver análise</button>
-        <button class="btn" id="wu-ev-btn" style="display:none">Que evidências faltam?</button>
+      <div class="wu-exp" id="exp-c">
+        <p class="wu-exp-title"><span class="wu-exp-num">C</span>Deixar de registrar o dado externo</p>
+        <div class="wu-exp-codes">
+          <div><span class="wu-exp-code-lbl">Antes</span><pre class="wu-code">logger.info(<span class="jhl">userAgent</span>);</pre></div>
+          <div><span class="wu-exp-code-lbl after">Depois</span><pre class="wu-code">logger.info(<span class="jchg">"Requisição recebida"</span>);</pre></div>
+        </div>
+        <p class="wu-exp-q">O caminho de risco investigado foi interrompido nesse ponto?</p>
+        <div class="wu-exp-choices" role="group">
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="c" data-v="0" data-correct>Sim, nesse ponto específico: o conteúdo externo não chega mais à chamada.</button>
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="c" data-v="1">Não, porque qualquer mensagem de log contém os mesmos dados.</button>
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="c" data-v="2">Não é possível saber se a variável foi renomeada.</button>
+        </div>
+        <button class="wu-exp-btn" id="btn-c" disabled>Ver análise</button>
+        <div class="wu-exp-fb" id="fb-c" hidden></div>
+        <p class="wu-exp-synth" id="sy-c" hidden>Interromper um fluxo específico não equivale a corrigir todas as possíveis exposições de um sistema.</p>
       </div>
-      <div class="wu-feedback" id="wu-ia-feedback" hidden>
-        A conclusão é insuficiente. É preciso investigar: biblioteca utilizada, versão, configuração, caminho do processamento, comportamento do componente e condições reais de exploração. A resposta de IA é uma <strong>hipótese a validar</strong>, não prova de segurança.
+      <div class="wu-exp" id="exp-d">
+        <p class="wu-exp-title"><span class="wu-exp-num">D</span>Corrigir a dependência vulnerável</p>
+        <div class="wu-exp-codes">
+          <div><span class="wu-exp-code-lbl">Antes</span><pre class="wu-code"><span class="jcm">&lt;!-- versão vulnerável --&gt;</span>
+&lt;version&gt;<span class="jhl">2.14.1</span>&lt;/version&gt;</pre></div>
+          <div><span class="wu-exp-code-lbl after">Depois</span><pre class="wu-code"><span class="jcm">&lt;!-- versão corrigida e validada --&gt;</span>
+&lt;version&gt;<span class="jchg">2.17.1</span>&lt;/version&gt;</pre></div>
+        </div>
+        <p class="wu-exp-q">Qual é o efeito dessa alteração sobre a vulnerabilidade histórica?</p>
+        <div class="wu-exp-choices" role="group">
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="d" data-v="0">Nenhum. O código da aplicação permanece igual.</button>
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="d" data-v="1" data-correct>A correção do componente vulnerável pode eliminar a condição específica de exploração.</button>
+          <button class="wu-exp-opt" aria-pressed="false" data-exp="d" data-v="2">O problema é resolvido apenas por modificar o arquivo, sem verificar o ambiente.</button>
+        </div>
+        <button class="wu-exp-btn" id="btn-d" disabled>Ver análise</button>
+        <div class="wu-exp-fb" id="fb-d" hidden></div>
+        <p class="wu-exp-synth" id="sy-d" hidden>Uma vulnerabilidade pode estar no comportamento de uma dependência. Corrigir e validar a versão no ambiente pode eliminar a condição específica.</p>
       </div>
-      <div class="wu-feedback" id="wu-ev-feedback" hidden style="border-left-color:var(--muted)">
-        Evidências necessárias: (1) qual biblioteca de logging é usada; (2) qual versão está em uso; (3) a versão possui vulnerabilidade conhecida neste mecanismo; (4) o valor chega sem sanitização ao componente vulnerável; (5) o ambiente de execução aplica as condições de exploração.
+      <div class="wu-exp-tbl-wrap" id="exp-tbl" hidden>
+        <div class="vtable-scroll"><table class="visual-table">
+          <thead><tr><th>Alteração</th><th>O que realmente muda?</th><th>Efeito no cenário</th></tr></thead>
+          <tbody>
+            <tr><td>Renomear variável</td><td>Apenas a identificação do valor</td><td>Não interrompe o fluxo</td></tr>
+            <tr><td>Aplicar <code>trim()</code></td><td>Remove espaços nas extremidades</td><td>Não garante neutralização</td></tr>
+            <tr><td>Não registrar o dado externo</td><td>Remove a propagação naquele caminho</td><td>Interrompe o caminho específico</td></tr>
+            <tr><td>Corrigir e validar a biblioteca</td><td>Modifica o comportamento do componente afetado</td><td>Trata a condição conhecida da vulnerabilidade</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="wu-exp-final" id="exp-final" hidden><strong>Nem toda transformação representa sanitização. Nem toda correção exige modificar a linha que recebeu o dado. Precisamos compreender o fluxo e o comportamento do componente vulnerável.</strong></div>
+    </div>
+
+    <div class="wu-transition"><strong>Como avaliar uma conclusão quando ainda faltam evidências?</strong> Veja o que acontece quando uma IA analisa apenas parte do código.</div>
+
+    <!-- ════ 4. IA ════ -->
+    <div class="cartao" id="wu-ai">
+      <p class="eyebrow">4 · Você concorda com a IA? · 3 min</p>
+      <h3 style="margin:0 0 6px">Uma resposta plausível também pode estar incompleta</h3>
+      <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Considere um novo trecho de uma aplicação Java. A versão e a configuração do Log4j utilizadas não foram fornecidas.</p>
+      <div class="wu-ai-stage" id="ai-s1">
+        <pre class="wu-code" style="margin-bottom:10px"><span class="jkw">public void</span> registrarRequisicao(HttpServletRequest request) {
+    <span class="jkw">String</span> <span class="jhl">cliente</span> = request.getHeader(<span class="jstr">"User-Agent"</span>);
+    <span class="jkw">String</span> mensagem = <span class="jstr">"Cliente: "</span> + <span class="jhl">cliente</span>;
+    logger.info(mensagem);
+}</pre>
+        <div class="wu-ai-code-note">Versão e configuração do Log4j utilizadas: não informadas</div>
+        <div style="margin-top:12px"><button class="btn prim" id="ai-show">Ver parecer da IA &#8594;</button></div>
+      </div>
+      <div class="wu-ai-stage" id="ai-s2" hidden>
+        <div class="wu-ai-parecer">
+          <div class="wu-ai-plbl">Parecer hipotético de assistente de IA</div>
+          <blockquote>"Não identifiquei operações SQL, execução explícita de comandos do sistema ou manipulação direta de arquivos. O código apenas registra informações da requisição, uma atividade comum em aplicações web. Por esse motivo, considero o trecho de baixo risco e não vejo necessidade de investigação adicional."</blockquote>
+        </div>
+        <p class="wu-ai-olbl">Qual avaliação desse parecer é tecnicamente mais adequada?</p>
+        <div id="ai-opts">
+          <button class="wu-ai-opt" aria-pressed="false" data-opt="A"><strong>A — Aceitar o parecer</strong>Como não existem operações SQL nem execução de comandos, a chamada de logging não exige investigação.</button>
+          <button class="wu-ai-opt" aria-pressed="false" data-opt="B"><strong>B — Confirmar vulnerabilidade</strong>O parecer está incorreto e já podemos confirmar que o código é vulnerável ao Log4Shell.</button>
+          <button class="wu-ai-opt" aria-pressed="false" data-opt="C" data-correct><strong>C — Investigação necessária</strong>O parecer é insuficiente: não avaliou a versão da biblioteca, o comportamento do componente nem as condições de propagação.</button>
+        </div>
+        <div style="margin-top:12px"><button class="btn prim" id="ai-ver" disabled>Ver análise</button></div>
+      </div>
+      <div class="wu-ai-stage" id="ai-s3" hidden>
+        <div class="wu-ai-fb" id="ai-fb-A" hidden><strong>A — Conclusão insuficiente.</strong> A ausência de operação perigosa explícita não demonstra que o fluxo seja seguro. Bibliotecas e componentes externos podem introduzir comportamentos que não aparecem diretamente na função analisada.</div>
+        <div class="wu-ai-fb" id="ai-fb-B" hidden><strong>B — Conclusão precipitada.</strong> Não podemos confirmar Log4Shell apenas porque existe uma chamada a <code>logger.info()</code> com dados recebidos por HTTP. É necessário identificar a biblioteca, sua versão e as condições de processamento relevantes.</div>
+        <div class="wu-ai-fb ok" id="ai-fb-C" hidden><strong>C — Investigação fundamentada. ✓</strong> A IA descreveu corretamente algumas características do trecho, mas extrapolou sua conclusão. Precisamos investigar: implementação de logging, versão efetiva, processamento da mensagem, origem do dado, controles presentes.</div>
+        <div style="margin-top:12px"><button class="btn" id="ai-rev">Ver parecer revisado &#8594;</button></div>
+      </div>
+      <div class="wu-ai-stage" id="ai-s4" hidden>
+        <div class="wu-ai-parecer-rev">
+          <div class="wu-ai-plbl">Parecer revisado — mais fundamentado</div>
+          <blockquote>"Os dados do cabeçalho <code>User-Agent</code> chegam a uma chamada de logging. O código isolado não comprova uma vulnerabilidade, mas também não permite descartar riscos associados à biblioteca utilizada. Recomendo verificar a implementação e a versão efetiva do Log4j, sua configuração e o processamento das mensagens."</blockquote>
+        </div>
+        <dl class="wu-ai-cmp">
+          <div class="wu-ai-col bad"><dt>Conclusão precipitada</dt><dd>Baseada apenas na aparência do trecho</dd><dd>Não verifica versão nem comportamento da dependência</dd><dd>Encerra a investigação sem evidências</dd></div>
+          <div class="wu-ai-col good"><dt>Conclusão fundamentada</dt><dd>Verifica origem dos dados, fluxo e dependências</dd><dd>Confirma versão, configuração e condições</dd><dd>Indica o que ainda precisa ser verificado</dd></div>
+        </dl>
       </div>
     </div>
 
-    <div class="wu-fechamento">
-      <p><strong>Uma entrada não é segura apenas porque parece inofensiva. É preciso compreender o caminho percorrido pelos dados e o comportamento das operações que os recebem.</strong> A partir daqui: source, sink, propagação, sanitização, CodeQL e limitações da IA.</p>
+    <div class="wu-transition"><strong>Como ferramentas podem ajudar a rastrear esses caminhos?</strong> Na Aula 3 utilizamos Semgrep para identificar padrões. Agora vamos aprofundar como os dados percorrem a aplicação com <strong>Data Flow, Taint Analysis e CodeQL</strong>.</div>
+
+    <!-- ════ FECHAMENTO ════ -->
+    <div class="wu-fechamento2">
+      <h3>O que descobrimos neste warm-up</h3>
+      <dl class="wu-fech-grid">
+        <div class="wu-fech-item2"><dt>Source</dt><dd>Onde o dado entra e por que pode ser não confiável</dd></div>
+        <div class="wu-fech-item2"><dt>Propagação</dt><dd>Como o dado é encaminhado entre funções e componentes</dd></div>
+        <div class="wu-fech-item2"><dt>Sink</dt><dd>Qual operação recebe o dado e em que condições pode ser perigosa</dd></div>
+        <div class="wu-fech-item2"><dt>Sanitização</dt><dd>Quais transformações realmente impedem uma condição de risco</dd></div>
+        <div class="wu-fech-item2"><dt>IA como hipótese</dt><dd>Avaliar conclusões sem confundir plausível com comprovado</dd></div>
+      </dl>
+      <div class="wu-fech-q2"><strong>Se conseguimos acompanhar esse caminho manualmente, como poderíamos utilizar uma ferramenta para rastreá-lo automaticamente?</strong></div>
     </div>
   </div>
 </section>
 <script>
 (function(){
-  var TF_INFO={
-    http:'<strong>Source:</strong> origem de conteúdo que pode ser controlado externamente. Tudo que atravessa a fronteira de confiança é potencialmente não-confiável.',
-    app:'<strong>Propagação:</strong> o valor é encaminhado. Mudar de função ou variável não remove, por si só, a influência externa sobre o dado.',
-    lib:'Processamento potencialmente perigoso, a depender da versão e das condições de exploração da biblioteca.',
-    sink:'<strong>Sink / efeito sensível:</strong> ponto em que o comportamento do componente pode gerar impacto fora do fluxo normal.'
-  };
-  var detail=document.getElementById('tf-detail');
-  document.querySelectorAll('.tf-step').forEach(function(b){
-    function act(){
-      document.querySelectorAll('.tf-step').forEach(function(x){x.classList.remove('active')});
-      b.classList.add('active');
-      detail.innerHTML=TF_INFO[b.dataset.key];
-      detail.removeAttribute('hidden');
-    }
-    b.addEventListener('click',act);
-    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')act()});
+var COMPS=[
+{key:'http',role:'Source',rc:'role-src',name:'Requisição HTTP',
+ code:'<span class="jcm">// Requisição HTTP do cliente</span>\nGET /pedidos HTTP/1.1\nHost: api.exemplo.local\n<span class="jhl">User-Agent: ClienteExemplo/1.0</span>',
+ exp:'O cliente envia uma requisição HTTP. O cabeçalho <code>User-Agent</code> é fornecido pelo cliente e não deve ser considerado confiável apenas por estar em um cabeçalho HTTP.',
+ q:'<strong>Source</strong> representa um ponto pelo qual dados potencialmente não confiáveis entram no fluxo. Que outros cabeçalhos HTTP poderiam ser fontes?',
+ ans:'Qualquer cabeçalho controlado pelo cliente: <code>Referer</code>, <code>X-Forwarded-For</code>, <code>Cookie</code>. Estamos rastreando o valor de <code>User-Agent</code> neste exemplo.'},
+{key:'controller',role:'Propagação',rc:'role-prop',name:'Controller',
+ code:'<span class="jann">@GetMapping</span>(<span class="jstr">"/pedidos"</span>)\n<span class="jkw">public</span> ResponseEntity&lt;String&gt; listar(\n    HttpServletRequest request\n) {\n    <span class="jkw">String</span> <span class="jhl">userAgent</span> =\n        request.getHeader(<span class="jstr">"User-Agent"</span>);\n\n    auditoria.registrarConsulta(<span class="jhl">userAgent</span>);\n\n    <span class="jkw">return</span> ResponseEntity.ok(<span class="jstr">"Consulta recebida"</span>);\n}',
+ exp:'O controller recebe a requisição, extrai o cabeçalho e encaminha seu conteúdo. Ele não executa diretamente uma operação perigosa, mas propaga o dado.',
+ q:'O que aconteceu com o conteúdo do cabeçalho quando foi atribuído à variável <code>userAgent</code>?',
+ ans:'O valor foi armazenado em uma variável. Isso não significa que tenha sido validado, transformado ou neutralizado. O dado continua sendo não confiável.'},
+{key:'service',role:'Propagação',rc:'role-prop',name:'Service',
+ code:'<span class="jkw">void</span> registrarConsulta(<span class="jkw">String</span> <span class="jhl">userAgent</span>) {\n    <span class="jkw">String</span> registro =\n        <span class="jstr">"Consulta a pedidos: "</span> + <span class="jhl">userAgent</span>;\n\n    loggingService.registrar(registro);\n}',
+ exp:'O service recebe o valor e constrói uma mensagem de registro. A mensagem recebe um prefixo textual, mas continua contendo o conteúdo controlado pelo cliente.',
+ q:'A informação perdeu sua origem não confiável quando foi concatenada com outro texto?',
+ ans:'Não. A nova string continua contendo o conteúdo fornecido pelo cliente. Adicionar um prefixo não garante que o conteúdo deixou de representar risco.'},
+{key:'logging',role:'Entrada no componente',rc:'role-prop',name:'Serviço de logging',
+ code:'<span class="jkw">void</span> registrar(<span class="jkw">String</span> registro) {\n    logger.info(registro);\n}',
+ exp:'O serviço encaminha o texto para a biblioteca de logging. Isoladamente, essa chamada pode parecer rotineira. Precisamos conhecer qual implementação e versão da biblioteca está sendo utilizada.',
+ q:'Que informação sobre o ambiente ainda precisamos conhecer para avaliar a segurança dessa chamada?',
+ ans:'Precisamos conhecer: a biblioteca e a versão efetivamente utilizadas, sua configuração, e as condições em que o conteúdo recebido será processado.'},
+{key:'log4j',role:'Sink (cenário vulnerável)',rc:'role-sink',name:'Log4j — processamento',
+ code:'<span class="jcm">// Dentro do Log4j (versão vulnerável)</span>\n<span class="jcm">// Mensagem: "Consulta a pedidos: &lt;valor externo&gt;"</span>\n<span class="jcm">//</span>\n<span class="jcm">// Processamento de lookups em ambiente vulnerável:</span>\n<span class="jcm">// pode desencadear operações JNDI</span>',
+ exp:'Em determinadas versões vulneráveis, o processamento de mensagens contendo expressões especiais de lookup podia desencadear operações JNDI inseguras. Esse comportamento ocorre dentro da dependência.',
+ q:'Por que o risco não aparece necessariamente no código da aplicação apresentado nos componentes anteriores?',
+ ans:'Porque o comportamento vulnerável está dentro da dependência (Log4j), não na aplicação. É necessário investigar as bibliotecas utilizadas, e não apenas o código escrito diretamente pela equipe.'}
+];
+var cur=0,visited={},allDone=false;
+var prevB=document.getElementById('wu-prev'),nextB=document.getElementById('wu-next'),allB=document.getElementById('wu-all');
+var ctr=document.getElementById('wu-ctr'),det=document.getElementById('wu-det'),synth=document.getElementById('wu-synth');
+function showComp(i){
+  var c=COMPS[i]; cur=i; visited[i]=true;
+  ctr.textContent=(i+1)+' de '+COMPS.length;
+  prevB.disabled=i===0;
+  nextB.textContent=i===COMPS.length-1?'Concluir ✓':'Próximo →';
+  document.querySelectorAll('.wu-comp').forEach(function(b,j){
+    b.classList.toggle('active',j===i);
+    b.setAttribute('aria-pressed',j===i?'true':'false');
+    if(visited[j])b.classList.add('visited');
   });
-  /* IA */
-  var cia=document.querySelectorAll('#wu-ia-choices .wu-choice'),bia=document.getElementById('wu-ia-btn'),fia=document.getElementById('wu-ia-feedback'),bev=document.getElementById('wu-ev-btn'),fev=document.getElementById('wu-ev-feedback');
-  cia.forEach(function(b){b.addEventListener('click',function(){cia.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');bia.disabled=false})});
-  bia.addEventListener('click',function(){fia.removeAttribute('hidden');bev.style.display='';var s=document.querySelector('#wu-ia-choices .wu-choice[aria-pressed="true"]');if(s&&s.dataset.correct){fia.style.borderLeftColor='var(--good)';fia.style.background='var(--good-soft)'}});
-  bev.addEventListener('click',function(){fev.removeAttribute('hidden')});
-})();
-function revealChange(btn,type,msg){
-  var ans=btn.nextElementSibling;
-  ans.innerHTML=msg;ans.className='change-answer '+type;ans.removeAttribute('hidden');btn.disabled=true;
+  document.getElementById('wu-det-role').textContent=c.role;
+  document.getElementById('wu-det-role').className='wu-det-role-badge '+c.rc;
+  document.getElementById('wu-det-name').textContent=c.name;
+  document.getElementById('wu-det-code').innerHTML=c.code;
+  document.getElementById('wu-det-exp').innerHTML=c.exp;
+  document.getElementById('wu-det-q').innerHTML=c.q;
+  var ans=document.getElementById('wu-det-ans');
+  ans.setAttribute('hidden',''); ans.innerHTML=c.ans;
+  var rev=document.getElementById('wu-det-rev');
+  rev.style.display=''; rev.textContent='Ver resposta';
+  rev.onclick=function(){ans.removeAttribute('hidden');rev.style.display='none';};
+  det.removeAttribute('hidden');
+  det.scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(Object.keys(visited).length===COMPS.length&&!allDone){allDone=true;synth.removeAttribute('hidden');}
 }
+prevB.addEventListener('click',function(){if(cur>0)showComp(cur-1);});
+nextB.addEventListener('click',function(){
+  if(cur<COMPS.length-1)showComp(cur+1);
+  else{synth.removeAttribute('hidden');synth.scrollIntoView({behavior:'smooth',block:'nearest'});}
+});
+allB.addEventListener('click',function(){
+  COMPS.forEach(function(_,i){visited[i]=true;});
+  document.querySelectorAll('.wu-comp').forEach(function(b){b.classList.add('visited');});
+  allDone=true;synth.removeAttribute('hidden');
+  showComp(cur);synth.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+document.querySelectorAll('.wu-comp').forEach(function(b,i){
+  b.addEventListener('click',function(){showComp(i);});
+});
+showComp(0);
+var EXFB={
+  a:[
+    {cls:'no',t:'<strong>Não exatamente.</strong> <code>registroSeguro</code> ainda recebe conteúdo de um cabeçalho HTTP. O nome não muda a origem.'},
+    {cls:'ok',t:'<strong>Correto.</strong> O nome de uma variável não altera a origem do valor nem sua capacidade de alcançar uma operação sensível.'},
+    {cls:'no',t:'<strong>Não.</strong> A segurança não depende do nome. Qualquer nome pode carregar conteúdo não confiável.'}
+  ],
+  b:[
+    {cls:'no',t:'<strong>Não.</strong> <code>trim()</code> remove espaços, mas não constitui sanitização de segurança contextual.'},
+    {cls:'ok',t:'<strong>Correto.</strong> <code>trim()</code> não neutraliza conteúdo perigoso. Sanitização adequada depende do contexto da sink.'},
+    {cls:'no',t:'<strong>Não.</strong> O nome da variável não influencia a eficácia de uma sanitização.'}
+  ],
+  c:[
+    {cls:'ok',t:'<strong>Correto, nesse ponto específico.</strong> A chamada deixou de receber conteúdo controlado pelo cliente. Mas isso não prova que toda a aplicação esteja protegida.'},
+    {cls:'no',t:'<strong>Não.</strong> A mensagem estática não contém o dado externo. O conteúdo não chega mais à chamada nesse ponto.'},
+    {cls:'no',t:'<strong>Não.</strong> A questão é sobre o dado que chega à chamada, não sobre nomes de variáveis.'}
+  ],
+  d:[
+    {cls:'no',t:'<strong>Não exatamente.</strong> A vulnerabilidade está no comportamento da dependência. Corrigir a versão muda o componente que processa as mensagens.'},
+    {cls:'ok',t:'<strong>Correto.</strong> A vulnerabilidade pode estar no comportamento da dependência. Corrigir e validar a versão no ambiente pode eliminar a condição específica de exploração.'},
+    {cls:'no',t:'<strong>Não.</strong> Apenas atualizar o arquivo não garante que o ambiente utilize a nova versão. É necessário verificar.'}
+  ]
+};
+var expDone={a:0,b:0,c:0,d:0};
+['a','b','c','d'].forEach(function(id){
+  var opts=document.querySelectorAll('[data-exp="'+id+'"]');
+  var btn=document.getElementById('btn-'+id);
+  var fb=document.getElementById('fb-'+id);
+  var sy=document.getElementById('sy-'+id);
+  var sel=-1;
+  opts.forEach(function(o,i){
+    o.addEventListener('click',function(){
+      opts.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      o.setAttribute('aria-pressed','true');sel=i;btn.disabled=false;
+    });
+  });
+  btn.addEventListener('click',function(){
+    if(sel<0)return;
+    var f=EXFB[id][sel];
+    fb.innerHTML=f.t;fb.className='wu-exp-fb '+f.cls;fb.removeAttribute('hidden');
+    sy.removeAttribute('hidden');btn.disabled=true;
+    opts.forEach(function(o){o.disabled=true;});
+    expDone[id]=1;
+    if(expDone.a&&expDone.b&&expDone.c&&expDone.d){
+      document.getElementById('exp-tbl').removeAttribute('hidden');
+      document.getElementById('exp-final').removeAttribute('hidden');
+    }
+  });
+});
+document.getElementById('ai-show').addEventListener('click',function(){
+  document.getElementById('ai-s2').removeAttribute('hidden');
+  this.style.display='none';
+  document.getElementById('ai-s2').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+var aiOpts=document.querySelectorAll('#ai-opts .wu-ai-opt');
+var aiVer=document.getElementById('ai-ver');
+var aiSel=null;
+aiOpts.forEach(function(o){
+  o.addEventListener('click',function(){
+    aiOpts.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    o.setAttribute('aria-pressed','true');aiSel=o.dataset.opt;aiVer.disabled=false;
+  });
+});
+aiVer.addEventListener('click',function(){
+  document.getElementById('ai-s3').removeAttribute('hidden');
+  document.getElementById('ai-fb-'+aiSel).removeAttribute('hidden');
+  document.getElementById('ai-s3').scrollIntoView({behavior:'smooth',block:'nearest'});
+  aiVer.disabled=true;
+  aiOpts.forEach(function(o){o.disabled=true;});
+});
+document.getElementById('ai-rev').addEventListener('click',function(){
+  document.getElementById('ai-s4').removeAttribute('hidden');
+  document.getElementById('ai-s4').scrollIntoView({behavior:'smooth',block:'nearest'});
+  this.style.display='none';
+});
+})();
 </script>
 
 <section class="cena" data-nome="Objetivos e dinâmica" id="roteiro">
