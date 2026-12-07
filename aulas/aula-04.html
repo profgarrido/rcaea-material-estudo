@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -79,7 +79,8 @@
 .wu-comp:hover,.wu-comp:focus-visible{border-color:var(--orange);outline:none}
 .wu-comp.active{border-color:var(--orange);background:var(--orange-soft);box-shadow:inset 4px 0 0 var(--orange)}
 .wu-comp.sink-comp.active{border-color:#C0392B;background:#FDF0EE;box-shadow:inset 4px 0 0 #C0392B}
-.wu-comp.visited::after{content:'✓';position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--good)}
+.wu-vis-check{display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--good);line-height:1}
+.wu-comp.visited .wu-vis-check{display:flex;align-items:center}
 .wu-comp-role{font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;white-space:nowrap;flex-shrink:0;margin-top:2px}
 .role-src{background:var(--warn-soft);color:#9B7000}
 .role-prop{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
@@ -195,17 +196,23 @@ html[data-theme=dark] pre.wu-code .jchg{background:#0a2a0a;color:#78c878}
 .wu-fech-item2 dd{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.5}
 .wu-fech-q2{background:var(--surface);border:1.5px dashed var(--orange);border-radius:10px;padding:12px 16px;font-size:.93rem;color:var(--ink);line-height:1.6}
 .wu-fech-q2 strong{color:var(--orange-ink)}
+.wu-flow-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:start}
+.wu-flow-right{position:sticky;top:72px}
+.wu-flow-right .wu-detail{margin-top:0}
+.wu-flow-right .wu-synth{margin-top:12px}
+.wu-flow-right .wu-det-placeholder{display:flex;align-items:center;justify-content:center;min-height:180px;border:1.5px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.88rem;text-align:center;padding:20px}
+@media(max-width:720px){.wu-flow-layout{grid-template-columns:1fr}.wu-flow-right{position:static}}
 </style>
   <div class="wrap pilha">
     <div>
-      <p class="eyebrow">Warm-up · 15 minutos</p>
+      <p class="eyebrow">Warm-up</p>
       <h2>Uma entrada inofensiva pode se tornar perigosa?</h2>
     </div>
     <p style="font-size:.97rem;line-height:1.65;color:var(--ink-2)">Imagine uma aplicação que recebe uma requisição HTTP e registra informações sobre ela para facilitar o monitoramento. Até aqui, nada parece especialmente perigoso. Mas o que aconteceria se a biblioteca responsável pelo registro interpretasse parte do conteúdo como uma instrução? Em 2021, um incidente mostrou por que essa pergunta merece atenção.</p>
 
     <!-- ════ 1. INCIDENTE ════ -->
     <div class="cartao">
-      <p class="eyebrow">1 · Conhecer o incidente · 2 min</p>
+      <p class="eyebrow">1 · Conhecer o incidente</p>
       <div class="wu-inc-badges">
         <span class="wu-inc-date">Dezembro de 2021</span>
         <span class="wu-inc-cve">CVE-2021-44228</span>
@@ -237,55 +244,65 @@ html[data-theme=dark] pre.wu-code .jchg{background:#0a2a0a;color:#78c878}
 
     <!-- ════ 2. DIAGRAMA ════ -->
     <div class="cartao" id="wu-flow">
-      <p class="eyebrow">2 · Rastreie o caminho dos dados · 5 min</p>
+      <p class="eyebrow">2 · Rastreie o caminho dos dados</p>
       <h3 style="margin:0 0 6px">Do navegador à biblioteca: onde o comportamento muda?</h3>
       <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Clique em cada componente para ver o código e sua função no fluxo. Use os botões para avançar em sequência.</p>
+      <div class="wu-flow-layout">
+      <div class="wu-flow-left">
       <div class="wu-zones">
         <div class="wu-zone wu-zone-ext">
           <span class="wu-zone-label">Cliente externo</span>
           <button class="wu-comp" data-ci="0" aria-pressed="false">
             <span class="wu-comp-role role-src">Source</span>
             <span><span class="wu-comp-name">Requisição HTTP</span><span class="wu-comp-sub">Cabeçalho User-Agent controlado pelo cliente</span></span>
+            <span class="wu-vis-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </button>
         </div>
-        <div class="wu-conn" id="wuc0"><div class="wu-conn-line"></div><div class="wu-conn-arr">▼</div></div>
+        <div class="wu-conn" id="wuc0"><div class="wu-conn-line"></div><div class="wu-conn-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></div></div>
         <div class="wu-zone wu-zone-app">
           <span class="wu-zone-label">Aplicação</span>
           <button class="wu-comp" data-ci="1" aria-pressed="false">
             <span class="wu-comp-role role-prop">Propagação</span>
             <span><span class="wu-comp-name">Controller</span><span class="wu-comp-sub">Extrai e encaminha o cabeçalho</span></span>
+            <span class="wu-vis-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </button>
-          <div class="wu-inner-arr">↓</div>
+          <div class="wu-inner-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
           <button class="wu-comp" data-ci="2" aria-pressed="false">
             <span class="wu-comp-role role-prop">Propagação</span>
             <span><span class="wu-comp-name">Service</span><span class="wu-comp-sub">Concatena e encaminha ao logging</span></span>
+            <span class="wu-vis-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </button>
-          <div class="wu-inner-arr">↓</div>
+          <div class="wu-inner-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
           <button class="wu-comp" data-ci="3" aria-pressed="false">
             <span class="wu-comp-role role-prop">Entrada</span>
             <span><span class="wu-comp-name">Serviço de logging</span><span class="wu-comp-sub">Encaminha à biblioteca de logging</span></span>
+            <span class="wu-vis-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </button>
         </div>
-        <div class="wu-conn dashed" id="wuc1"><div class="wu-conn-line"></div><div class="wu-conn-arr">▼</div></div>
+        <div class="wu-conn dashed" id="wuc1"><div class="wu-conn-line"></div><div class="wu-conn-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></div></div>
         <div class="wu-zone wu-zone-dep">
           <span class="wu-zone-label">Dependência externa</span>
           <button class="wu-comp sink-comp" data-ci="4" aria-pressed="false">
             <span class="wu-comp-role role-sink">Sink</span>
             <span><span class="wu-comp-name">Log4j (versão vulnerável)</span><span class="wu-comp-sub">Processa mensagens; lookup/JNDI no cenário vulnerável</span></span>
+            <span class="wu-vis-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </button>
         </div>
-        <div class="wu-conn danger" id="wuc2"><div class="wu-conn-line"></div><div class="wu-conn-arr">▼</div></div>
+        <div class="wu-conn danger" id="wuc2"><div class="wu-conn-line"></div><div class="wu-conn-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></div></div>
         <div class="wu-zone-impact">
           <span class="wu-impact-label">Possível impacto externo</span>
           <span class="wu-impact-note">Apenas sob condições vulneráveis (versão e configuração específicas)</span>
         </div>
       </div>
       <div class="wu-flow-nav" role="group" aria-label="Navegação">
-        <button class="btn" id="wu-prev" disabled>&#8592; Anterior</button>
+        <button class="btn" id="wu-prev" disabled style="display:inline-flex;align-items:center;gap:5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Anterior</button>
         <span class="wu-flow-ctr" id="wu-ctr" aria-live="polite">1 de 5</span>
-        <button class="btn prim" id="wu-next">Próximo &#8594;</button>
+        <button class="btn prim" id="wu-next" style="display:inline-flex;align-items:center;gap:5px">Próximo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
         <button class="btn" id="wu-all">Fluxo completo</button>
       </div>
+      </div><!-- /wu-flow-left -->
+      <div class="wu-flow-right">
+      <div class="wu-det-placeholder" id="wu-det-ph">Selecione um componente para ver o código e a explicação</div>
       <div class="wu-detail" id="wu-det" hidden>
         <div class="wu-det-head">
           <span class="wu-det-role-badge" id="wu-det-role"></span>
@@ -310,13 +327,15 @@ html[data-theme=dark] pre.wu-code .jchg{background:#0a2a0a;color:#78c878}
         </dl>
         <p style="font-size:.88rem;color:var(--ink-2);margin:0">O conteúdo pode atravessar várias funções sem perder sua origem externa. Para compreender o risco, precisamos acompanhar tanto sua propagação quanto o comportamento da operação que o recebe.</p>
       </div>
+      </div><!-- /wu-flow-right -->
+      </div><!-- /wu-flow-layout -->
     </div>
 
     <div class="wu-transition"><strong>Que alteração realmente interromperia o caminho?</strong> Agora que identificamos o fluxo, vamos experimentar quatro mudanças hipotéticas nesse mesmo código.</div>
 
     <!-- ════ 3. LAB ════ -->
     <div class="cartao">
-      <p class="eyebrow">3 · Laboratório de hipóteses · 4 min</p>
+      <p class="eyebrow">3 · Laboratório de hipóteses</p>
       <h3 style="margin:0 0 6px">O que realmente mudou no fluxo?</h3>
       <p style="margin:0 0 16px;font-size:.88rem;color:var(--ink-2)">Em cada experimento: observe o antes e o depois, escolha sua interpretação e consulte a análise.</p>
       <div class="wu-exp" id="exp-a">
@@ -406,7 +425,7 @@ logger.info(normalizado);</pre></div>
 
     <!-- ════ 4. IA ════ -->
     <div class="cartao" id="wu-ai">
-      <p class="eyebrow">4 · Você concorda com a IA? · 3 min</p>
+      <p class="eyebrow">4 · Você concorda com a IA?</p>
       <h3 style="margin:0 0 6px">Uma resposta plausível também pode estar incompleta</h3>
       <p style="margin:0 0 14px;font-size:.88rem;color:var(--ink-2)">Considere um novo trecho de uma aplicação Java. A versão e a configuração do Log4j utilizadas não foram fornecidas.</p>
       <div class="wu-ai-stage" id="ai-s1">
@@ -416,7 +435,7 @@ logger.info(normalizado);</pre></div>
     logger.info(mensagem);
 }</pre>
         <div class="wu-ai-code-note">Versão e configuração do Log4j utilizadas: não informadas</div>
-        <div style="margin-top:12px"><button class="btn prim" id="ai-show">Ver parecer da IA &#8594;</button></div>
+        <div style="margin-top:12px"><button class="btn prim" id="ai-show" style="display:inline-flex;align-items:center;gap:5px">Ver parecer da IA <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
       </div>
       <div class="wu-ai-stage" id="ai-s2" hidden>
         <div class="wu-ai-parecer">
@@ -434,8 +453,8 @@ logger.info(normalizado);</pre></div>
       <div class="wu-ai-stage" id="ai-s3" hidden>
         <div class="wu-ai-fb" id="ai-fb-A" hidden><strong>A — Conclusão insuficiente.</strong> A ausência de operação perigosa explícita não demonstra que o fluxo seja seguro. Bibliotecas e componentes externos podem introduzir comportamentos que não aparecem diretamente na função analisada.</div>
         <div class="wu-ai-fb" id="ai-fb-B" hidden><strong>B — Conclusão precipitada.</strong> Não podemos confirmar Log4Shell apenas porque existe uma chamada a <code>logger.info()</code> com dados recebidos por HTTP. É necessário identificar a biblioteca, sua versão e as condições de processamento relevantes.</div>
-        <div class="wu-ai-fb ok" id="ai-fb-C" hidden><strong>C — Investigação fundamentada. ✓</strong> A IA descreveu corretamente algumas características do trecho, mas extrapolou sua conclusão. Precisamos investigar: implementação de logging, versão efetiva, processamento da mensagem, origem do dado, controles presentes.</div>
-        <div style="margin-top:12px"><button class="btn" id="ai-rev">Ver parecer revisado &#8594;</button></div>
+        <div class="wu-ai-fb ok" id="ai-fb-C" hidden><strong>C — Investigação fundamentada. <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></strong> A IA descreveu corretamente algumas características do trecho, mas extrapolou sua conclusão. Precisamos investigar: implementação de logging, versão efetiva, processamento da mensagem, origem do dado, controles presentes.</div>
+        <div style="margin-top:12px"><button class="btn" id="ai-rev" style="display:inline-flex;align-items:center;gap:5px">Ver parecer revisado <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
       </div>
       <div class="wu-ai-stage" id="ai-s4" hidden>
         <div class="wu-ai-parecer-rev">
@@ -501,7 +520,9 @@ function showComp(i){
   var c=COMPS[i]; cur=i; visited[i]=true;
   ctr.textContent=(i+1)+' de '+COMPS.length;
   prevB.disabled=i===0;
-  nextB.textContent=i===COMPS.length-1?'Concluir ✓':'Próximo →';
+  var svgCheck='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  var svgNext='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+  nextB.innerHTML=i===COMPS.length-1?'Concluir '+svgCheck:'Próximo '+svgNext;
   document.querySelectorAll('.wu-comp').forEach(function(b,j){
     b.classList.toggle('active',j===i);
     b.setAttribute('aria-pressed',j===i?'true':'false');
@@ -519,7 +540,8 @@ function showComp(i){
   rev.style.display=''; rev.textContent='Ver resposta';
   rev.onclick=function(){ans.removeAttribute('hidden');rev.style.display='none';};
   det.removeAttribute('hidden');
-  det.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var ph=document.getElementById('wu-det-ph');
+  if(ph)ph.style.display='none';
   if(Object.keys(visited).length===COMPS.length&&!allDone){allDone=true;synth.removeAttribute('hidden');}
 }
 prevB.addEventListener('click',function(){if(cur>0)showComp(cur-1);});
@@ -615,19 +637,734 @@ document.getElementById('ai-rev').addEventListener('click',function(){
 </script>
 
 <section class="cena" data-nome="Objetivos e dinâmica" id="roteiro">
+<style>
+/* ── roteiro scoped ── */
+#roteiro .rt-intro{font-size:.97rem;line-height:1.7;color:var(--ink-2);margin-bottom:28px}
+#roteiro .rt-intro strong{color:var(--ink)}
+#roteiro .rt-grupo{margin-bottom:32px}
+#roteiro .rt-grupo-titulo{font-family:var(--f-disp);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-ink);margin:0 0 14px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+#roteiro .rt-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+#roteiro .rt-card{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+#roteiro .rt-card-head{display:flex;align-items:flex-start;gap:12px}
+#roteiro .rt-card-icon{flex-shrink:0;width:38px;height:38px;background:var(--orange-soft);border-radius:8px;display:flex;align-items:center;justify-content:center}
+#roteiro .rt-card-icon svg{width:20px;height:20px;stroke:var(--orange-ink);fill:none;stroke-width:2}
+#roteiro .rt-card-titulo{font-family:var(--f-disp);font-size:1.05rem;font-weight:700;color:var(--ink);margin:0;line-height:1.3}
+#roteiro .rt-card-desc{font-size:.9rem;line-height:1.6;color:var(--ink-2);margin:0}
+#roteiro .rt-ver-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--sunk);border:1.5px solid var(--line);border-radius:8px;padding:6px 14px;font-size:.83rem;font-weight:600;color:var(--orange-ink);cursor:pointer;transition:border-color .15s,background .15s}
+#roteiro .rt-ver-btn:hover,#roteiro .rt-ver-btn:focus-visible{background:var(--orange-soft);border-color:var(--orange);outline:none}
+#roteiro .rt-ver-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;flex-shrink:0}
+/* modal */
+#roteiro .rt-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:900;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#roteiro .rt-overlay[hidden]{display:none}
+#roteiro .rt-modal{background:var(--paper);border-radius:14px;width:100%;max-width:680px;max-height:calc(100vh - 32px);overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,.35);position:relative}
+#roteiro .rt-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px 0}
+#roteiro .rt-modal-titulo{font-family:var(--f-disp);font-size:1.2rem;font-weight:700;color:var(--ink);margin:0;line-height:1.3}
+#roteiro .rt-modal-fechar{background:none;border:none;cursor:pointer;color:var(--muted);padding:4px;border-radius:6px;line-height:1;flex-shrink:0}
+#roteiro .rt-modal-fechar:hover,#roteiro .rt-modal-fechar:focus-visible{color:var(--ink);outline:2px solid var(--orange);outline-offset:2px}
+#roteiro .rt-modal-fechar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.5}
+#roteiro .rt-modal-body{padding:16px 24px 24px}
+#roteiro .rt-modal-body p{font-size:.92rem;line-height:1.65;color:var(--ink-2);margin:0 0 12px}
+#roteiro .rt-modal-body p:last-child{margin-bottom:0}
+/* code blocks inside modal */
+#roteiro .rt-code-wrap{position:relative;margin:12px 0}
+#roteiro .rt-code-wrap pre{background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:var(--f-mono);font-size:.82rem;line-height:1.6;overflow-x:auto;margin:0;color:var(--ink)}
+#roteiro .rt-copy-btn{position:absolute;top:8px;right:8px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer}
+#roteiro .rt-copy-btn:hover{color:var(--orange-ink)}
+#roteiro .rt-pergunta{background:var(--sunk);border-left:3px solid var(--orange);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0 10px;font-size:.9rem;font-weight:600;color:var(--ink)}
+/* selectable elements */
+#roteiro .rt-selecao{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#roteiro .rt-sel-item{background:var(--sunk);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;font-size:.88rem;line-height:1.5;transition:border-color .15s,background .15s}
+#roteiro .rt-sel-item:hover{border-color:var(--orange)}
+#roteiro .rt-sel-item[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft);color:var(--orange-ink)}
+#roteiro .rt-sel-item .rt-sel-label{font-weight:700;font-family:var(--f-mono);font-size:.8rem;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+/* choices */
+#roteiro .rt-escolhas{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#roteiro .rt-escolha-btn{background:var(--sunk);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;text-align:left;cursor:pointer;font-size:.88rem;line-height:1.5;width:100%;transition:border-color .15s,background .15s}
+#roteiro .rt-escolha-btn:hover:not([disabled]){border-color:var(--orange)}
+#roteiro .rt-escolha-btn.rt-certo{border-color:var(--good);background:var(--good-soft);color:#1a3a1a}
+#roteiro .rt-escolha-btn.rt-errado{border-color:#c9444a;background:#fff5f5;color:#5a1a1a}
+#roteiro .rt-escolha-btn[disabled]{cursor:default}
+/* flow trace */
+#roteiro .rt-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;padding:12px 14px;background:var(--sunk);border-radius:8px;border:1px solid var(--line)}
+#roteiro .rt-flow-node{font-family:var(--f-mono);font-size:.8rem;padding:4px 10px;border-radius:20px;background:var(--paper);border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s}
+#roteiro .rt-flow-node:hover,#roteiro .rt-flow-node.rt-ativo{border-color:var(--orange);background:var(--orange-soft);color:var(--orange-ink)}
+#roteiro .rt-flow-arr{color:var(--muted);font-size:.85rem}
+#roteiro .rt-flow-detalhe{width:100%;margin-top:8px;font-size:.84rem;color:var(--ink-2);display:none;line-height:1.5}
+#roteiro .rt-flow-detalhe.rt-vis{display:block}
+/* reveal */
+#roteiro .rt-reveal-wrap{margin:12px 0}
+#roteiro .rt-reveal-btn{background:var(--orange-soft);border:1.5px solid var(--orange);border-radius:8px;padding:8px 16px;font-size:.85rem;font-weight:600;color:var(--orange-ink);cursor:pointer}
+#roteiro .rt-reveal-btn:hover{background:var(--orange);color:#fff}
+#roteiro .rt-explicacao{background:var(--sunk);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.88rem;line-height:1.6;color:var(--ink-2);display:none}
+#roteiro .rt-explicacao.rt-vis{display:block}
+#roteiro .rt-explicacao strong{color:var(--ink)}
+#roteiro .rt-conceito{background:var(--orange-soft);border:1px solid var(--orange);border-radius:8px;padding:10px 14px;margin:14px 0 0;font-size:.86rem;font-weight:600;color:var(--orange-ink)}
+/* multi-select check */
+#roteiro .rt-checklist{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#roteiro .rt-check-item{display:flex;align-items:center;gap:10px;background:var(--sunk);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;font-size:.88rem;transition:border-color .15s,background .15s}
+#roteiro .rt-check-item:hover{border-color:var(--orange)}
+#roteiro .rt-check-item[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft)}
+#roteiro .rt-check-item .rt-chk{width:16px;height:16px;border:2px solid var(--muted);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+#roteiro .rt-check-item[aria-pressed="true"] .rt-chk{border-color:var(--orange-ink);background:var(--orange-ink)}
+#roteiro .rt-check-item[aria-pressed="true"] .rt-chk::after{content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,0)}
+/* technique cards */
+#roteiro .rt-tec-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:10px 0}
+#roteiro .rt-tec-card{background:var(--sunk);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+#roteiro .rt-tec-card[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft)}
+#roteiro .rt-tec-card h4{font-family:var(--f-disp);font-size:.95rem;font-weight:700;color:var(--ink);margin:0}
+#roteiro .rt-tec-detalhe{display:none;margin:10px 0;padding:12px 14px;background:var(--sunk);border-radius:8px;border:1px solid var(--line);font-size:.86rem;line-height:1.6;color:var(--ink-2)}
+#roteiro .rt-tec-detalhe.rt-vis{display:block}
+#roteiro .rt-tec-detalhe p{margin:0 0 6px}
+#roteiro .rt-tec-detalhe p:last-child{margin:0}
+/* tooltip */
+#roteiro .tt-term{border-bottom:2px dotted var(--orange);cursor:help;position:relative;display:inline}
+#roteiro .tt-box{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.78rem;line-height:1.4;padding:6px 10px;border-radius:6px;white-space:nowrap;max-width:260px;white-space:normal;z-index:800;pointer-events:none;opacity:0;transition:opacity .15s}
+#roteiro .tt-term[data-tt="open"] .tt-box{opacity:1}
+/* table */
+#roteiro .rt-tabela{width:100%;border-collapse:collapse;font-size:.86rem;margin:12px 0}
+#roteiro .rt-tabela th{text-align:left;padding:7px 10px;border-bottom:2px solid var(--line);font-weight:700;color:var(--ink)}
+#roteiro .rt-tabela td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+/* participar */
+#roteiro .rt-participar{background:var(--sunk);border:1.5px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:14px}
+#roteiro .rt-participar h3{font-family:var(--f-disp);font-size:1.05rem;font-weight:700;color:var(--ink);margin:0 0 10px}
+#roteiro .rt-participar p{font-size:.9rem;line-height:1.65;color:var(--ink-2);margin:0 0 8px}
+#roteiro .rt-participar p:last-child{margin:0}
+#roteiro .rt-participar a{color:var(--orange-ink);word-break:break-all}
+</style>
+
   <div class="wrap pilha">
-    <div><p class="eyebrow">Antes de começar</p><h2>Rastrear dados entre funções e avaliar hipóteses de IA criticamente</h2></div>
-    <p class="lede">Sources, sinks, propagação, sanitização e análise de trajetórias, com comparação crítica de hipóteses produzidas por IA.</p>
-    <div class="obj-grid">
-      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><p>Identificar sources, sinks, propagadores e barreiras em um fluxo de dados intermodular</p></div>
-      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><p>Compreender como o CodeQL modela fluxo de dados e quais são seus limites práticos</p></div>
-      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><p>Distinguir verificação de tipo de sanitização adequada ao contexto da sink</p></div>
-      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M9 12h6"/><path d="M9 15h4"/></svg></div><p>Usar IA como gerador de hipóteses e não como diagnóstico definitivo; registrar prompts e validações</p></div>
-      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><p>Comparar hipóteses de IA com achados manuais e resultados SAST anteriores</p></div>
-      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><p>Compreender por que falhas de autorização por objeto resistem à análise de taint pura</p></div>
+    <div>
+      <p class="eyebrow">Antes de começar</p>
+      <h2>O que vamos aprender nesta aula?</h2>
     </div>
-    <div class="cartao" style="margin-top:14px"><h3>Como participar</h3><p>Explore os exemplos, responda às questões e consulte as explicações. As entregas oficiais ficam no Moodle.</p></div>
+
+    <p class="rt-intro">
+      Na aula anterior, utilizamos o Semgrep para identificar padrões de código que merecem investigação.
+      <br><br>
+      Agora vamos avançar: <strong>em vez de observar apenas onde uma operação aparece, vamos investigar como os dados chegam até ela, quais controles existem ao longo do caminho e o que as ferramentas conseguem ou não concluir.</strong>
+      <br><br>
+      Também vamos utilizar inteligência artificial como apoio à investigação, verificando suas hipóteses com evidências do código.
+    </p>
+
+    <!-- Grupo 1 -->
+    <div class="rt-grupo">
+      <p class="rt-grupo-titulo">1. Rastrear o fluxo dos dados</p>
+      <div class="rt-cards">
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <div class="rt-card-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <h3 class="rt-card-titulo">Identificar os elementos de um fluxo</h3>
+          </div>
+          <p class="rt-card-desc">Reconhecer <span class="tt-term" tabindex="0">sources<span class="tt-box">Ponto de origem de um dado rastreado, frequentemente uma entrada não confiável.</span></span>, propagadores, <span class="tt-term" tabindex="0">sinks<span class="tt-box">Operação sensível na qual o uso de determinados dados pode representar risco.</span></span> e <span class="tt-term" tabindex="0">barreiras<span class="tt-box">Condição ou operação que interrompe determinado fluxo modelado pela análise.</span></span> para compreender como dados potencialmente não confiáveis percorrem diferentes funções e módulos.</p>
+          <button class="rt-ver-btn" data-modal="rt-modal-1" type="button"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Ver exemplo</button>
+        </div>
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <div class="rt-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <h3 class="rt-card-titulo">Compreender como o CodeQL analisa trajetórias</h3>
+          </div>
+          <p class="rt-card-desc">Entender como o <span class="tt-term" tabindex="0">CodeQL<span class="tt-box">Ferramenta de análise de código que permite consultar estruturas e relações do programa.</span></span> representa o <span class="tt-term" tabindex="0">Data Flow<span class="tt-box">Técnica que modela como valores são transferidos e utilizados no programa.</span></span>, relaciona operações entre funções e identifica caminhos relevantes para a segurança, considerando suas limitações.</p>
+          <button class="rt-ver-btn" data-modal="rt-modal-2" type="button"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Ver exemplo</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Grupo 2 -->
+    <div class="rt-grupo">
+      <p class="rt-grupo-titulo">2. Avaliar a segurança do fluxo</p>
+      <div class="rt-cards">
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <div class="rt-card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3 class="rt-card-titulo">Diferenciar verificação de tipo e sanitização</h3>
+          </div>
+          <p class="rt-card-desc">Compreender por que <span class="tt-term" tabindex="0">verificação de tipo<span class="tt-box">Verificação de que um valor corresponde ao tipo esperado, sem garantir sua segurança contextual.</span></span> não significa necessariamente <span class="tt-term" tabindex="0">sanitização<span class="tt-box">Tratamento ou validação que neutraliza um risco específico no contexto de uso.</span></span> adequada para a operação que irá receber o valor.</p>
+          <button class="rt-ver-btn" data-modal="rt-modal-3" type="button"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Ver exemplo</button>
+        </div>
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <div class="rt-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M9 12h6"/><path d="M9 15h4"/></svg></div>
+            <h3 class="rt-card-titulo">Investigar regras de autorização</h3>
+          </div>
+          <p class="rt-card-desc">Reconhecer situações nas quais o fluxo de dados parece tecnicamente válido, mas a operação pode violar uma <span class="tt-term" tabindex="0">regra de negócio<span class="tt-box">Restrição que define como uma funcionalidade deve operar no contexto da aplicação.</span></span> ou uma política de <span class="tt-term" tabindex="0">autorização<span class="tt-box">Verificação das operações e recursos que determinado usuário pode acessar.</span></span>.</p>
+          <button class="rt-ver-btn" data-modal="rt-modal-4" type="button"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Ver exemplo</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Grupo 3 -->
+    <div class="rt-grupo">
+      <p class="rt-grupo-titulo">3. Investigar com apoio da IA</p>
+      <div class="rt-cards">
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <div class="rt-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <h3 class="rt-card-titulo">Utilizar IA para formular e verificar hipóteses</h3>
+          </div>
+          <p class="rt-card-desc">Aprender a construir perguntas para a IA, avaliar suas respostas, identificar afirmações sem <span class="tt-term" tabindex="0">evidência<span class="tt-box">Informação verificável que sustenta ou refuta uma conclusão técnica.</span></span> e registrar as verificações realizadas.</p>
+          <button class="rt-ver-btn" data-modal="rt-modal-5" type="button"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Ver exemplo</button>
+        </div>
+
+        <div class="rt-card">
+          <div class="rt-card-head">
+            <div class="rt-card-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <h3 class="rt-card-titulo">Comparar diferentes técnicas de revisão</h3>
+          </div>
+          <p class="rt-card-desc">Relacionar os achados da revisão manual, do Semgrep, do <span class="tt-term" tabindex="0">SAST<span class="tt-box">Análise estática de segurança realizada sem executar necessariamente a aplicação.</span></span> e das análises apoiadas por IA, reconhecendo diferenças de cobertura e limitações, incluindo <span class="tt-term" tabindex="0">falso positivo<span class="tt-box">Resultado que sinaliza um problema não confirmado naquele contexto após investigação.</span></span> e <span class="tt-term" tabindex="0">falso negativo<span class="tt-box">Problema existente que não foi identificado pela análise executada.</span></span>.</p>
+          <button class="rt-ver-btn" data-modal="rt-modal-6" type="button"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Ver exemplo</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Como participar -->
+    <div class="rt-participar">
+      <h3>Como participar?</h3>
+      <p>Explore os exemplos, acompanhe os fluxos, responda às questões e consulte as explicações durante a aula.</p>
+      <p>As atividades práticas continuarão sendo desenvolvidas no repositório GitHub da equipe. Cada etapa deverá ser registrada no <strong>formulário único de entregas</strong>, com apenas uma resposta por equipe para cada atividade:</p>
+      <p><a href="https://forms.gle/JUs1kM9B6HjSQ43B8" rel="noopener" target="_blank">https://forms.gle/JUs1kM9B6HjSQ43B8</a></p>
+      <p>Os registros técnicos da Aula 4 serão documentados em <code>entregas/04_fluxo_codeql.md</code> e <code>entregas/04_ia.md</code>.</p>
+    </div>
   </div>
+
+  <!-- ═══ MODAL 1: Identificar elementos de um fluxo ═══ -->
+  <div class="rt-overlay" hidden id="rt-modal-1" role="dialog" aria-modal="true" aria-labelledby="rt-m1-titulo">
+    <div class="rt-modal">
+      <div class="rt-modal-header">
+        <h2 class="rt-modal-titulo" id="rt-m1-titulo">Como um dado percorre diferentes funções?</h2>
+        <button class="rt-modal-fechar" data-fechar type="button" aria-label="Fechar modal"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="rt-modal-body">
+        <p>Uma aplicação recebe uma informação por HTTP e a encaminha para outro componente. Observe o exemplo simplificado:</p>
+        <p><strong>Arquivo: controller.ts</strong></p>
+        <div class="rt-code-wrap">
+          <button class="rt-copy-btn" type="button">Copiar</button>
+          <pre>function consultar(req: Request, res: Response) {
+  const termo = String(req.query.termo ?? "");
+
+  const resultado = buscarRelatorio(termo);
+
+  res.json(resultado);
+}</pre>
+        </div>
+        <p><strong>Arquivo: service.ts</strong></p>
+        <div class="rt-code-wrap">
+          <button class="rt-copy-btn" type="button">Copiar</button>
+          <pre>function buscarRelatorio(termo: string) {
+  return repositorio.consultar(termo);
+}</pre>
+        </div>
+        <p>Clique nos elementos abaixo para explorar o papel de cada um no fluxo:</p>
+        <div class="rt-selecao">
+          <button class="rt-sel-item" aria-pressed="false" data-info="m1-info-1" type="button">
+            <span class="rt-sel-label">Source</span>
+            <code>req.query.termo</code> &mdash; ponto em que a informação fornecida pelo cliente entra no fluxo.
+          </button>
+          <button class="rt-sel-item" aria-pressed="false" data-info="m1-info-2" type="button">
+            <span class="rt-sel-label">Propagação</span>
+            <code>buscarRelatorio(termo)</code> &mdash; a função recebe e encaminha o valor para outro componente.
+          </button>
+          <button class="rt-sel-item" aria-pressed="false" data-info="m1-info-3" type="button">
+            <span class="rt-sel-label">Operação a investigar</span>
+            <code>repositorio.consultar(termo)</code> &mdash; é necessário verificar sua implementação antes de concluir.
+          </button>
+        </div>
+        <div class="rt-explicacao" id="m1-info-1"><strong>Source identificada.</strong> <code>req.query.termo</code> é o ponto de entrada de um dado externo. Dados de requisições HTTP não são confiáveis por padrão.</div>
+        <div class="rt-explicacao" id="m1-info-2"><strong>Propagação identificada.</strong> O valor é repassado sem transformação para outra função. O fluxo continua rastreável.</div>
+        <div class="rt-explicacao" id="m1-info-3"><strong>Operação a investigar.</strong> Sem ver a implementação de <code>repositorio.consultar()</code>, não é possível determinar se existe uma sink sensível.</div>
+        <div class="rt-pergunta">Podemos confirmar uma vulnerabilidade apenas com os dois arquivos apresentados?</div>
+        <div class="rt-reveal-wrap">
+          <button class="rt-reveal-btn" type="button">Ver resposta</button>
+        </div>
+        <div class="rt-explicacao" id="m1-resp">Não. Conseguimos identificar a origem e parte do caminho do dado, mas ainda precisamos conhecer a operação executada pelo repository. <strong>Identificar um fluxo não equivale automaticamente a confirmar uma vulnerabilidade.</strong></div>
+        <p class="rt-conceito">Conceito principal: identificar um fluxo não equivale automaticamente a confirmar uma vulnerabilidade.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL 2: CodeQL e trajetórias ═══ -->
+  <div class="rt-overlay" hidden id="rt-modal-2" role="dialog" aria-modal="true" aria-labelledby="rt-m2-titulo">
+    <div class="rt-modal">
+      <div class="rt-modal-header">
+        <h2 class="rt-modal-titulo" id="rt-m2-titulo">Como uma ferramenta encontra conexões entre funções?</h2>
+        <button class="rt-modal-fechar" data-fechar type="button" aria-label="Fechar modal"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="rt-modal-body">
+        <p>Na revisão manual, acompanhamos variáveis e chamadas de função para descobrir onde um valor será utilizado. O <span class="tt-term" tabindex="0">CodeQL<span class="tt-box">Ferramenta de análise de código que permite consultar estruturas e relações do programa.</span></span> também pode representar essas relações usando um grafo de <span class="tt-term" tabindex="0">Data Flow<span class="tt-box">Técnica que modela como valores são transferidos e utilizados no programa.</span></span>.</p>
+        <div class="rt-code-wrap">
+          <button class="rt-copy-btn" type="button">Copiar</button>
+          <pre>function receber(entrada: string) {
+  const valor = preparar(entrada);
+  return enviar(valor);
+}
+
+function preparar(texto: string) {
+  return texto.trim();
+}
+
+function enviar(conteudo: string) {
+  return processar(conteudo);
+}</pre>
+        </div>
+        <p>Clique em cada nó para visualizar o papel do valor naquela etapa:</p>
+        <div class="rt-flow">
+          <button class="rt-flow-node" data-detalhe="m2-d1" type="button"><code>entrada</code></button>
+          <span class="rt-flow-arr">&#8594;</span>
+          <button class="rt-flow-node" data-detalhe="m2-d2" type="button"><code>preparar()</code></button>
+          <span class="rt-flow-arr">&#8594;</span>
+          <button class="rt-flow-node" data-detalhe="m2-d3" type="button"><code>trim()</code></button>
+          <span class="rt-flow-arr">&#8594;</span>
+          <button class="rt-flow-node" data-detalhe="m2-d4" type="button"><code>enviar()</code></button>
+          <span class="rt-flow-arr">&#8594;</span>
+          <button class="rt-flow-node" data-detalhe="m2-d5" type="button"><code>processar()</code></button>
+          <div class="rt-flow-detalhe" id="m2-d1">Parâmetro de entrada da função <code>receber()</code>. Representa o valor original recebido.</div>
+          <div class="rt-flow-detalhe" id="m2-d2">O valor de <code>entrada</code> é passado como argumento para <code>preparar()</code>.</div>
+          <div class="rt-flow-detalhe" id="m2-d3"><code>trim()</code> remove espaços em branco das extremidades. O valor continua fluindo.</div>
+          <div class="rt-flow-detalhe" id="m2-d4">O resultado de <code>preparar()</code> é encaminhado para <code>enviar()</code>.</div>
+          <div class="rt-flow-detalhe" id="m2-d5">Destino final visivel neste trecho. Sua implementação precisaria ser analisada.</div>
+        </div>
+        <div class="rt-pergunta">A chamada <code>trim()</code> torna o conteúdo necessariamente seguro?</div>
+        <div class="rt-reveal-wrap">
+          <button class="rt-reveal-btn" type="button">Ver resposta</button>
+        </div>
+        <div class="rt-explicacao" id="m2-resp">Não. <code>trim()</code> remove espaços em branco das extremidades, mas isso não representa <span class="tt-term" tabindex="0">sanitização<span class="tt-box">Tratamento ou validação que neutraliza um risco específico no contexto de uso.</span></span> para todos os contextos. A análise precisa considerar a operação final e o tipo de risco investigado. <strong>Uma trajetória pode atravessar diferentes funções sem que o valor se torne automaticamente confiável.</strong></div>
+        <p class="rt-conceito">Conceito principal: uma trajetória pode atravessar diferentes funções sem que o valor se torne automaticamente confiável.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL 3: Tipo vs sanitização ═══ -->
+  <div class="rt-overlay" hidden id="rt-modal-3" role="dialog" aria-modal="true" aria-labelledby="rt-m3-titulo">
+    <div class="rt-modal">
+      <div class="rt-modal-header">
+        <h2 class="rt-modal-titulo" id="rt-m3-titulo">Uma string válida é necessariamente segura?</h2>
+        <button class="rt-modal-fechar" data-fechar type="button" aria-label="Fechar modal"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="rt-modal-body">
+        <p>Considere uma API que recebe um endereço de redirecionamento:</p>
+        <div class="rt-code-wrap">
+          <button class="rt-copy-btn" type="button">Copiar</button>
+          <pre>function redirecionar(req: Request, res: Response) {
+  const destino: string =
+    String(req.query.destino ?? "/inicio");
+
+  res.redirect(destino);
+}</pre>
+        </div>
+        <p>O valor foi convertido para uma <code>string</code>. Isso garante que o redirecionamento seja seguro?</p>
+        <div class="rt-escolhas" id="m3-escolhas">
+          <button class="rt-escolha-btn" data-val="A" type="button"><strong>A.</strong> Sim, porque a variável possui o tipo <code>string</code>.</button>
+          <button class="rt-escolha-btn" data-val="B" type="button"><strong>B.</strong> Não, porque o tipo não define quais destinos são permitidos.</button>
+          <button class="rt-escolha-btn" data-val="C" type="button"><strong>C.</strong> Sim, porque <code>String()</code> remove conteúdo perigoso.</button>
+        </div>
+        <div class="rt-explicacao" id="m3-resp">
+          <p>O TypeScript ajuda a representar e verificar tipos durante o desenvolvimento. Mas uma variável do tipo <code>string</code> ainda pode conter um destino que não deveria ser aceito pela aplicação.</p>
+          <p>Nesse cenário, um controle apropriado pode envolver a validação dos destinos permitidos:</p>
+        </div>
+        <div class="rt-code-wrap" id="m3-ex" style="display:none">
+          <pre>const destinosPermitidos = new Set([
+  "/inicio",
+  "/perfil"
+]);
+
+const informado =
+  String(req.query.destino ?? "/inicio");
+
+const destino = destinosPermitidos.has(informado)
+  ? informado
+  : "/inicio";
+
+res.redirect(destino);</pre>
+        </div>
+        <p class="rt-conceito" id="m3-conceito" style="display:none">Conceito principal: um valor pode ter o tipo correto e ainda violar uma restrição de segurança.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL 4: Autorização ═══ -->
+  <div class="rt-overlay" hidden id="rt-modal-4" role="dialog" aria-modal="true" aria-labelledby="rt-m4-titulo">
+    <div class="rt-modal">
+      <div class="rt-modal-header">
+        <h2 class="rt-modal-titulo" id="rt-m4-titulo">Encontrar um registro significa poder acessá-lo?</h2>
+        <button class="rt-modal-fechar" data-fechar type="button" aria-label="Fechar modal"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="rt-modal-body">
+        <p>Considere o seguinte endpoint fictício:</p>
+        <div class="rt-code-wrap">
+          <button class="rt-copy-btn" type="button">Copiar</button>
+          <pre>async function visualizarPedido(
+  req: Request,
+  res: Response
+) {
+  const id = Number(req.params.id);
+
+  const pedido = await repositorio.buscarPorId(id);
+
+  return res.json(pedido);
+}</pre>
+        </div>
+        <p>O identificador é convertido para número e enviado ao repository. Quais informações ainda precisamos verificar para concluir que a operação respeita a política de acesso? Selecione todos os itens relevantes:</p>
+        <div class="rt-checklist">
+          <button class="rt-check-item" aria-pressed="false" type="button"><span class="rt-chk"></span> Quem está autenticado.</button>
+          <button class="rt-check-item" aria-pressed="false" type="button"><span class="rt-chk"></span> Quem é proprietário do pedido.</button>
+          <button class="rt-check-item" aria-pressed="false" type="button"><span class="rt-chk"></span> Quais papéis podem visualizar o pedido.</button>
+          <button class="rt-check-item" aria-pressed="false" type="button"><span class="rt-chk"></span> Se a autorização é verificada em outra camada.</button>
+        </div>
+        <div class="rt-reveal-wrap">
+          <button class="rt-reveal-btn" type="button">Ver análise</button>
+        </div>
+        <div class="rt-explicacao" id="m4-resp">
+          <p>O código apresentado não mostra como a <span class="tt-term" tabindex="0">autorização<span class="tt-box">Verificação das operações e recursos que determinado usuário pode acessar.</span></span> é verificada. Isso não significa que ela esteja necessariamente ausente, pois a verificação pode ocorrer antes do controller ou em outra função.</p>
+          <p>Entretanto, não podemos concluir que a operação é segura apenas porque a consulta usa um identificador numérico. Uma <span class="tt-term" tabindex="0">Taint Analysis<span class="tt-box">Análise que acompanha a influência de dados potencialmente não confiáveis ao longo de operações.</span></span> pode acompanhar o identificador recebido até a consulta, mas isso não determina por si só se o usuário possui autorização para acessar aquele pedido.</p>
+        </div>
+        <p class="rt-conceito" id="m4-conceito" style="display:none">Conceito principal: a análise de fluxo não substitui a verificação das regras de negócio.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL 5: IA e hipóteses ═══ -->
+  <div class="rt-overlay" hidden id="rt-modal-5" role="dialog" aria-modal="true" aria-labelledby="rt-m5-titulo">
+    <div class="rt-modal">
+      <div class="rt-modal-header">
+        <h2 class="rt-modal-titulo" id="rt-m5-titulo">Uma resposta convincente é uma evidência?</h2>
+        <button class="rt-modal-fechar" data-fechar type="button" aria-label="Fechar modal"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="rt-modal-body">
+        <p>Considere o código:</p>
+        <div class="rt-code-wrap">
+          <button class="rt-copy-btn" type="button">Copiar</button>
+          <pre>async function gerarRelatorio(
+  req: Request,
+  res: Response
+) {
+  const codigo =
+    String(req.query.codigo ?? "");
+
+  const resultado =
+    await relatorioService.gerar(codigo);
+
+  return res.json(resultado);
+}</pre>
+        </div>
+        <p>O desenvolvedor solicita a análise do trecho a uma IA. Esta é a resposta hipotética:</p>
+        <div style="background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:.88rem;line-height:1.6;color:var(--ink-2);margin:10px 0;font-style:italic">"A função parece segura. O código converte a entrada para string, delega o processamento ao service e não realiza operações perigosas diretamente no controller."</div>
+        <p>Qual informação impede que aceitemos essa conclusão como definitiva?</p>
+        <div class="rt-escolhas" id="m5-escolhas">
+          <button class="rt-escolha-btn" data-val="A" type="button"><strong>A.</strong> Não sabemos como <code>relatorioService.gerar()</code> utiliza o valor.</button>
+          <button class="rt-escolha-btn" data-val="B" type="button"><strong>B.</strong> Toda função que chama um service é insegura.</button>
+          <button class="rt-escolha-btn" data-val="C" type="button"><strong>C.</strong> A conversão para string comprova a segurança da entrada.</button>
+        </div>
+        <div class="rt-explicacao" id="m5-resp">
+          <p>A IA descreveu características visíveis do trecho, mas concluiu mais do que as evidências permitem. O comportamento da função chamada permanece desconhecido. Para continuar a análise, devemos investigar sua implementação e os componentes utilizados por ela.</p>
+          <p><strong>Exemplo de pergunta complementar para a IA:</strong></p>
+          <blockquote style="border-left:3px solid var(--orange);padding:8px 14px;margin:8px 0;font-style:italic;font-size:.86rem;color:var(--ink-2)">"Analise o fluxo da variável <code>codigo</code> entre o controller e o service apresentado. Identifique quais informações ainda são necessárias para avaliar os riscos. Não confirme vulnerabilidades sem evidências do código."</blockquote>
+        </div>
+        <p class="rt-conceito" id="m5-conceito" style="display:none">Conceito principal: a IA pode formular <span class="tt-term" tabindex="0">hipóteses<span class="tt-box">Possível explicação que ainda precisa ser confirmada por evidências.</span></span>, mas a conclusão deve ser sustentada por evidências.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MODAL 6: Comparar técnicas ═══ -->
+  <div class="rt-overlay" hidden id="rt-modal-6" role="dialog" aria-modal="true" aria-labelledby="rt-m6-titulo">
+    <div class="rt-modal">
+      <div class="rt-modal-header">
+        <h2 class="rt-modal-titulo" id="rt-m6-titulo">Por que diferentes técnicas encontram resultados diferentes?</h2>
+        <button class="rt-modal-fechar" data-fechar type="button" aria-label="Fechar modal"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="rt-modal-body">
+        <p>Imagine que uma equipe está investigando um endpoint fictício de consulta de pedidos. Selecione cada abordagem para ver o que ela pode contribuir:</p>
+        <div class="rt-tec-cards">
+          <button class="rt-tec-card" aria-pressed="false" data-tec="m6-t1" type="button"><h4>Revisao manual</h4></button>
+          <button class="rt-tec-card" aria-pressed="false" data-tec="m6-t2" type="button"><h4>Semgrep</h4></button>
+          <button class="rt-tec-card" aria-pressed="false" data-tec="m6-t3" type="button"><h4>CodeQL</h4></button>
+          <button class="rt-tec-card" aria-pressed="false" data-tec="m6-t4" type="button"><h4>IA</h4></button>
+        </div>
+        <div class="rt-tec-detalhe" id="m6-t1">
+          <p><strong>Pergunta que ajuda a responder:</strong> as permissoes e as regras de negócio estao sendo respeitadas?</p>
+          <p><strong>Evidência possível:</strong> ausência de verificação de proprietário antes de retornar o pedido.</p>
+          <p><strong>Limitação:</strong> depende do conhecimento do analista e consome mais tempo em bases grandes.</p>
+        </div>
+        <div class="rt-tec-detalhe" id="m6-t2">
+          <p><strong>Pergunta que ajuda a responder:</strong> esse padrão sintático aparece no código?</p>
+          <p><strong>Evidência possível:</strong> alerta sobre acesso a <code>req.params.id</code> sem validação de tipo.</p>
+          <p><strong>Limitação:</strong> identifica padrões configurados nas regras; não rastreia fluxo entre funções por padrão.</p>
+        </div>
+        <div class="rt-tec-detalhe" id="m6-t3">
+          <p><strong>Pergunta que ajuda a responder:</strong> esse valor pode alcançar uma operação sensível ao longo de diferentes funções?</p>
+          <p><strong>Evidência possível:</strong> trajetória de <code>req.params.id</code> até <code>repositorio.buscarPorId()</code>.</p>
+          <p><strong>Limitação:</strong> depende dos modelos de fluxo disponíveis; pode não cobrir bibliotecas não modeladas.</p>
+        </div>
+        <div class="rt-tec-detalhe" id="m6-t4">
+          <p><strong>Pergunta que ajuda a responder:</strong> quais hipóteses de risco merecem investigação?</p>
+          <p><strong>Evidência possível:</strong> sugestão de verificar autorização por objeto antes de retornar o pedido.</p>
+          <p><strong>Limitação:</strong> pode apresentar conclusões sem evidências; suas hipóteses precisam de verificação manual.</p>
+        </div>
+        <div class="rt-pergunta">Se o Semgrep não sinalizar um problema encontrado manualmente, isso significa que a revisão manual estava incorreta?</div>
+        <div class="rt-reveal-wrap">
+          <button class="rt-reveal-btn" type="button">Ver resposta</button>
+        </div>
+        <div class="rt-explicacao" id="m6-resp">Não necessariamente. A ausência de um alerta pode decorrer de uma regra que não cobre aquele cenário, de uma limitação de modelagem ou de uma diferença entre o que a ferramenta procura e o que precisa ser verificado na aplicação. Também é possível que a hipótese manual não se confirme. <strong>As técnicas são complementares. Nenhuma delas deve ser tratada como diagnóstico completo e automatico de segurança.</strong></div>
+        <p class="rt-conceito">Conceito principal: as técnicas são complementares. Nenhuma delas deve ser tratada como diagnóstico completo e automático de segurança.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var sec = document.getElementById('roteiro');
+    if(!sec) return;
+
+    // ── tooltips ──
+    sec.querySelectorAll('.tt-term').forEach(function(el){
+      function abrir(e){
+        if(e.type==='click'||e.type==='touchstart'){
+          var isOpen = el.getAttribute('data-tt')==='open';
+          sec.querySelectorAll('.tt-term[data-tt="open"]').forEach(function(o){o.removeAttribute('data-tt');});
+          if(!isOpen) el.setAttribute('data-tt','open');
+          if(e.type==='touchstart') e.preventDefault();
+        } else if(e.type==='mouseenter'||e.type==='focus'){
+          sec.querySelectorAll('.tt-term[data-tt="open"]').forEach(function(o){o.removeAttribute('data-tt');});
+          el.setAttribute('data-tt','open');
+        }
+      }
+      function fechar(){el.removeAttribute('data-tt');}
+      el.addEventListener('mouseenter',abrir);
+      el.addEventListener('mouseleave',fechar);
+      el.addEventListener('focus',abrir);
+      el.addEventListener('blur',fechar);
+      el.addEventListener('click',abrir);
+      el.addEventListener('touchstart',abrir,{passive:false});
+    });
+    document.addEventListener('click',function(e){
+      if(!e.target.closest('.tt-term')){
+        sec.querySelectorAll('.tt-term[data-tt="open"]').forEach(function(o){o.removeAttribute('data-tt');});
+      }
+    });
+
+    // ── modal management ──
+    var modalAtual = null;
+    var abrirBtn = null;
+
+    function abrirModal(id){
+      var m = document.getElementById(id);
+      if(!m) return;
+      if(modalAtual) fecharModal();
+      m.removeAttribute('hidden');
+      document.body.style.overflow='hidden';
+      modalAtual = m;
+      var primeiro = m.querySelector('button,a,[tabindex="0"]');
+      if(primeiro) primeiro.focus();
+    }
+
+    function fecharModal(){
+      if(!modalAtual) return;
+      modalAtual.setAttribute('hidden','');
+      document.body.style.overflow='';
+      if(abrirBtn){ abrirBtn.focus(); abrirBtn=null; }
+      modalAtual=null;
+    }
+
+    sec.querySelectorAll('.rt-ver-btn').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        abrirBtn = btn;
+        abrirModal(btn.getAttribute('data-modal'));
+      });
+    });
+
+    sec.querySelectorAll('[data-fechar]').forEach(function(btn){
+      btn.addEventListener('click',fecharModal);
+    });
+
+    sec.querySelectorAll('.rt-overlay').forEach(function(ov){
+      ov.addEventListener('click',function(e){
+        if(e.target===ov) fecharModal();
+      });
+      ov.addEventListener('keydown',function(e){
+        if(e.key==='Escape') fecharModal();
+        if(e.key==='Tab'){
+          var focusable = Array.from(ov.querySelectorAll('button,[tabindex="0"],a,input'));
+          if(!focusable.length) return;
+          var first=focusable[0], last=focusable[focusable.length-1];
+          if(e.shiftKey){ if(document.activeElement===first){e.preventDefault();last.focus();} }
+          else { if(document.activeElement===last){e.preventDefault();first.focus();} }
+        }
+      });
+    });
+
+    // ── copy buttons ──
+    sec.querySelectorAll('.rt-copy-btn').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var pre = btn.nextElementSibling;
+        if(!pre) return;
+        var txt = pre.textContent||'';
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){
+            btn.textContent='Copiado!';
+            setTimeout(function(){btn.textContent='Copiar';},1500);
+          });
+        } else {
+          var ta=document.createElement('textarea');
+          ta.value=txt; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          btn.textContent='Copiado!';
+          setTimeout(function(){btn.textContent='Copiar';},1500);
+        }
+      });
+    });
+
+    // ── Modal 1: selectable items ──
+    var m1 = document.getElementById('rt-modal-1');
+    if(m1){
+      m1.querySelectorAll('.rt-sel-item').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var pressed = btn.getAttribute('aria-pressed')==='true';
+          m1.querySelectorAll('.rt-sel-item').forEach(function(b){b.setAttribute('aria-pressed','false');});
+          m1.querySelectorAll('.rt-explicacao[id^="m1-info"]').forEach(function(d){d.classList.remove('rt-vis');});
+          if(!pressed){
+            btn.setAttribute('aria-pressed','true');
+            var target = document.getElementById(btn.getAttribute('data-info'));
+            if(target) target.classList.add('rt-vis');
+          }
+        });
+      });
+      var m1RevBtn = m1.querySelector('.rt-reveal-btn');
+      var m1Resp = document.getElementById('m1-resp');
+      if(m1RevBtn&&m1Resp){
+        m1RevBtn.addEventListener('click',function(){
+          m1Resp.classList.add('rt-vis');
+          m1RevBtn.closest('.rt-reveal-wrap').style.display='none';
+        });
+      }
+    }
+
+    // ── Modal 2: flow nodes ──
+    var m2 = document.getElementById('rt-modal-2');
+    if(m2){
+      m2.querySelectorAll('.rt-flow-node').forEach(function(node){
+        node.addEventListener('click',function(){
+          var target = node.getAttribute('data-detalhe');
+          var already = node.classList.contains('rt-ativo');
+          m2.querySelectorAll('.rt-flow-node').forEach(function(n){n.classList.remove('rt-ativo');});
+          m2.querySelectorAll('.rt-flow-detalhe').forEach(function(d){d.classList.remove('rt-vis');});
+          if(!already){
+            node.classList.add('rt-ativo');
+            var det = document.getElementById(target);
+            if(det) det.classList.add('rt-vis');
+          }
+        });
+      });
+      var m2RevBtn = m2.querySelector('.rt-reveal-btn');
+      var m2Resp = document.getElementById('m2-resp');
+      if(m2RevBtn&&m2Resp){
+        m2RevBtn.addEventListener('click',function(){
+          m2Resp.classList.add('rt-vis');
+          m2RevBtn.closest('.rt-reveal-wrap').style.display='none';
+        });
+      }
+    }
+
+    // ── Modal 3: quiz A/B/C, correct=B ──
+    var m3 = document.getElementById('rt-modal-3');
+    if(m3){
+      var m3resp = document.getElementById('m3-resp');
+      var m3ex = document.getElementById('m3-ex');
+      var m3conceito = document.getElementById('m3-conceito');
+      m3.querySelectorAll('.rt-escolha-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(btn.disabled) return;
+          var correto = btn.getAttribute('data-val')==='B';
+          m3.querySelectorAll('.rt-escolha-btn').forEach(function(b){b.disabled=true;});
+          btn.classList.add(correto?'rt-certo':'rt-errado');
+          if(!correto){
+            m3.querySelectorAll('.rt-escolha-btn').forEach(function(b){
+              if(b.getAttribute('data-val')==='B') b.classList.add('rt-certo');
+            });
+          }
+          if(m3resp){m3resp.classList.add('rt-vis');}
+          if(m3ex){m3ex.style.display='';}
+          if(m3conceito){m3conceito.style.display='';}
+        });
+      });
+    }
+
+    // ── Modal 4: checklist + reveal ──
+    var m4 = document.getElementById('rt-modal-4');
+    if(m4){
+      m4.querySelectorAll('.rt-check-item').forEach(function(item){
+        item.addEventListener('click',function(){
+          var pressed = item.getAttribute('aria-pressed')==='true';
+          item.setAttribute('aria-pressed', pressed?'false':'true');
+        });
+      });
+      var m4RevBtn = m4.querySelector('.rt-reveal-btn');
+      var m4Resp = document.getElementById('m4-resp');
+      var m4conceito = document.getElementById('m4-conceito');
+      if(m4RevBtn&&m4Resp){
+        m4RevBtn.addEventListener('click',function(){
+          m4Resp.classList.add('rt-vis');
+          if(m4conceito) m4conceito.style.display='';
+          m4RevBtn.closest('.rt-reveal-wrap').style.display='none';
+        });
+      }
+    }
+
+    // ── Modal 5: quiz A/B/C, correct=A ──
+    var m5 = document.getElementById('rt-modal-5');
+    if(m5){
+      var m5resp = document.getElementById('m5-resp');
+      var m5conceito = document.getElementById('m5-conceito');
+      m5.querySelectorAll('.rt-escolha-btn').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          if(btn.disabled) return;
+          var correto = btn.getAttribute('data-val')==='A';
+          m5.querySelectorAll('.rt-escolha-btn').forEach(function(b){b.disabled=true;});
+          btn.classList.add(correto?'rt-certo':'rt-errado');
+          if(!correto){
+            m5.querySelectorAll('.rt-escolha-btn').forEach(function(b){
+              if(b.getAttribute('data-val')==='A') b.classList.add('rt-certo');
+            });
+          }
+          if(m5resp){m5resp.classList.add('rt-vis');}
+          if(m5conceito){m5conceito.style.display='';}
+        });
+      });
+    }
+
+    // ── Modal 6: technique cards ──
+    var m6 = document.getElementById('rt-modal-6');
+    if(m6){
+      m6.querySelectorAll('.rt-tec-card').forEach(function(card){
+        card.addEventListener('click',function(){
+          var target = card.getAttribute('data-tec');
+          var already = card.getAttribute('aria-pressed')==='true';
+          m6.querySelectorAll('.rt-tec-card').forEach(function(c){c.setAttribute('aria-pressed','false');});
+          m6.querySelectorAll('.rt-tec-detalhe').forEach(function(d){d.classList.remove('rt-vis');});
+          if(!already){
+            card.setAttribute('aria-pressed','true');
+            var det = document.getElementById(target);
+            if(det) det.classList.add('rt-vis');
+          }
+        });
+      });
+      var m6RevBtn = m6.querySelector('.rt-reveal-btn');
+      var m6Resp = document.getElementById('m6-resp');
+      if(m6RevBtn&&m6Resp){
+        m6RevBtn.addEventListener('click',function(){
+          m6Resp.classList.add('rt-vis');
+          m6RevBtn.closest('.rt-reveal-wrap').style.display='none';
+        });
+      }
+    }
+
+  })();
+  </script>
 </section>
 
 <section class="cena" data-nome="Conceito: Da AST ao comportamento possível" id="conceito-1">
