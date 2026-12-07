@@ -67,13 +67,9 @@
 .wu-zone-dep .wu-zone-label{color:var(--muted)}
 .wu-impact-label{font-size:.78rem;color:#C0392B;font-weight:600;display:block}
 .wu-impact-note{font-size:.72rem;color:var(--muted);display:block;margin-top:2px}
-.wu-conn{display:flex;flex-direction:column;align-items:center;padding:3px 0}
-.wu-conn-line{width:2px;height:16px;background:var(--orange)}
-.wu-conn-arr{font-size:1rem;color:var(--orange);line-height:1}
-.wu-conn.dashed .wu-conn-line{background:repeating-linear-gradient(to bottom,var(--muted) 0,var(--muted) 4px,transparent 4px,transparent 8px)}
-.wu-conn.dashed .wu-conn-arr{color:var(--muted)}
-.wu-conn.danger .wu-conn-line{background:repeating-linear-gradient(to bottom,#C0392B 0,#C0392B 4px,transparent 4px,transparent 8px)}
-.wu-conn.danger .wu-conn-arr{color:#C0392B}
+.wu-conn{display:flex;justify-content:center;align-items:center;padding:4px 0;color:var(--orange)}
+.wu-conn.dashed{color:var(--muted)}
+.wu-conn.danger{color:#C0392B}
 .wu-comp{display:flex;align-items:flex-start;gap:8px;width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .14s,background .14s;margin-bottom:6px;position:relative}
 .wu-comp:last-child{margin-bottom:0}
 .wu-comp:hover,.wu-comp:focus-visible{border-color:var(--orange);outline:none}
@@ -87,7 +83,7 @@
 .role-sink{background:#FDF0EE;color:#9B2020}
 .wu-comp-name{font-weight:600;font-size:.88rem;display:block}
 .wu-comp-sub{font-size:.76rem;color:var(--ink-2);display:block;margin-top:1px}
-.wu-inner-arr{text-align:center;font-size:.85rem;color:var(--orange);padding:2px 0}
+.wu-inner-arr{display:flex;justify-content:center;align-items:center;padding:2px 0;color:var(--orange)}
 .wu-flow-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
 .wu-flow-ctr{font-size:.82rem;color:var(--muted);min-width:40px;text-align:center}
 .wu-detail{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin-top:12px}
@@ -258,7 +254,7 @@ html[data-theme=dark] pre.wu-code .jchg{background:#0a2a0a;color:#78c878}
             <span class="wu-vis-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </button>
         </div>
-        <div class="wu-conn" id="wuc0"><div class="wu-conn-line"></div><div class="wu-conn-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+        <div class="wu-conn" id="wuc0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
         <div class="wu-zone wu-zone-app">
           <span class="wu-zone-label">Aplicação</span>
           <button class="wu-comp" data-ci="1" aria-pressed="false">
@@ -279,7 +275,7 @@ html[data-theme=dark] pre.wu-code .jchg{background:#0a2a0a;color:#78c878}
             <span class="wu-vis-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </button>
         </div>
-        <div class="wu-conn dashed" id="wuc1"><div class="wu-conn-line"></div><div class="wu-conn-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+        <div class="wu-conn dashed" id="wuc1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
         <div class="wu-zone wu-zone-dep">
           <span class="wu-zone-label">Dependência externa</span>
           <button class="wu-comp sink-comp" data-ci="4" aria-pressed="false">
@@ -288,7 +284,7 @@ html[data-theme=dark] pre.wu-code .jchg{background:#0a2a0a;color:#78c878}
             <span class="wu-vis-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           </button>
         </div>
-        <div class="wu-conn danger" id="wuc2"><div class="wu-conn-line"></div><div class="wu-conn-arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+        <div class="wu-conn danger" id="wuc2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
         <div class="wu-zone-impact">
           <span class="wu-impact-label">Possível impacto externo</span>
           <span class="wu-impact-note">Apenas sob condições vulneráveis (versão e configuração específicas)</span>
