@@ -440,21 +440,21 @@ logger.info(normalizado);</pre></div>
         </div>
         <p class="wu-ai-olbl">Qual avaliação desse parecer é tecnicamente mais adequada?</p>
         <div id="ai-opts">
-          <button class="wu-ai-opt" aria-pressed="false" data-opt="A"><strong>A — Aceitar o parecer</strong>Como não existem operações SQL nem execução de comandos, a chamada de logging não exige investigação.</button>
-          <button class="wu-ai-opt" aria-pressed="false" data-opt="B"><strong>B — Confirmar vulnerabilidade</strong>O parecer está incorreto e já podemos confirmar que o código é vulnerável ao Log4Shell.</button>
-          <button class="wu-ai-opt" aria-pressed="false" data-opt="C" data-correct><strong>C — Investigação necessária</strong>O parecer é insuficiente: não avaliou a versão da biblioteca, o comportamento do componente nem as condições de propagação.</button>
+          <button class="wu-ai-opt" aria-pressed="false" data-opt="A"><strong>A: Aceitar o parecer</strong>Como não existem operações SQL nem execução de comandos, a chamada de logging não exige investigação.</button>
+          <button class="wu-ai-opt" aria-pressed="false" data-opt="B"><strong>B: Confirmar vulnerabilidade</strong>O parecer está incorreto e já podemos confirmar que o código é vulnerável ao Log4Shell.</button>
+          <button class="wu-ai-opt" aria-pressed="false" data-opt="C" data-correct><strong>C: Investigação necessária</strong>O parecer é insuficiente: não avaliou a versão da biblioteca, o comportamento do componente nem as condições de propagação.</button>
         </div>
         <div style="margin-top:12px"><button class="btn prim" id="ai-ver" disabled>Ver análise</button></div>
       </div>
       <div class="wu-ai-stage" id="ai-s3" hidden>
-        <div class="wu-ai-fb" id="ai-fb-A" hidden><strong>A — Conclusão insuficiente.</strong> A ausência de operação perigosa explícita não demonstra que o fluxo seja seguro. Bibliotecas e componentes externos podem introduzir comportamentos que não aparecem diretamente na função analisada.</div>
-        <div class="wu-ai-fb" id="ai-fb-B" hidden><strong>B — Conclusão precipitada.</strong> Não podemos confirmar Log4Shell apenas porque existe uma chamada a <code>logger.info()</code> com dados recebidos por HTTP. É necessário identificar a biblioteca, sua versão e as condições de processamento relevantes.</div>
-        <div class="wu-ai-fb ok" id="ai-fb-C" hidden><strong>C — Investigação fundamentada. <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></strong> A IA descreveu corretamente algumas características do trecho, mas extrapolou sua conclusão. Precisamos investigar: implementação de logging, versão efetiva, processamento da mensagem, origem do dado, controles presentes.</div>
+        <div class="wu-ai-fb" id="ai-fb-A" hidden><strong>A: Conclusão insuficiente.</strong> A ausência de operação perigosa explícita não demonstra que o fluxo seja seguro. Bibliotecas e componentes externos podem introduzir comportamentos que não aparecem diretamente na função analisada.</div>
+        <div class="wu-ai-fb" id="ai-fb-B" hidden><strong>B: Conclusão precipitada.</strong> Não podemos confirmar Log4Shell apenas porque existe uma chamada a <code>logger.info()</code> com dados recebidos por HTTP. É necessário identificar a biblioteca, sua versão e as condições de processamento relevantes.</div>
+        <div class="wu-ai-fb ok" id="ai-fb-C" hidden><strong>C: Investigação fundamentada. <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></strong> A IA descreveu corretamente algumas características do trecho, mas extrapolou sua conclusão. Precisamos investigar: implementação de logging, versão efetiva, processamento da mensagem, origem do dado, controles presentes.</div>
         <div style="margin-top:12px"><button class="btn" id="ai-rev" style="display:inline-flex;align-items:center;gap:5px">Ver parecer revisado <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></div>
       </div>
       <div class="wu-ai-stage" id="ai-s4" hidden>
         <div class="wu-ai-parecer-rev">
-          <div class="wu-ai-plbl">Parecer revisado — mais fundamentado</div>
+          <div class="wu-ai-plbl">Parecer revisado: mais fundamentado</div>
           <blockquote>"Os dados do cabeçalho <code>User-Agent</code> chegam a uma chamada de logging. O código isolado não comprova uma vulnerabilidade, mas também não permite descartar riscos associados à biblioteca utilizada. Recomendo verificar a implementação e a versão efetiva do Log4j, sua configuração e o processamento das mensagens."</blockquote>
         </div>
         <dl class="wu-ai-cmp">
@@ -503,7 +503,7 @@ var COMPS=[
  exp:'O serviço encaminha o texto para a biblioteca de logging. Isoladamente, essa chamada pode parecer rotineira. Precisamos conhecer qual implementação e versão da biblioteca está sendo utilizada.',
  q:'Que informação sobre o ambiente ainda precisamos conhecer para avaliar a segurança dessa chamada?',
  ans:'Precisamos conhecer: a biblioteca e a versão efetivamente utilizadas, sua configuração, e as condições em que o conteúdo recebido será processado.'},
-{key:'log4j',role:'Sink (cenário vulnerável)',rc:'role-sink',name:'Log4j — processamento',
+{key:'log4j',role:'Sink (cenário vulnerável)',rc:'role-sink',name:'Log4j: processamento',
  code:'<span class="jcm">// Dentro do Log4j (versão vulnerável)</span>\n<span class="jcm">// Mensagem: "Consulta a pedidos: &lt;valor externo&gt;"</span>\n<span class="jcm">//</span>\n<span class="jcm">// Processamento de lookups em ambiente vulnerável:</span>\n<span class="jcm">// pode desencadear operações JNDI</span>',
  exp:'Em determinadas versões vulneráveis, o processamento de mensagens contendo expressões especiais de lookup podia desencadear operações JNDI inseguras. Esse comportamento ocorre dentro da dependência.',
  q:'Por que o risco não aparece necessariamente no código da aplicação apresentado nos componentes anteriores?',
@@ -1524,7 +1524,7 @@ res.redirect(destino);</pre>
 </style>
 
 <!-- ═══════════════════════════════════════════════════════
-     SLIDE 4 — FUNDAMENTAÇÃO TEÓRICA · 1
+     SLIDE 4: FUNDAMENTAÇÃO TEÓRICA · 1
      Do padrão ao caminho dos dados
      ═══════════════════════════════════════════════════════ -->
 <section class="cena" data-nome="Fundamentação: AST, CFG e fluxo de dados" id="conceito-1">
@@ -1635,7 +1635,7 @@ export function exportarRelatorio(formato: string): void {
                   <div style="position:absolute;top:0;left:calc(25% - 0.75px);width:1.5px;height:100%;background:var(--muted)"></div>
                   <div style="position:absolute;top:0;right:calc(25% - 0.75px);width:1.5px;height:100%;background:var(--muted)"></div>
                 </div>
-                <!-- filhos: space-around alinha centros em 25% e 75% — igual às hastes acima -->
+                <!-- filhos: space-around alinha centros em 25% e 75%, igual às hastes acima -->
                 <div style="display:flex;width:76%;margin:0 auto;justify-content:space-around;gap:8px">
                   <div style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1">
                     <button class="ast-nd" data-ast="callee" aria-pressed="false" tabindex="0">Callee</button>
@@ -1794,7 +1794,7 @@ export function exportarRelatorio(formato: string): void {
 </section>
 
 <!-- ═══════════════════════════════════════════════════════
-     SLIDE 5 — FUNDAMENTAÇÃO TEÓRICA · 2
+     SLIDE 5: FUNDAMENTAÇÃO TEÓRICA · 2
      Taint Analysis: quatro papéis no mesmo fluxo
      ═══════════════════════════════════════════════════════ -->
 <section class="cena" data-nome="Fundamentação: Taint Analysis" id="conceito-2">
@@ -1812,7 +1812,7 @@ export function exportarRelatorio(formato: string): void {
 
     <!-- Toggle original / com controles -->
     <div class="s47-block">
-      <h3 class="s47-h3">O fluxo no mesmo código — clique em cada elemento</h3>
+      <h3 class="s47-h3">O fluxo no mesmo código: clique em cada elemento</h3>
       <div class="s5-toggle" role="group" aria-label="Alternar fluxo">
         <button class="s5-tog-btn on" data-fl="orig" id="s5-tog-orig">Fluxo original</button>
         <button class="s5-tog-btn" data-fl="ctrl" id="s5-tog-ctrl">Fluxo com controles</button>
@@ -1830,7 +1830,7 @@ export function exportarRelatorio(formato: string): void {
               <div class="taint-arr">↓</div>
               <button class="taint-nd" data-tn="fmt" aria-pressed="false">
                 <span class="taint-role">Propagação</span>
-                <span class="taint-body"><span class="taint-name">formato</span><span class="taint-sub">Atribuição — valor igual à entrada</span></span>
+                <span class="taint-body"><span class="taint-name">formato</span><span class="taint-sub">Atribuição: valor igual à entrada</span></span>
               </button>
               <div class="taint-arr">↓</div>
               <button class="taint-nd" data-tn="trim" aria-pressed="false">
@@ -1865,7 +1865,7 @@ export function exportarRelatorio(formato: string): void {
               <div class="taint-arr">↓</div>
               <button class="taint-nd barrier" data-tn="barrier" aria-pressed="false">
                 <span class="taint-role">Barreira</span>
-                <span class="taint-body"><span class="taint-name">Lista de valores permitidos</span><span class="taint-sub">"pdf" ou "csv" — valores não permitidos são rejeitados</span></span>
+                <span class="taint-body"><span class="taint-name">Lista de valores permitidos</span><span class="taint-sub">"pdf" ou "csv"; valores não permitidos são rejeitados</span></span>
               </button>
               <div class="taint-arr blocked-arr">↓ (somente valores permitidos)</div>
               <button class="taint-nd tn-sink" data-tn="execf" aria-pressed="false">
@@ -1873,7 +1873,7 @@ export function exportarRelatorio(formato: string): void {
                 <span class="taint-body"><span class="taint-name">execFile("report-tool", ["--format", normalizado])</span><span class="taint-sub">Sem shell; argumento separado do executável</span></span>
               </button>
             </div>
-            <p class="s47-note">Essa combinação — lista de valores permitidos + execFile — reduz o risco específico discutido. Adequação final depende da implementação e do contexto.</p>
+            <p class="s47-note">Essa combinação (lista de valores permitidos + execFile) reduz o risco específico discutido. Adequação final depende da implementação e do contexto.</p>
           </div>
         </div>
 
@@ -1907,7 +1907,7 @@ export function exportarRelatorio(formato: string): void {
 
     <div class="s47-block">
       <h3 class="s47-h3">O que um resultado de Taint Analysis significa?</h3>
-      <p class="s47-p">Se uma ferramenta identifica um caminho entre source e sink, isso representa uma <strong>hipótese de risco</strong> que precisa ser investigada. Se não identifica, isso também não garante ausência de vulnerabilidade — o resultado depende das fontes e destinos definidos, das operações modeladas, das barreiras reconhecidas e das limitações de cobertura.</p>
+      <p class="s47-p">Se uma ferramenta identifica um caminho entre source e sink, isso representa uma <strong>hipótese de risco</strong> que precisa ser investigada. Se não identifica, isso também não garante ausência de vulnerabilidade; o resultado depende das fontes e destinos definidos, das operações modeladas, das barreiras reconhecidas e das limitações de cobertura.</p>
     </div>
 
     <div class="s47-trans">
@@ -1919,7 +1919,7 @@ export function exportarRelatorio(formato: string): void {
 </section>
 
 <!-- ═══════════════════════════════════════════════════════
-     SLIDE 6 — FUNDAMENTAÇÃO TEÓRICA · 3
+     SLIDE 6: FUNDAMENTAÇÃO TEÓRICA · 3
      Fluxo intermodular e autorização
      ═══════════════════════════════════════════════════════ -->
 <section class="cena" data-nome="Fundamentação: Fluxo intermodular e autorização" id="conceito-3">
@@ -2005,7 +2005,7 @@ export function exportarRelatorio(formato: string): void {
 </section>
 
 <!-- ═══════════════════════════════════════════════════════
-     SLIDE 7 — APLICAÇÃO RÁPIDA · INTERAÇÃO 1
+     SLIDE 7: APLICAÇÃO RÁPIDA · INTERAÇÃO 1
      Investigação guiada
      ═══════════════════════════════════════════════════════ -->
 <section class="cena" data-nome="Investigação guiada" id="interacao-1">
@@ -2171,11 +2171,11 @@ if(s4rep)initRepTabs(s4rep,'s4');
 
 /* ── AST ── */
 var AST={
-  call:{role:'CallExpression',exp:'Nó raiz. Representa a chamada completa exec(comando) — a operação que está sendo analisada.',code:'exec(comando)'},
+  call:{role:'CallExpression',exp:'Nó raiz. Representa a chamada completa exec(comando), a operação que está sendo analisada.',code:'exec(comando)'},
   callee:{role:'Callee',exp:'Identifica qual função está sendo chamada. Permite localizar a função exec.',code:'exec'},
   args:{role:'Arguments',exp:'Lista de argumentos. Contém a variável comando. A AST não revela de onde veio seu valor.',code:'(comando)'},
-  exec:{role:'Identifier — nome da função',exp:'Nome da função chamada. Regras de análise buscam este nó para localizar chamadas a exec.',code:'exec'},
-  comando:{role:'Identifier — argumento',exp:'Nome da variável passada como argumento. A AST não informa sua origem — isso exige análise de fluxo.',code:'comando'}
+  exec:{role:'Identifier: nome da função',exp:'Nome da função chamada. Regras de análise buscam este nó para localizar chamadas a exec.',code:'exec'},
+  comando:{role:'Identifier: argumento',exp:'Nome da variável passada como argumento. A AST não informa sua origem; isso exige análise de fluxo.',code:'comando'}
 };
 var astDet=document.getElementById('s4-ast-det');
 var astPh=document.querySelector('#s4-ast-info .s47-rph');
@@ -2240,9 +2240,9 @@ document.getElementById('s4-cfg-reset').addEventListener('click',function(){
 /* ── Data Flow (Slide 4) ── */
 var DFD={
   src:{role:'Source',exp:'req.body.formato recebe informação do cliente HTTP. Este é o ponto de entrada do rastreamento.',code:'const formato = req.body.formato;'},
-  formato:{role:'Propagação — atribuição',exp:'O valor é atribuído à variável formato. O dado continua sendo o fornecido pelo cliente.',code:'const formato = req.body.formato;'},
-  trim:{role:'Propagação — transformação',exp:'trim() remove espaços das extremidades. O resultado normalizado ainda carrega a influência do dado original.',code:'const normalizado = formato.trim();'},
-  concat:{role:'Propagação — interpolação',exp:'O valor normalizado é interpolado em uma string maior. O resultado comando ainda depende do conteúdo externo.',code:'const comando = `report-tool --format ${normalizado}`;'},
+  formato:{role:'Propagação: atribuição',exp:'O valor é atribuído à variável formato. O dado continua sendo o fornecido pelo cliente.',code:'const formato = req.body.formato;'},
+  trim:{role:'Propagação: transformação',exp:'trim() remove espaços das extremidades. O resultado normalizado ainda carrega a influência do dado original.',code:'const normalizado = formato.trim();'},
+  concat:{role:'Propagação: interpolação',exp:'O valor normalizado é interpolado em uma string maior. O resultado comando ainda depende do conteúdo externo.',code:'const comando = `report-tool --format ${normalizado}`;'},
   exec:{role:'Sink (operação sensível)',exp:'exec(comando) pode executar comandos via shell. Se comando for influenciado por dados externos sem controles adequados, a operação merece investigação.',code:'exec(comando);'}
 };
 var dfDet=document.getElementById('s4-df-det');
@@ -2269,11 +2269,11 @@ document.getElementById('s4-df-reset').addEventListener('click',function(){
 /* ── Slide 5: Taint flow ── */
 var TND={
   src:{role:'Source',exp:'req.body.formato é o ponto de entrada. O dado não pode ser presumido como seguro apenas por ter sido recebido.',code:'const formato = req.body.formato;'},
-  fmt:{role:'Propagação — atribuição',exp:'O valor é atribuído a formato. A influência da entrada se mantém.',code:'const formato = req.body.formato;'},
-  trim:{role:'Propagação — transformação',exp:'trim() remove espaços, mas não neutraliza o risco para execução de comandos. A variável normalizado ainda carrega a influência.',code:'const normalizado = formato.trim();'},
-  concat:{role:'Propagação — interpolação',exp:'A string interpolada ainda depende do conteúdo de normalizado. O taint se propaga.',code:'const comando = `report-tool --format ${normalizado}`;'},
+  fmt:{role:'Propagação: atribuição',exp:'O valor é atribuído a formato. A influência da entrada se mantém.',code:'const formato = req.body.formato;'},
+  trim:{role:'Propagação: transformação',exp:'trim() remove espaços, mas não neutraliza o risco para execução de comandos. A variável normalizado ainda carrega a influência.',code:'const normalizado = formato.trim();'},
+  concat:{role:'Propagação: interpolação',exp:'A string interpolada ainda depende do conteúdo de normalizado. O taint se propaga.',code:'const comando = `report-tool --format ${normalizado}`;'},
   sink:{role:'Sink',exp:'exec(comando) usa um shell para executar o comando. Argumento influenciado por dado externo sem controles adequados representa risco investigável.',code:'exec(comando);'},
-  src2:{role:'Source',exp:'Mesmo ponto de entrada — req.body.formato.',code:'const formato = req.body.formato;'},
+  src2:{role:'Source',exp:'Mesmo ponto de entrada: req.body.formato.',code:'const formato = req.body.formato;'},
   norm:{role:'Propagação',exp:'Normalização do valor antes do controle.',code:'const normalizado = formato.trim().toLowerCase();'},
   barrier:{role:'Barreira',exp:'A lista de valores permitidos rejeita entradas que não são "pdf" ou "csv". Valores não permitidos lançam exceção antes da operação sensível.',code:'if (normalizado !== "pdf" && normalizado !== "csv") {\n  throw new Error("Formato não permitido");\n}'},
   execf:{role:'Sink (com mitigação)',exp:'execFile recebe executável fixo e lista de argumentos separados, sem usar shell por padrão. O argumento está restrito aos valores permitidos.',code:'execFile("report-tool", ["--format", normalizado]);'}
