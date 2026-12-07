@@ -677,8 +677,8 @@ document.getElementById('ai-rev').addEventListener('click',function(){
 #roteiro .rt-escolhas{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 #roteiro .rt-escolha-btn{background:var(--sunk);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;text-align:left;cursor:pointer;font-size:.88rem;line-height:1.5;width:100%;transition:border-color .15s,background .15s}
 #roteiro .rt-escolha-btn:hover:not([disabled]){border-color:var(--orange)}
-#roteiro .rt-escolha-btn.rt-certo{border-color:var(--good);background:var(--good-soft);color:#1a3a1a}
-#roteiro .rt-escolha-btn.rt-errado{border-color:#c9444a;background:#fff5f5;color:#5a1a1a}
+#roteiro .rt-escolha-btn.rt-certo{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+#roteiro .rt-escolha-btn.rt-errado{border-color:var(--bad,#c9444a);background:var(--bad-soft,#f8e0dc);color:var(--bad,#b53228)}
 #roteiro .rt-escolha-btn[disabled]{cursor:default}
 /* flow trace */
 #roteiro .rt-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;padding:12px 14px;background:var(--sunk);border-radius:8px;border:1px solid var(--line)}
@@ -714,7 +714,7 @@ document.getElementById('ai-rev').addEventListener('click',function(){
 #roteiro .rt-tec-detalhe p:last-child{margin:0}
 /* tooltip */
 #roteiro .tt-term{border-bottom:2px dotted var(--orange);cursor:help;position:relative;display:inline}
-#roteiro .tt-box{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.78rem;line-height:1.4;padding:6px 10px;border-radius:6px;white-space:nowrap;max-width:260px;white-space:normal;z-index:800;pointer-events:none;opacity:0;transition:opacity .15s}
+#roteiro .tt-box{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.78rem;line-height:1.4;padding:6px 10px;border-radius:6px;white-space:normal;max-width:360px;min-width:200px;z-index:800;pointer-events:none;opacity:0;transition:opacity .15s}
 #roteiro .tt-term[data-tt="open"] .tt-box{opacity:1}
 /* table */
 #roteiro .rt-tabela{width:100%;border-collapse:collapse;font-size:.86rem;margin:12px 0}
@@ -965,6 +965,7 @@ function enviar(conteudo: string) {
           <p>Nesse cenário, um controle apropriado pode envolver a validação dos destinos permitidos:</p>
         </div>
         <div class="rt-code-wrap" id="m3-ex" style="display:none">
+          <button class="rt-copy-btn" type="button">Copiar</button>
           <pre>const destinosPermitidos = new Set([
   "/inicio",
   "/perfil"
@@ -1363,156 +1364,1046 @@ res.redirect(destino);</pre>
   </script>
 </section>
 
-<section class="cena" data-nome="Conceito: Da AST ao comportamento possível" id="conceito-1">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 1</p><h2>Da AST ao comportamento possível: três representações</h2></div>
-    <div class="section-text"><div class="learning-grid">
-      <article class="study-card"><span class="study-card-no">01</span><p><strong>AST (Abstract Syntax Tree):</strong> representa construções do código como chamadas, expressões e declarações. Útil para procurar a forma de um programa.</p></article>
-      <article class="study-card"><span class="study-card-no">02</span><p><strong>CFG (Control Flow Graph):</strong> descreve caminhos possíveis de execução, sujeitos a condições e desvios. Uma condição <code>typeof x === 'string'</code> comprova tipo, mas não torna um dado seguro.</p></article>
-      <article class="study-card"><span class="study-card-no">03</span><p><strong>Grafo de fluxo de dados:</strong> descreve relações entre origens e usos de valores. Permite rastrear como um dado externo chega a uma operação sensível através de chamadas e atribuições.</p></article>
-      <article class="study-card"><span class="study-card-no">04</span><p>O CodeQL fornece bibliotecas para análise de fluxo de dados em JavaScript/TypeScript, distinguindo nós AST de nós de fluxo. Combinações das três representações aumentam a cobertura, mas nenhuma elimina todos os falsos negativos.</p></article>
-    </div></div>
-  </div>
-</section>
+<style>
+/* ── slides 4-7 shared ─────────────────────────────── */
+.s47-block{margin-top:28px}
+.s47-h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin:0 0 10px}
+.s47-p{font-size:.93rem;line-height:1.65;color:var(--ink-2)}
+.s47-note{background:var(--surface);border-left:3px solid var(--muted);border-radius:0 6px 6px 0;padding:8px 12px;font-size:.82rem;color:var(--ink-2);margin:10px 0}
+.s47-trans{background:var(--surface);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:.9rem;line-height:1.6}
+/* tooltips */
+.cena .tt-term{border-bottom:1.5px dotted var(--orange-ink);cursor:help;position:relative;display:inline}
+.cena .tt-box{position:absolute;z-index:300;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.77rem;line-height:1.5;padding:8px 12px;border-radius:8px;width:230px;max-width:calc(100vw - 24px);pointer-events:none;opacity:0;transition:opacity .14s;text-align:left;white-space:normal;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.cena .tt-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--ink)}
+.cena .tt-term[data-tt="open"] .tt-box{opacity:1;pointer-events:auto}
+/* two-col compare */
+.s47-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.s47-col{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.88rem}
+.s47-col-ok{border-color:var(--good)}
+.s47-col-warn{border-color:var(--orange)}
+.s47-col-lbl{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.s47-col-ok .s47-col-lbl{color:var(--good)}
+.s47-col-warn .s47-col-lbl{color:var(--orange-ink)}
+.s47-col ul{margin:0;padding-left:16px}
+.s47-col li{margin-bottom:3px}
+/* code tabs */
+.s47-ctabs{margin:14px 0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.s47-ctabbar{display:flex;background:var(--surface);border-bottom:1.5px solid var(--line)}
+.s47-ctab{flex:0 0 auto;padding:7px 14px;background:none;border:none;font:inherit;font-size:.8rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.s47-ctab.on{color:var(--orange-ink);border-bottom-color:var(--orange)}
+.s47-cpanel{position:relative}
+.s47-cpanel[hidden]{display:none}
+.s47-ccopy{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:3px 8px;font:inherit;font-size:.72rem;color:var(--ink-2);cursor:pointer}
+.s47-ccopy:hover{border-color:var(--orange)}
+/* rep tabs */
+.s47-rtabs{margin:14px 0}
+.s47-rtabbar{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.s47-rtab{padding:6px 16px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer;transition:border-color .12s,background .12s}
+.s47-rtab.on{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
+.s47-rpanel{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:16px}
+.s47-rpanel[hidden]{display:none}
+.s47-rlayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.s47-rdiag{min-height:100px}
+.s47-rinfo{background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:14px;min-height:110px}
+.s47-rph{color:var(--muted);font-size:.82rem;text-align:center;padding:16px 0}
+.s47-rdet[hidden]{display:none}
+.s47-rdet-role{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:4px}
+.s47-rdet-exp{font-size:.84rem;line-height:1.55;margin-bottom:8px}
+.s47-rdet-code{display:block;background:var(--sunk);border-radius:5px;padding:5px 9px;font-size:.77rem;white-space:pre-wrap;word-break:break-all;font-family:var(--f-mono)}
+.s47-rinsight{background:var(--sunk);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:.87rem}
+.s47-rnote{font-size:.74rem;color:var(--muted);margin-top:7px;font-style:italic}
+/* AST tree (HTML) */
+.ast-tree{display:flex;flex-direction:column;align-items:center;gap:0;font-size:.82rem}
+.ast-row{display:flex;justify-content:space-around;width:100%;gap:8px}
+.ast-nd{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border:1.5px solid var(--line);border-radius:7px;background:var(--paper);cursor:pointer;font:inherit;font-size:.8rem;font-weight:600;color:var(--ink);transition:border-color .12s,background .12s;text-align:center;min-width:100px}
+.ast-nd:hover,.ast-nd:focus{border-color:var(--orange);outline:none}
+.ast-nd.on{background:var(--orange-soft);border-color:var(--orange)}
+.ast-nd.root{border-color:var(--orange-ink);font-size:.85rem}
+.ast-nd.leaf{background:var(--surface);font-weight:400}
+.ast-conn{display:flex;justify-content:space-around;width:80%;margin:0 auto}
+.ast-vline{width:2px;height:18px;background:var(--muted);margin:0 auto}
+.ast-hline{flex:1;height:0;border-top:1.5px solid var(--muted);margin-top:9px}
+/* CFG flow */
+.cfg-flow{display:flex;flex-direction:column;align-items:center;gap:0;font-size:.82rem}
+.cfg-nd{display:inline-flex;align-items:center;justify-content:center;padding:7px 14px;border:1.5px solid var(--line);border-radius:7px;background:var(--paper);cursor:pointer;font:inherit;font-size:.8rem;color:var(--ink);transition:border-color .12s,background .12s;text-align:center;min-width:120px;max-width:200px}
+.cfg-nd:hover,.cfg-nd:focus{border-color:var(--orange);outline:none}
+.cfg-nd.cond{border-style:dashed;border-color:var(--orange)}
+.cfg-nd.err{border-color:var(--bad)}
+.cfg-nd.ok{border-color:var(--good)}
+.cfg-nd.path-string{background:var(--good-soft);border-color:var(--good)}
+.cfg-nd.path-other{background:var(--bad-soft);border-color:var(--bad)}
+.cfg-down{width:2px;height:14px;background:var(--muted);margin:0 auto}
+.cfg-split{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin:4px 0}
+.cfg-branch{display:flex;flex-direction:column;align-items:center;gap:0}
+.cfg-blbl{font-size:.68rem;font-weight:700;padding:3px 0;color:var(--muted)}
+.cfg-branch-ok .cfg-blbl{color:var(--good)}
+.cfg-branch-err .cfg-blbl{color:var(--bad)}
+/* DF nodes */
+.df-flow{display:flex;flex-direction:column;gap:3px}
+.df-zlbl{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px;padding-left:2px}
+.df-nd{display:flex;flex-direction:column;width:100%;background:var(--paper);border:1.5px solid var(--line);border-radius:7px;padding:7px 11px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .12s,background .12s}
+.df-nd:hover{border-color:var(--orange)}
+.df-nd.on{background:var(--orange-soft);border-color:var(--orange)}
+.df-nd.traj{box-shadow:inset 3px 0 0 var(--orange)}
+.df-src{border-color:var(--orange);background:var(--orange-soft)}
+.df-sink{border-color:var(--bad);background:var(--bad-soft)}
+.df-nd-role{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.df-src .df-nd-role{color:var(--orange-ink)}
+.df-sink .df-nd-role{color:var(--bad)}
+.df-nd-name{font-size:.8rem;font-weight:600;margin-top:2px}
+.df-arr{font-size:.8rem;color:var(--muted);text-align:center;padding:1px 0}
+/* Comparison table */
+.s47-ctable table{width:100%;border-collapse:collapse;font-size:.85rem}
+.s47-ctable th,.s47-ctable td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.s47-ctable th{background:var(--surface);font-weight:700;font-size:.77rem}
+/* Taint flow (Slide 5) */
+.taint-flow{display:flex;flex-direction:column;gap:4px;position:relative}
+.taint-nd{display:flex;align-items:flex-start;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 13px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%;transition:border-color .12s,background .12s}
+.taint-nd:hover,.taint-nd:focus{border-color:var(--orange);outline:none}
+.taint-nd.on{background:var(--orange-soft);border-color:var(--orange)}
+.taint-nd.blocked{opacity:.45;cursor:default;border-style:dashed}
+.taint-nd.barrier{border-color:var(--good);background:var(--good-soft)}
+.tn-src{border-color:var(--orange);background:var(--orange-soft)}
+.tn-sink{border-color:var(--bad);background:var(--bad-soft)}
+.taint-role{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:var(--surface);flex-shrink:0;margin-top:2px}
+.tn-src .taint-role{background:var(--orange-soft);color:var(--orange-ink)}
+.tn-sink .taint-role{background:var(--bad-soft);color:var(--bad)}
+.taint-nd.barrier .taint-role{background:var(--good-soft);color:var(--good)}
+.taint-name{font-weight:600;font-size:.85rem;display:block}
+.taint-sub{font-size:.76rem;color:var(--ink-2);display:block;margin-top:1px}
+.taint-arr{text-align:center;font-size:.8rem;color:var(--muted);padding:1px 0}
+.taint-arr.blocked-arr{color:var(--bad)}
+.s5-toggle{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.s5-tog-btn{padding:6px 14px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer}
+.s5-tog-btn.on{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
+.s5-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+/* Layer diagram (Slide 6) */
+.layers-diag{display:flex;flex-direction:column;gap:3px}
+.layer-nd{display:flex;align-items:flex-start;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 13px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%;transition:border-color .12s,background .12s}
+.layer-nd:hover,.layer-nd:focus{border-color:var(--orange);outline:none}
+.layer-nd.on{background:var(--orange-soft);border-color:var(--orange)}
+.layer-nd.id-active{box-shadow:inset 3px 0 0 var(--orange)}
+.layer-nd.auth-active{box-shadow:inset 3px 0 0 var(--warn)}
+.layer-num{width:28px;height:28px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;flex-shrink:0}
+.layer-nd.on .layer-num{background:var(--orange-soft)}
+.layer-body{flex:1}
+.layer-title{font-weight:700;font-size:.88rem;margin-bottom:2px}
+.layer-sub{font-size:.76rem;color:var(--ink-2)}
+.layer-arr{text-align:center;color:var(--muted);font-size:.82rem;padding:1px 0}
+.s6-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.s6-info{background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:14px;min-height:120px}
+.s6-ph{color:var(--muted);font-size:.82rem;text-align:center;padding:16px 0}
+.s6-det[hidden]{display:none}
+.s6-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* Quiz (Slide 7) */
+.s7-quiz{max-width:680px}
+.s7-step{display:none}
+.s7-step.active{display:block}
+.s7-q-num{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.s7-q-code{margin:10px 0}
+.s7-choices{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.s7-choice{padding:10px 14px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.88rem;text-align:left;cursor:pointer;transition:border-color .12s,background .12s;color:var(--ink)}
+.s7-choice:hover{border-color:var(--orange)}
+.s7-choice.selected{border-color:var(--orange);background:var(--orange-soft)}
+.s7-choice.correct{border-color:var(--good);background:var(--good-soft)}
+.s7-choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.s7-fb{margin:10px 0;padding:11px 14px;border-radius:8px;font-size:.88rem;line-height:1.55;display:none}
+.s7-fb.show{display:block}
+.s7-fb.ok{background:var(--good-soft);border-left:4px solid var(--good)}
+.s7-fb.ko{background:var(--surface);border-left:4px solid var(--muted)}
+.s7-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.s7-synth{margin-top:24px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:18px;display:none}
+.s7-synth.show{display:block}
+.s7-synth-item{padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.s7-synth-item:last-child{border:none}
+/* responsive */
+@media(max-width:680px){
+  .s47-compare,.s47-rlayout,.s5-layout,.s6-layout{grid-template-columns:1fr}
+  .cfg-split{grid-template-columns:1fr}
+}
+</style>
 
-<section class="cena viz-scene" data-nome="Visual 1: Source → Propagação → Sink" id="visual-1">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Conceito em perspectiva</p><h2>O modelo de taint: quatro papéis no fluxo de dados</h2></div>
-    <div class="visual-panel">
-      <div class="viz-heading"><span class="viz-mark">DIAGRAMA</span><h3>Como um dado externo chega a uma operação sensível</h3></div>
-      <svg viewBox="0 0 460 438" xmlns="http://www.w3.org/2000/svg"
-           font-family="system-ui,-apple-system,sans-serif"
-           aria-label="Fluxo de taint: source, propagação, barreira e sink"
-           role="img" style="width:100%;max-width:460px;display:block;margin:0 auto 8px">
-        <style>
-          .tds-role{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-          .tds-name{font-size:14.5px;font-weight:700}
-          .tds-sub {font-size:11px}
-          .tds-src-bg{fill:#FFF8E1} .tds-src-bd{stroke:#E8A020;stroke-width:2;fill:none} .tds-src-role{fill:#9B7000}
-          .tds-prp-bg{fill:#F5F0EB} .tds-prp-bd{stroke:#B0A098;stroke-width:1.5;fill:none} .tds-prp-role{fill:#706860}
-          .tds-bar-bg{fill:#F0FAF3} .tds-bar-bd{stroke:#3DAA66;stroke-width:2;fill:none;stroke-dasharray:7 4} .tds-bar-role{fill:#1E7840}
-          .tds-snk-bg{fill:var(--bad-soft)} .tds-snk-bd{stroke:var(--bad);stroke-width:2;fill:none} .tds-snk-role{fill:var(--bad)}
-          .tds-ink{fill:#1A1512} .tds-ink2{fill:#6A6260}
-          .tds-arr{stroke:#C06428;stroke-width:2;fill:none} .tds-ah{fill:#C06428}
-          @media(prefers-color-scheme:dark){
-            .tds-src-bg{fill:#312500} .tds-prp-bg{fill:#2A2420} .tds-bar-bg{fill:#0A2810} .tds-snk-bg{fill:#2A0A07}
-            .tds-src-role{fill:#E8B040} .tds-prp-role{fill:#A09888} .tds-bar-role{fill:#5DCC8A} .tds-snk-role{fill:#E05040}
-            .tds-ink{fill:#EDE8E3} .tds-ink2{fill:#A09890}
-            .tds-arr{stroke:#E8803A} .tds-ah{fill:#E8803A}
-          }
-          html[data-theme=dark] .tds-src-bg{fill:#312500}
-          html[data-theme=dark] .tds-prp-bg{fill:#2A2420}
-          html[data-theme=dark] .tds-bar-bg{fill:#0A2810}
-          html[data-theme=dark] .tds-snk-bg{fill:#2A0A07}
-          html[data-theme=dark] .tds-src-role{fill:#E8B040}
-          html[data-theme=dark] .tds-prp-role{fill:#A09888}
-          html[data-theme=dark] .tds-bar-role{fill:#5DCC8A}
-          html[data-theme=dark] .tds-snk-role{fill:#E05040}
-          html[data-theme=dark] .tds-ink{fill:#EDE8E3}
-          html[data-theme=dark] .tds-ink2{fill:#A09890}
-          html[data-theme=dark] .tds-arr{stroke:#E8803A}
-          html[data-theme=dark] .tds-ah{fill:#E8803A}
-        </style>
-        <defs>
-          <marker id="tds-a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-            <path d="M1,2 L9,5 L1,8 Z" class="tds-ah"/>
-          </marker>
-        </defs>
-        <!-- SOURCE -->
-        <rect x="20" y="5"   width="380" height="92" rx="12" class="tds-src-bg"/>
-        <rect x="20" y="5"   width="380" height="92" rx="12" class="tds-src-bd"/>
-        <text x="40" y="27"  class="tds-role tds-src-role">Source</text>
-        <text x="40" y="51"  class="tds-name tds-ink">Entrada externa</text>
-        <text x="40" y="73"  class="tds-sub  tds-ink2">req.query · req.body · req.params</text>
-        <line x1="210" y1="97"  x2="210" y2="112" class="tds-arr" marker-end="url(#tds-a)"/>
-        <!-- PROPAGAÇÃO -->
-        <rect x="20" y="117" width="380" height="92" rx="12" class="tds-prp-bg"/>
-        <rect x="20" y="117" width="380" height="92" rx="12" class="tds-prp-bd"/>
-        <text x="40" y="139" class="tds-role tds-prp-role">Propagação</text>
-        <text x="40" y="163" class="tds-name tds-ink">Transferência do valor</text>
-        <text x="40" y="185" class="tds-sub  tds-ink2">Atribuição, parâmetro, retorno, concatenação</text>
-        <line x1="210" y1="209" x2="210" y2="224" class="tds-arr" marker-end="url(#tds-a)"/>
-        <!-- BARREIRA (opcional) -->
-        <rect x="20" y="229" width="380" height="92" rx="12" class="tds-bar-bg"/>
-        <rect x="20" y="229" width="380" height="92" rx="12" class="tds-bar-bd"/>
-        <text x="40" y="251" class="tds-role tds-bar-role">Barreira (opcional)</text>
-        <text x="40" y="275" class="tds-name tds-ink">Sanitização</text>
-        <text x="40" y="297" class="tds-sub  tds-ink2">Transformação adequada ao contexto do sink</text>
-        <line x1="210" y1="321" x2="210" y2="336" class="tds-arr" marker-end="url(#tds-a)"/>
-        <!-- SINK -->
-        <rect x="20" y="341" width="380" height="92" rx="12" class="tds-snk-bg"/>
-        <rect x="20" y="341" width="380" height="92" rx="12" class="tds-snk-bd"/>
-        <text x="40" y="363" class="tds-role tds-snk-role">Sink</text>
-        <text x="40" y="387" class="tds-name tds-ink">Operação sensível</text>
-        <text x="40" y="407" class="tds-sub  tds-ink2">exec(), consulta SQL, resposta HTTP,</text>
-        <text x="40" y="421" class="tds-sub  tds-ink2">leitura de caminho</text>
-      </svg>
-      <p class="viz-caption">Uma análise de taint rastreia se existe caminho de source a sink sem barreira adequada. A ausência de caminho encontrado não garante ausência de risco.</p>
-    </div>
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 4 — FUNDAMENTAÇÃO TEÓRICA · 1
+     Do padrão ao caminho dos dados
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Fundamentação: AST, CFG e fluxo de dados" id="conceito-1">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Fundamentação teórica · 1</p>
+    <h2>Do padrão ao caminho dos dados</h2>
   </div>
-</section>
+  <div class="section-text">
 
-<section class="cena" data-nome="Conceito: Sources, sinks e barreiras" id="conceito-2">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 2</p><h2>Sources, sinks, propagadores e barreiras na prática</h2></div>
-    <div class="section-text">
-      <div class="learning-grid">
-        <article class="study-card"><span class="study-card-no">01</span><p><strong>Source:</strong> ponto de entrada de dados potencialmente não confiáveis. Parâmetro HTTP, arquivo enviado pelo usuário ou mensagem de fila externa são exemplos.</p></article>
-        <article class="study-card"><span class="study-card-no">02</span><p><strong>Propagação:</strong> operações que transferem influência da entrada para outros valores: atribuição, concatenação, parâmetros e retornos de função.</p></article>
-        <article class="study-card"><span class="study-card-no">03</span><p><strong>Sink:</strong> operação em que controlar o argumento pode causar efeito de segurança: consulta não parametrizada, execução de shell, montagem de HTML, leitura de caminhos sensíveis.</p></article>
-        <article class="study-card"><span class="study-card-no">04</span><p><strong>Sanitizer / barreira:</strong> transformação ou checagem adequada ao contexto da sink que impede o fluxo inseguro. A validação de tipo (<code>typeof x === 'string'</code>) geralmente não é sanitização de comando.</p></article>
+    <!-- Por que um padrão não é suficiente -->
+    <div class="s47-block">
+      <h3 class="s47-h3">O que aprendemos na Aula 3?</h3>
+      <p class="s47-p">Utilizamos o <span class="tt-term" tabindex="0">Semgrep<span class="tt-box">Ferramenta de análise estática com suporte a padrões e Taint Analysis. Na Aula 3, o foco foi localizar padrões e triar alertas.</span></span> para localizar chamadas a <code>exec()</code> com uma regra como:</p>
+      <pre class="codigo"><code>pattern: exec($COMMAND, ...)</code></pre>
+      <p class="s47-p">O resultado identifica a presença da chamada. Mas algumas perguntas permanecem:</p>
+      <div class="s47-compare">
+        <div class="s47-col s47-col-ok">
+          <p class="s47-col-lbl">Já conseguimos identificar</p>
+          <ul>
+            <li>A chamada <code>exec()</code> existe no código</li>
+            <li>Qual arquivo e qual linha</li>
+            <li>Qual argumento aparece na chamada</li>
+          </ul>
+        </div>
+        <div class="s47-col s47-col-warn">
+          <p class="s47-col-lbl">Ainda precisamos investigar</p>
+          <ul>
+            <li>De onde veio o valor do argumento?</li>
+            <li>Passou por outras funções?</li>
+            <li>Em quais condições essa linha é executada?</li>
+            <li>Algum controle realmente neutraliza o risco?</li>
+          </ul>
+        </div>
       </div>
-      <div style="margin-top:16px">
-        <pre class="codigo"><code>// Exemplo: source → propagação → sink sem barreira
-function handle(req: { query: { filename?: string } }) {
-  const filename = req.query.filename;   // source: req.query
-  if (typeof filename === 'string') {    // verifica tipo, não sanitiza
-    exec(filename);                      // sink: exec com dado externo
+      <p class="s47-p">Para aprofundar essas perguntas, conheceremos três representações utilizadas na análise de programas: <span class="tt-term" tabindex="0">AST<span class="tt-box">Representação hierárquica das construções sintáticas do código.</span></span>, <span class="tt-term" tabindex="0">CFG<span class="tt-box">Grafo que representa caminhos possíveis de execução.</span></span> e grafo de fluxo de dados.</p>
+    </div>
+
+    <!-- Código de referência -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Um único código, três formas de observar</h3>
+      <p class="s47-p">API fictícia que solicita exportação de relatórios. <strong>Não é necessário executá-la.</strong></p>
+      <div class="s47-ctabs" id="s4-code">
+        <div class="s47-ctabbar" role="tablist">
+          <button class="s47-ctab on" role="tab" aria-selected="true" data-t="route">routes/relatorios.ts</button>
+          <button class="s47-ctab" role="tab" aria-selected="false" data-t="service">services/relatorioService.ts</button>
+        </div>
+        <div class="s47-cpanel" id="s4-panel-route">
+          <button class="s47-ccopy" data-src="s4-route" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code id="s4-route">import { Router } from "express";
+import { exportarRelatorio } from "../services/relatorioService";
+
+const router = Router();
+
+router.post("/relatorios/exportar", (req, res) => {
+  const formato = req.body.formato;
+
+  if (typeof formato !== "string") {
+    return res.status(400).json({ erro: "Formato inválido" });
+  }
+
+  exportarRelatorio(formato);
+
+  return res.status(202).json({ status: "solicitado" });
+});
+
+export default router;</code></pre>
+        </div>
+        <div class="s47-cpanel" id="s4-panel-service" hidden>
+          <button class="s47-ccopy" data-src="s4-service" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code id="s4-service">import { exec } from "node:child_process";
+
+export function exportarRelatorio(formato: string): void {
+  const normalizado = formato.trim();
+  const comando = `report-tool --format ${normalizado}`;
+  exec(comando);
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Três representações -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Três representações, três perguntas</h3>
+      <div class="s47-rtabs" id="s4-rep">
+        <div class="s47-rtabbar" role="tablist">
+          <button class="s47-rtab on" role="tab" aria-selected="true" data-r="ast"><span class="tt-term" tabindex="-1">AST<span class="tt-box">Representação hierárquica das construções sintáticas do código.</span></span></button>
+          <button class="s47-rtab" role="tab" aria-selected="false" data-r="cfg"><span class="tt-term" tabindex="-1">CFG<span class="tt-box">Grafo que representa caminhos possíveis de execução.</span></span></button>
+          <button class="s47-rtab" role="tab" aria-selected="false" data-r="df">Fluxo de dados</button>
+        </div>
+
+        <!-- AST panel -->
+        <div class="s47-rpanel" id="s4-rp-ast">
+          <div class="s47-rlayout">
+            <div class="s47-rdiag">
+              <p class="s47-p" style="font-size:.84rem;margin-bottom:12px"><strong>Como o código está estruturado?</strong> Clique em um nó.</p>
+              <div class="ast-tree" role="group" aria-label="Árvore AST de exec(comando)">
+                <button class="ast-nd root" data-ast="call" aria-pressed="false" tabindex="0">CallExpression</button>
+                <div class="ast-conn">
+                  <div style="flex:1;display:flex;justify-content:center"><div class="ast-vline"></div></div>
+                  <div style="flex:1;display:flex;justify-content:center"><div class="ast-vline"></div></div>
+                </div>
+                <div style="display:flex;width:85%;justify-content:space-between;padding:0 10px;gap:8px">
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1">
+                    <button class="ast-nd" data-ast="callee" aria-pressed="false" tabindex="0">Callee</button>
+                    <div class="ast-vline"></div>
+                    <button class="ast-nd leaf" data-ast="exec" aria-pressed="false" tabindex="0">exec</button>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:0;flex:1">
+                    <button class="ast-nd" data-ast="args" aria-pressed="false" tabindex="0">Arguments</button>
+                    <div class="ast-vline"></div>
+                    <button class="ast-nd leaf" data-ast="comando" aria-pressed="false" tabindex="0">comando</button>
+                  </div>
+                </div>
+              </div>
+              <p class="s47-rnote">Recorte didático. Não a árvore completa do parser.</p>
+            </div>
+            <div class="s47-rinfo" id="s4-ast-info">
+              <p class="s47-rph">Selecione um nó</p>
+              <div class="s47-rdet" id="s4-ast-det" hidden>
+                <p class="s47-rdet-role" id="s4-ast-role"></p>
+                <p class="s47-rdet-exp" id="s4-ast-exp"></p>
+                <code class="s47-rdet-code" id="s4-ast-code"></code>
+              </div>
+            </div>
+          </div>
+          <div class="s47-rinsight">
+            <p><strong>Uma regra encontra <code>exec(comando)</code>. Podemos concluir que <code>comando</code> contém dados do usuário?</strong></p>
+            <p><strong>Não.</strong> A AST mostra a estrutura da chamada, mas não revela de onde veio o valor. Isso exige análise de fluxo.</p>
+          </div>
+        </div>
+
+        <!-- CFG panel -->
+        <div class="s47-rpanel" id="s4-rp-cfg" hidden>
+          <div class="s47-rlayout">
+            <div class="s47-rdiag">
+              <p class="s47-p" style="font-size:.84rem;margin-bottom:12px"><strong>Quais caminhos podem ser executados?</strong> Clique em um nó ou simule um caminho.</p>
+              <div class="cfg-flow" role="group" aria-label="CFG da rota de exportação">
+                <button class="cfg-nd" id="cfg-entry" aria-pressed="false">req.body.formato</button>
+                <div class="cfg-down"></div>
+                <button class="cfg-nd cond" id="cfg-cond" aria-pressed="false">typeof formato !== "string"</button>
+                <div class="cfg-split">
+                  <div class="cfg-branch cfg-branch-err">
+                    <div class="cfg-blbl">Não é string</div>
+                    <button class="cfg-nd err" id="cfg-err" aria-pressed="false">Resposta 400</button>
+                    <div class="cfg-down"></div>
+                    <button class="cfg-nd" id="cfg-end-err" aria-pressed="false" style="font-size:.74rem;color:var(--muted)">Encerrar</button>
+                  </div>
+                  <div class="cfg-branch cfg-branch-ok">
+                    <div class="cfg-blbl">É string</div>
+                    <button class="cfg-nd ok" id="cfg-trim" aria-pressed="false">exportarRelatorio(formato)</button>
+                    <div class="cfg-down"></div>
+                    <button class="cfg-nd" id="cfg-end-ok" aria-pressed="false" style="font-size:.74rem;color:var(--muted)">Resposta 202</button>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                <button class="btn" id="s4-cfg-string">Simular: string</button>
+                <button class="btn" id="s4-cfg-other">Simular: outro tipo</button>
+                <button class="btn" id="s4-cfg-reset" style="color:var(--muted)">Limpar</button>
+              </div>
+            </div>
+            <div class="s47-rinfo" id="s4-cfg-info">
+              <p class="s47-rph">Selecione um nó ou simule</p>
+              <div class="s47-rdet" id="s4-cfg-det" hidden>
+                <p class="s47-rdet-role" id="s4-cfg-role"></p>
+                <p class="s47-rdet-exp" id="s4-cfg-exp"></p>
+                <code class="s47-rdet-code" id="s4-cfg-code"></code>
+              </div>
+            </div>
+          </div>
+          <div class="s47-rinsight">
+            <p><strong><code>typeof formato !== "string"</code> impede qualquer entrada perigosa?</strong></p>
+            <p><strong>Não.</strong> Verifica o tipo. Uma string ainda pode conter conteúdo inadequado para construir um comando.</p>
+          </div>
+          <p class="s47-rnote">Caminhos modelados estaticamente, não execuções reais.</p>
+        </div>
+
+        <!-- Data flow panel -->
+        <div class="s47-rpanel" id="s4-rp-df" hidden>
+          <div class="s47-rlayout">
+            <div class="s47-rdiag">
+              <p class="s47-p" style="font-size:.84rem;margin-bottom:12px"><strong>Como o valor chega à operação?</strong> Clique em um nó.</p>
+              <div class="df-flow">
+                <div class="df-zlbl">Route</div>
+                <button class="df-nd df-src" data-dfn="src" aria-pressed="false">
+                  <span class="df-nd-role">Source</span>
+                  <span class="df-nd-name">req.body.formato</span>
+                </button>
+                <div class="df-arr">↓</div>
+                <button class="df-nd" data-dfn="formato" aria-pressed="false">
+                  <span class="df-nd-role">Propagação</span>
+                  <span class="df-nd-name">formato</span>
+                </button>
+                <div class="df-arr">↓</div>
+                <div class="df-zlbl">Service</div>
+                <button class="df-nd" data-dfn="trim" aria-pressed="false">
+                  <span class="df-nd-role">Propagação</span>
+                  <span class="df-nd-name">formato.trim() → normalizado</span>
+                </button>
+                <div class="df-arr">↓</div>
+                <button class="df-nd" data-dfn="concat" aria-pressed="false">
+                  <span class="df-nd-role">Propagação</span>
+                  <span class="df-nd-name">`report-tool... ${normalizado}` → comando</span>
+                </button>
+                <div class="df-arr">↓</div>
+                <button class="df-nd df-sink" data-dfn="exec" aria-pressed="false">
+                  <span class="df-nd-role">Sink</span>
+                  <span class="df-nd-name">exec(comando)</span>
+                </button>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn prim" id="s4-df-traj">Mostrar trajetória</button>
+                <button class="btn" id="s4-df-reset">Limpar</button>
+              </div>
+            </div>
+            <div class="s47-rinfo" id="s4-df-info">
+              <p class="s47-rph">Selecione um nó</p>
+              <div class="s47-rdet" id="s4-df-det" hidden>
+                <p class="s47-rdet-role" id="s4-df-role"></p>
+                <p class="s47-rdet-exp" id="s4-df-exp"></p>
+                <code class="s47-rdet-code" id="s4-df-code"></code>
+              </div>
+            </div>
+          </div>
+          <div class="s47-rinsight">
+            <p><strong><code>trim()</code> remove a influência da entrada externa?</strong></p>
+            <p><strong>Não.</strong> O valor foi modificado, mas continua influenciado pelo dado original. <span class="tt-term" tabindex="0">Sanitização<span class="tt-box">Tratamento que neutraliza um risco específico no contexto de uso.</span></span> adequada depende do contexto da operação de destino.</p>
+          </div>
+          <p class="s47-rnote">Representação conceitual de um possível fluxo de <span class="tt-term" tabindex="0">taint<span class="tt-box">Rastreamento da influência de dados potencialmente não confiáveis.</span></span>. Não é resultado do CodeQL.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela comparativa -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Comparando as três representações</h3>
+      <div class="s47-ctable">
+        <table>
+          <thead><tr><th>Representação</th><th>Pergunta principal</th><th>Limitação isolada</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AST</strong></td><td>Como a operação está escrita?</td><td>Não revela a origem do valor</td></tr>
+            <tr><td><strong>CFG</strong></td><td>Em quais condições a operação pode ser alcançada?</td><td>Não garante segurança do conteúdo</td></tr>
+            <tr><td><strong>Fluxo de dados</strong></td><td>Como a entrada influencia a operação?</td><td>Não cobre todas as políticas de negócio</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="s47-p" style="margin-top:10px">As três representações são complementares. Uma operação pode ter estrutura válida, ser alcançável e ainda receber dados inadequados ao seu contexto.</p>
+      <p class="s47-note">O <span class="tt-term" tabindex="0">CodeQL<span class="tt-box">Ferramenta que permite consultar estruturas e relações do programa.</span></span> disponibiliza nós de AST, fluxo local, fluxo global (<span class="tt-term" tabindex="0">interprocedural<span class="tt-box">Análise que considera relações entre diferentes funções.</span></span>) e <span class="tt-term" tabindex="0">Taint Tracking<span class="tt-box">Rastreamento da influência de dados potencialmente não confiáveis, inclusive após transformações.</span></span>. Nós de AST e nós de fluxo de dados representam coisas diferentes, embora possam corresponder a partes relacionadas do programa.</p>
+    </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Identificamos o caminho de <code>req.body.formato</code> até <code>exec()</code>. Mas o que mantém ou interrompe essa influência? E como nomear formalmente cada papel nesse fluxo?
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 5 — FUNDAMENTAÇÃO TEÓRICA · 2
+     Taint Analysis: quatro papéis no mesmo fluxo
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Fundamentação: Taint Analysis" id="conceito-2">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Fundamentação teórica · 2</p>
+    <h2><span class="tt-term" tabindex="0">Taint Analysis<span class="tt-box">Rastreamento da influência de dados potencialmente não confiáveis, inclusive após certas transformações.</span></span>: quatro papéis no mesmo fluxo</h2>
+  </div>
+  <div class="section-text">
+
+    <div class="s47-block">
+      <p class="s47-p"><strong>Taint Analysis</strong> acompanha a influência de dados potencialmente não confiáveis ao longo do programa, podendo considerar transformações que produzem novos valores ainda influenciados pela entrada original. É diferente de um rastreamento restrito à preservação exata de um valor.</p>
+      <p class="s47-p">A técnica é útil para investigar dados HTTP usados em comandos, consultas SQL, HTML ou caminhos de arquivo.</p>
+    </div>
+
+    <!-- Toggle original / com controles -->
+    <div class="s47-block">
+      <h3 class="s47-h3">O fluxo no mesmo código — clique em cada elemento</h3>
+      <div class="s5-toggle" role="group" aria-label="Alternar fluxo">
+        <button class="s5-tog-btn on" data-fl="orig" id="s5-tog-orig">Fluxo original</button>
+        <button class="s5-tog-btn" data-fl="ctrl" id="s5-tog-ctrl">Fluxo com controles</button>
+      </div>
+
+      <div class="s5-layout">
+        <div>
+          <!-- Fluxo original -->
+          <div id="s5-flow-orig">
+            <div class="taint-flow">
+              <button class="taint-nd tn-src" data-tn="src" aria-pressed="false">
+                <span class="taint-role">Source</span>
+                <span class="taint-body"><span class="taint-name">req.body.formato</span><span class="taint-sub">Entrada HTTP não verificada</span></span>
+              </button>
+              <div class="taint-arr">↓</div>
+              <button class="taint-nd" data-tn="fmt" aria-pressed="false">
+                <span class="taint-role">Propagação</span>
+                <span class="taint-body"><span class="taint-name">formato</span><span class="taint-sub">Atribuição — valor igual à entrada</span></span>
+              </button>
+              <div class="taint-arr">↓</div>
+              <button class="taint-nd" data-tn="trim" aria-pressed="false">
+                <span class="taint-role">Propagação</span>
+                <span class="taint-body"><span class="taint-name">formato.trim() → normalizado</span><span class="taint-sub">trim() não neutraliza o risco</span></span>
+              </button>
+              <div class="taint-arr">↓</div>
+              <button class="taint-nd" data-tn="concat" aria-pressed="false">
+                <span class="taint-role">Propagação</span>
+                <span class="taint-body"><span class="taint-name">`report-tool... ${normalizado}` → comando</span><span class="taint-sub">Interpolação preserva a influência</span></span>
+              </button>
+              <div class="taint-arr">↓</div>
+              <button class="taint-nd tn-sink" data-tn="sink" aria-pressed="false">
+                <span class="taint-role">Sink</span>
+                <span class="taint-body"><span class="taint-name">exec(comando)</span><span class="taint-sub">Execução de comando via shell</span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fluxo com controles -->
+          <div id="s5-flow-ctrl" hidden>
+            <div class="taint-flow">
+              <button class="taint-nd tn-src" data-tn="src2" aria-pressed="false">
+                <span class="taint-role">Source</span>
+                <span class="taint-body"><span class="taint-name">req.body.formato</span><span class="taint-sub">Entrada HTTP</span></span>
+              </button>
+              <div class="taint-arr">↓</div>
+              <button class="taint-nd" data-tn="norm" aria-pressed="false">
+                <span class="taint-role">Propagação</span>
+                <span class="taint-body"><span class="taint-name">formato.trim().toLowerCase()</span><span class="taint-sub">Normalização do valor</span></span>
+              </button>
+              <div class="taint-arr">↓</div>
+              <button class="taint-nd barrier" data-tn="barrier" aria-pressed="false">
+                <span class="taint-role">Barreira</span>
+                <span class="taint-body"><span class="taint-name">Lista de valores permitidos</span><span class="taint-sub">"pdf" ou "csv" — valores não permitidos são rejeitados</span></span>
+              </button>
+              <div class="taint-arr blocked-arr">↓ (somente valores permitidos)</div>
+              <button class="taint-nd tn-sink" data-tn="execf" aria-pressed="false">
+                <span class="taint-role">Sink</span>
+                <span class="taint-body"><span class="taint-name">execFile("report-tool", ["--format", normalizado])</span><span class="taint-sub">Sem shell; argumento separado do executável</span></span>
+              </button>
+            </div>
+            <p class="s47-note">Essa combinação — lista de valores permitidos + execFile — reduz o risco específico discutido. Adequação final depende da implementação e do contexto.</p>
+          </div>
+        </div>
+
+        <!-- Info panel -->
+        <div class="s47-rinfo" id="s5-info">
+          <p class="s47-rph">Selecione um elemento do fluxo</p>
+          <div class="s47-rdet" id="s5-det" hidden>
+            <p class="s47-rdet-role" id="s5-det-role"></p>
+            <p class="s47-rdet-exp" id="s5-det-exp"></p>
+            <code class="s47-rdet-code" id="s5-det-code"></code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Flow vs Taint -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Uma distinção importante: <span class="tt-term" tabindex="0">Data Flow<span class="tt-box">Modelagem da transferência e utilização de valores no programa.</span></span> e <span class="tt-term" tabindex="0">Taint Analysis<span class="tt-box">Rastreamento da influência de dados potencialmente não confiáveis, inclusive após certas transformações.</span></span></h3>
+      <div class="s47-compare">
+        <div class="s47-col">
+          <p class="s47-col-lbl">Data Flow tradicional</p>
+          <p>Acompanha relações de transferência de valores, especialmente quando preservados entre operações.</p>
+        </div>
+        <div class="s47-col s47-col-warn">
+          <p class="s47-col-lbl">Taint Analysis</p>
+          <p>Amplia o rastreamento para incluir situações em que o valor é transformado, mas o novo resultado continua influenciado pelo dado original.</p>
+        </div>
+      </div>
+      <p class="s47-p">Exemplo: após <code>const normalizado = formato.trim()</code>, a variável <code>normalizado</code> contém um valor diferente, mas ainda influenciado pelo conteúdo externo.</p>
+    </div>
+
+    <div class="s47-block">
+      <h3 class="s47-h3">O que um resultado de Taint Analysis significa?</h3>
+      <p class="s47-p">Se uma ferramenta identifica um caminho entre source e sink, isso representa uma <strong>hipótese de risco</strong> que precisa ser investigada. Se não identifica, isso também não garante ausência de vulnerabilidade — o resultado depende das fontes e destinos definidos, das operações modeladas, das barreiras reconhecidas e das limitações de cobertura.</p>
+    </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Acompanhamos um valor entre a rota e um service. Em aplicações reais, o fluxo pode atravessar várias camadas. E existe uma distinção importante: rastrear dados não significa conhecer todas as regras que determinam se uma operação é permitida.
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 6 — FUNDAMENTAÇÃO TEÓRICA · 3
+     Fluxo intermodular e autorização
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Fundamentação: Fluxo intermodular e autorização" id="conceito-3">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Fundamentação teórica · 3</p>
+    <h2>Fluxo <span class="tt-term" tabindex="0">intermodular<span class="tt-box">Relação que atravessa módulos ou componentes.</span></span> e <span class="tt-term" tabindex="0">autorização<span class="tt-box">Verificação das operações que o usuário pode realizar sobre um recurso.</span></span></h2>
+  </div>
+  <div class="section-text">
+
+    <div class="s47-block">
+      <p class="s47-p">Em uma API organizada em camadas, uma requisição pode atravessar diferentes componentes. A investigação de uma operação pode exigir a análise de vários arquivos.</p>
+      <p class="s47-p"><strong>Cenário:</strong> somente usuários com perfil MANAGER podem aprovar pedidos pertencentes à sua organização.</p>
+    </div>
+
+    <!-- Layer diagram -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Clique em cada camada para ver o código e as perguntas de investigação</h3>
+      <div class="s6-layout">
+        <div>
+          <div class="layers-diag" role="group" aria-label="Camadas da aplicação">
+            <button class="layer-nd" id="l-route" data-ln="route" aria-pressed="false">
+              <span class="layer-num">R</span>
+              <span class="layer-body"><span class="layer-title">Route</span><span class="layer-sub">Define o endpoint e aplica middleware de <span class="tt-term" tabindex="0">autenticação<span class="tt-box">Verificação da identidade do usuário.</span></span></span></span>
+            </button>
+            <div class="layer-arr">↓</div>
+            <button class="layer-nd" id="l-ctrl" data-ln="ctrl" aria-pressed="false">
+              <span class="layer-num">C</span>
+              <span class="layer-body"><span class="layer-title">Controller</span><span class="layer-sub">Recebe os parâmetros e encaminha ao service</span></span>
+            </button>
+            <div class="layer-arr">↓</div>
+            <button class="layer-nd" id="l-svc" data-ln="svc" aria-pressed="false">
+              <span class="layer-num">S</span>
+              <span class="layer-body"><span class="layer-title">Service</span><span class="layer-sub">Aplica (ou deveria aplicar) as regras de negócio</span></span>
+            </button>
+            <div class="layer-arr">↓</div>
+            <button class="layer-nd" id="l-repo" data-ln="repo" aria-pressed="false">
+              <span class="layer-num">DB</span>
+              <span class="layer-body"><span class="layer-title">Repository</span><span class="layer-sub">Acessa o banco de dados via consulta parametrizada</span></span>
+            </button>
+          </div>
+          <div class="s6-btns">
+            <button class="btn" id="s6-track-id">Rastrear identificador</button>
+            <button class="btn" id="s6-track-auth">Verificar autorização</button>
+            <button class="btn" id="s6-track-reset" style="color:var(--muted)">Limpar</button>
+          </div>
+        </div>
+        <div class="s6-info" id="s6-info">
+          <p class="s6-ph">Selecione uma camada</p>
+          <div class="s6-det" id="s6-det" hidden>
+            <p class="s47-rdet-role" id="s6-det-role"></p>
+            <pre class="codigo" style="font-size:.74rem;margin:8px 0"><code id="s6-det-code"></code></pre>
+            <p style="font-size:.82rem;line-height:1.5" id="s6-det-exp"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Duas investigações -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Duas investigações diferentes</h3>
+      <div class="s47-compare">
+        <div class="s47-col s47-col-ok">
+          <p class="s47-col-lbl">Investigação A: fluxo de dados</p>
+          <p><strong>Pergunta:</strong> o identificador recebido na URL chega à consulta do banco?</p>
+          <p style="margin-top:6px;font-size:.84rem">Uma análise de <span class="tt-term" tabindex="0">fluxo de dados<span class="tt-box">Modelagem da transferência e utilização de valores no programa.</span></span> pode acompanhar esse caminho, se a biblioteca for modelada.</p>
+        </div>
+        <div class="s47-col s47-col-warn">
+          <p class="s47-col-lbl">Investigação B: política de autorização</p>
+          <p><strong>Pergunta:</strong> o usuário autenticado tem permissão para aprovar esse pedido?</p>
+          <p style="margin-top:6px;font-size:.84rem">Depende do perfil, da organização, do estado do pedido e da política da aplicação. Rastrear o ID não responde a isso sozinho.</p>
+        </div>
+      </div>
+      <p class="s47-p" style="margin-top:10px">O CodeQL pode contribuir quando há consultas que representam essas condições, mas não descobre automaticamente as regras de negócio de uma organização.</p>
+    </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Temos três perspectivas complementares: estrutura, fluxo e política de segurança. Vamos utilizá-las para tomar decisões de investigação fundamentadas, distinguindo padrão encontrado, hipótese e vulnerabilidade confirmada.
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 7 — APLICAÇÃO RÁPIDA · INTERAÇÃO 1
+     Investigação guiada
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Investigação guiada" id="interacao-1">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Aplicação rápida · interação 1</p>
+    <h2>Encontrar um caminho é o começo da investigação</h2>
+  </div>
+  <div class="section-text">
+
+    <p class="s47-p">Dois cenários dos slides anteriores. Analise os trechos, selecione sua conclusão e compare as justificativas. Não é necessário executar código.</p>
+
+    <div class="s7-quiz" id="s7-quiz">
+
+      <!-- Etapa 1 -->
+      <div class="s7-step active" id="s7-s1">
+        <p class="s7-q-num">Etapa 1 de 4</p>
+        <h3 class="s47-h3">A verificação de tipo</h3>
+        <div class="s7-q-code">
+          <pre class="codigo"><code>const formato = req.body.formato;
+
+if (typeof formato !== "string") {
+  return res.status(400).json({ erro: "Formato inválido" });
+}
+
+exportarRelatorio(formato); // → exec(comando)</code></pre>
+        </div>
+        <p class="s47-p">Qual conclusão é sustentada pelo código?</p>
+        <div class="s7-choices" role="group">
+          <button class="s7-choice" data-v="0">A. A verificação de tipo impede que o valor contenha conteúdo perigoso para o shell.</button>
+          <button class="s7-choice" data-v="1">B. A entrada pode continuar influenciando o comando mesmo após a verificação de tipo.</button>
+          <button class="s7-choice" data-v="2">C. O TypeScript neutraliza automaticamente o conteúdo antes da execução.</button>
+        </div>
+        <div class="s7-fb" id="s7-fb1"></div>
+        <div class="s7-actions">
+          <button class="btn prim" id="s7-next1" disabled>Próxima etapa →</button>
+        </div>
+      </div>
+
+      <!-- Etapa 2 -->
+      <div class="s7-step" id="s7-s2">
+        <p class="s7-q-num">Etapa 2 de 4</p>
+        <h3 class="s47-h3">Qual alteração trata melhor o risco?</h3>
+        <p class="s47-p">Três propostas para o service:</p>
+        <div class="s7-choices" role="group">
+          <button class="s7-choice" data-v="0">A. Renomear a variável <code>formato</code> para <code>formatoSeguro</code>.</button>
+          <button class="s7-choice" data-v="1">B. Aplicar <code>trim()</code> e continuar interpolando em <code>exec()</code>.</button>
+          <button class="s7-choice" data-v="2">C. Restringir a valores conhecidos e usar <code>execFile()</code> com executável fixo e argumentos separados.</button>
+        </div>
+        <div class="s7-fb" id="s7-fb2"></div>
+        <div class="s7-actions">
+          <button class="btn prim" id="s7-next2" disabled>Próxima etapa →</button>
+        </div>
+      </div>
+
+      <!-- Etapa 3 -->
+      <div class="s7-step" id="s7-s3">
+        <p class="s7-q-num">Etapa 3 de 4</p>
+        <h3 class="s47-h3">O usuário pode aprovar o pedido?</h3>
+        <div class="s7-q-code">
+          <pre class="codigo"><code>router.post("/pedidos/:id/aprovar", authenticate, aprovarPedido);</code></pre>
+        </div>
+        <p class="s47-p">Qual informação precisamos investigar antes de afirmar que a aprovação está autorizada?</p>
+        <div class="s7-choices" role="group">
+          <button class="s7-choice" data-v="0">A. Apenas se o identificador é um número.</button>
+          <button class="s7-choice" data-v="1">B. Se a consulta ao banco utiliza Prisma.</button>
+          <button class="s7-choice" data-v="2">C. Se o usuário cumpre a política de aprovação para o pedido e sua organização.</button>
+        </div>
+        <div class="s7-fb" id="s7-fb3"></div>
+        <div class="s7-actions">
+          <button class="btn prim" id="s7-next3" disabled>Próxima etapa →</button>
+        </div>
+      </div>
+
+      <!-- Etapa 4 -->
+      <div class="s7-step" id="s7-s4">
+        <p class="s7-q-num">Etapa 4 de 4</p>
+        <h3 class="s47-h3">A ferramenta não encontrou um caminho</h3>
+        <p class="s47-p">Uma análise estática é executada e apresenta zero ocorrências para uma determinada consulta.</p>
+        <div class="s7-choices" role="group">
+          <button class="s7-choice" data-v="0">A. A aplicação está livre de vulnerabilidades.</button>
+          <button class="s7-choice" data-v="1">B. A consulta não identificou caminhos correspondentes ao modelo; ainda podem existir riscos não cobertos.</button>
+          <button class="s7-choice" data-v="2">C. A revisão manual deve ser descartada.</button>
+        </div>
+        <div class="s7-fb" id="s7-fb4"></div>
+        <div class="s7-actions">
+          <button class="btn prim" id="s7-finish" disabled>Ver síntese →</button>
+          <button class="btn" id="s7-redo" style="display:none">Refazer</button>
+        </div>
+      </div>
+
+      <!-- Síntese -->
+      <div class="s7-synth" id="s7-synth">
+        <h3 class="s47-h3">Síntese da investigação</h3>
+        <p class="s47-p" style="margin-bottom:12px">Uma investigação fundamentada distingue:</p>
+        <div class="s7-synth-item"><strong>O padrão encontrado:</strong> qual operação foi identificada?</div>
+        <div class="s7-synth-item"><strong>O caminho possível:</strong> como os dados podem alcançar essa operação?</div>
+        <div class="s7-synth-item"><strong>O controle existente:</strong> quais condições realmente afetam o risco?</div>
+        <div class="s7-synth-item"><strong>A política de segurança:</strong> a operação é permitida para aquele usuário e recurso?</div>
+        <div class="s7-synth-item"><strong>A evidência disponível:</strong> o que podemos confirmar e o que é hipótese?</div>
+        <p class="s47-p" style="margin-top:12px">Nos próximos conteúdos, aprenderemos como o <span class="tt-term" tabindex="0">CodeQL<span class="tt-box">Ferramenta que permite consultar estruturas e relações do programa.</span></span> representa trajetórias e quais informações precisamos fornecer para que a análise seja útil.</p>
+        <div style="margin-top:12px"><button class="btn" id="s7-redo2">Refazer atividade</button></div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</section>
+
+<script>
+(function(){
+/* ── Tooltips ── */
+document.querySelectorAll('#conceito-1 .tt-term,#conceito-2 .tt-term,#conceito-3 .tt-term,#interacao-1 .tt-term').forEach(function(el){
+  function open(){el.setAttribute('data-tt','open');}
+  function close(){el.removeAttribute('data-tt');}
+  el.addEventListener('mouseenter',open);
+  el.addEventListener('mouseleave',close);
+  el.addEventListener('focus',open);
+  el.addEventListener('blur',close);
+  el.addEventListener('click',function(e){e.stopPropagation();el.getAttribute('data-tt')==='open'?close():open();});
+});
+
+/* ── Shared: code tabs ── */
+function initCodeTabs(container){
+  var tabs=container.querySelectorAll('.s47-ctab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var key=tab.dataset.t;
+      tabs.forEach(function(t){t.classList.toggle('on',t===tab);t.setAttribute('aria-selected',t===tab?'true':'false');});
+      container.querySelectorAll('.s47-cpanel').forEach(function(p){p.id==='s4-panel-'+key?p.removeAttribute('hidden'):p.setAttribute('hidden','');});
+    });
+  });
+}
+var s4code=document.getElementById('s4-code');
+if(s4code)initCodeTabs(s4code);
+
+/* ── Copy buttons ── */
+document.querySelectorAll('.s47-ccopy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.dataset.src);
+    if(!el)return;
+    navigator.clipboard&&navigator.clipboard.writeText(el.textContent).then(function(){
+      var orig=btn.innerHTML;btn.textContent='Copiado!';
+      setTimeout(function(){btn.innerHTML=orig;},1500);
+    });
+  });
+});
+
+/* ── Shared: rep tabs ── */
+function initRepTabs(container,prefix){
+  var tabs=container.querySelectorAll('.s47-rtab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var key=tab.dataset.r;
+      tabs.forEach(function(t){t.classList.toggle('on',t===tab);t.setAttribute('aria-selected',t===tab?'true':'false');});
+      container.querySelectorAll('.s47-rpanel').forEach(function(p){p.id===prefix+'-rp-'+key?p.removeAttribute('hidden'):p.setAttribute('hidden','');});
+    });
+  });
+}
+var s4rep=document.getElementById('s4-rep');
+if(s4rep)initRepTabs(s4rep,'s4');
+
+/* ── AST ── */
+var AST={
+  call:{role:'CallExpression',exp:'Nó raiz. Representa a chamada completa exec(comando) — a operação que está sendo analisada.',code:'exec(comando)'},
+  callee:{role:'Callee',exp:'Identifica qual função está sendo chamada. Permite localizar a função exec.',code:'exec'},
+  args:{role:'Arguments',exp:'Lista de argumentos. Contém a variável comando. A AST não revela de onde veio seu valor.',code:'(comando)'},
+  exec:{role:'Identifier — nome da função',exp:'Nome da função chamada. Regras de análise buscam este nó para localizar chamadas a exec.',code:'exec'},
+  comando:{role:'Identifier — argumento',exp:'Nome da variável passada como argumento. A AST não informa sua origem — isso exige análise de fluxo.',code:'comando'}
+};
+var astDet=document.getElementById('s4-ast-det');
+var astPh=document.querySelector('#s4-ast-info .s47-rph');
+document.querySelectorAll('[data-ast]').forEach(function(nd){
+  nd.addEventListener('click',function(){
+    var d=AST[nd.dataset.ast];if(!d)return;
+    document.querySelectorAll('[data-ast]').forEach(function(n){n.classList.remove('on');n.setAttribute('aria-pressed','false');});
+    nd.classList.add('on');nd.setAttribute('aria-pressed','true');
+    document.getElementById('s4-ast-role').textContent=d.role;
+    document.getElementById('s4-ast-exp').textContent=d.exp;
+    document.getElementById('s4-ast-code').textContent=d.code;
+    if(astPh)astPh.style.display='none';
+    astDet.removeAttribute('hidden');
+  });
+  nd.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nd.click();}});
+});
+
+/* ── CFG ── */
+var CFG_DATA={
+  'cfg-entry':{role:'Entrada',exp:'O endpoint recebe req.body.formato. Neste ponto, o dado é externo e não passou por nenhum controle.',code:'const formato = req.body.formato;'},
+  'cfg-cond':{role:'Decisão',exp:'A condição verifica se o valor é string. Dependendo do resultado, a execução segue por um dos dois caminhos.',code:'if (typeof formato !== "string")'},
+  'cfg-err':{role:'Caminho de erro',exp:'Se a verificação falhar, a rota responde 400 e encerra. A operação exportarRelatorio não é chamada neste caminho.',code:'return res.status(400).json({ erro: "Formato inválido" });'},
+  'cfg-trim':{role:'Chamada ao service',exp:'Quando a condição é satisfeita, exportarRelatorio é chamado com o valor de formato.',code:'exportarRelatorio(formato);'},
+  'cfg-end-err':{role:'Encerramento',exp:'O caminho termina aqui quando a verificação falha.',code:'// encerrar'},
+  'cfg-end-ok':{role:'Resposta final',exp:'A rota responde ao cliente após o service ser chamado.',code:'return res.status(202).json({ status: "solicitado" });'}
+};
+var cfgDet=document.getElementById('s4-cfg-det');
+var cfgPh=document.querySelector('#s4-cfg-info .s47-rph');
+document.querySelectorAll('#s4-rp-cfg [id^="cfg-"]').forEach(function(nd){
+  if(!CFG_DATA[nd.id])return;
+  nd.addEventListener('click',function(){
+    var d=CFG_DATA[nd.id];
+    document.getElementById('s4-cfg-role').textContent=d.role;
+    document.getElementById('s4-cfg-exp').textContent=d.exp;
+    document.getElementById('s4-cfg-code').textContent=d.code;
+    if(cfgPh)cfgPh.style.display='none';
+    cfgDet.removeAttribute('hidden');
+  });
+  nd.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nd.click();}});
+});
+function cfgClear(){document.querySelectorAll('#s4-rp-cfg .cfg-nd').forEach(function(n){n.classList.remove('path-string','path-other');});}
+document.getElementById('s4-cfg-string').addEventListener('click',function(){
+  cfgClear();
+  ['cfg-entry','cfg-cond','cfg-trim','cfg-end-ok'].forEach(function(id){var n=document.getElementById(id);if(n)n.classList.add('path-string');});
+  document.getElementById('s4-cfg-role').textContent='Simulação: entrada string';
+  document.getElementById('s4-cfg-exp').textContent='A condição é satisfeita. A execução prossegue até exportarRelatorio().';
+  document.getElementById('s4-cfg-code').textContent='typeof formato !== "string" // false → continua';
+  if(cfgPh)cfgPh.style.display='none';cfgDet.removeAttribute('hidden');
+});
+document.getElementById('s4-cfg-other').addEventListener('click',function(){
+  cfgClear();
+  ['cfg-entry','cfg-cond','cfg-err','cfg-end-err'].forEach(function(id){var n=document.getElementById(id);if(n)n.classList.add('path-other');});
+  document.getElementById('s4-cfg-role').textContent='Simulação: outro tipo';
+  document.getElementById('s4-cfg-exp').textContent='A condição falha. A rota retorna 400 e encerra sem chamar o service.';
+  document.getElementById('s4-cfg-code').textContent='typeof formato !== "string" // true → retorna erro';
+  if(cfgPh)cfgPh.style.display='none';cfgDet.removeAttribute('hidden');
+});
+document.getElementById('s4-cfg-reset').addEventListener('click',function(){
+  cfgClear();cfgDet.setAttribute('hidden','');if(cfgPh)cfgPh.style.display='';
+});
+
+/* ── Data Flow (Slide 4) ── */
+var DFD={
+  src:{role:'Source',exp:'req.body.formato recebe informação do cliente HTTP. Este é o ponto de entrada do rastreamento.',code:'const formato = req.body.formato;'},
+  formato:{role:'Propagação — atribuição',exp:'O valor é atribuído à variável formato. O dado continua sendo o fornecido pelo cliente.',code:'const formato = req.body.formato;'},
+  trim:{role:'Propagação — transformação',exp:'trim() remove espaços das extremidades. O resultado normalizado ainda carrega a influência do dado original.',code:'const normalizado = formato.trim();'},
+  concat:{role:'Propagação — interpolação',exp:'O valor normalizado é interpolado em uma string maior. O resultado comando ainda depende do conteúdo externo.',code:'const comando = `report-tool --format ${normalizado}`;'},
+  exec:{role:'Sink (operação sensível)',exp:'exec(comando) pode executar comandos via shell. Se comando for influenciado por dados externos sem controles adequados, a operação merece investigação.',code:'exec(comando);'}
+};
+var dfDet=document.getElementById('s4-df-det');
+var dfPh=document.querySelector('#s4-df-info .s47-rph');
+document.querySelectorAll('[data-dfn]').forEach(function(nd){
+  nd.addEventListener('click',function(){
+    var d=DFD[nd.dataset.dfn];if(!d)return;
+    document.querySelectorAll('[data-dfn]').forEach(function(n){n.classList.remove('on');n.setAttribute('aria-pressed','false');});
+    nd.classList.add('on');nd.setAttribute('aria-pressed','true');
+    document.getElementById('s4-df-role').textContent=d.role;
+    document.getElementById('s4-df-exp').textContent=d.exp;
+    document.getElementById('s4-df-code').textContent=d.code;
+    if(dfPh)dfPh.style.display='none';dfDet.removeAttribute('hidden');
+  });
+});
+document.getElementById('s4-df-traj').addEventListener('click',function(){
+  document.querySelectorAll('[data-dfn]').forEach(function(n){n.classList.add('traj');});
+});
+document.getElementById('s4-df-reset').addEventListener('click',function(){
+  document.querySelectorAll('[data-dfn]').forEach(function(n){n.classList.remove('on','traj');n.setAttribute('aria-pressed','false');});
+  dfDet.setAttribute('hidden','');if(dfPh)dfPh.style.display='';
+});
+
+/* ── Slide 5: Taint flow ── */
+var TND={
+  src:{role:'Source',exp:'req.body.formato é o ponto de entrada. O dado não pode ser presumido como seguro apenas por ter sido recebido.',code:'const formato = req.body.formato;'},
+  fmt:{role:'Propagação — atribuição',exp:'O valor é atribuído a formato. A influência da entrada se mantém.',code:'const formato = req.body.formato;'},
+  trim:{role:'Propagação — transformação',exp:'trim() remove espaços, mas não neutraliza o risco para execução de comandos. A variável normalizado ainda carrega a influência.',code:'const normalizado = formato.trim();'},
+  concat:{role:'Propagação — interpolação',exp:'A string interpolada ainda depende do conteúdo de normalizado. O taint se propaga.',code:'const comando = `report-tool --format ${normalizado}`;'},
+  sink:{role:'Sink',exp:'exec(comando) usa um shell para executar o comando. Argumento influenciado por dado externo sem controles adequados representa risco investigável.',code:'exec(comando);'},
+  src2:{role:'Source',exp:'Mesmo ponto de entrada — req.body.formato.',code:'const formato = req.body.formato;'},
+  norm:{role:'Propagação',exp:'Normalização do valor antes do controle.',code:'const normalizado = formato.trim().toLowerCase();'},
+  barrier:{role:'Barreira',exp:'A lista de valores permitidos rejeita entradas que não são "pdf" ou "csv". Valores não permitidos lançam exceção antes da operação sensível.',code:'if (normalizado !== "pdf" && normalizado !== "csv") {\n  throw new Error("Formato não permitido");\n}'},
+  execf:{role:'Sink (com mitigação)',exp:'execFile recebe executável fixo e lista de argumentos separados, sem usar shell por padrão. O argumento está restrito aos valores permitidos.',code:'execFile("report-tool", ["--format", normalizado]);'}
+};
+var s5Det=document.getElementById('s5-det');
+var s5Ph=document.querySelector('#s5-info .s47-rph');
+document.querySelectorAll('[data-tn]').forEach(function(nd){
+  nd.addEventListener('click',function(){
+    var d=TND[nd.dataset.tn];if(!d)return;
+    document.querySelectorAll('[data-tn]').forEach(function(n){n.classList.remove('on');n.setAttribute('aria-pressed','false');});
+    nd.classList.add('on');nd.setAttribute('aria-pressed','true');
+    document.getElementById('s5-det-role').textContent=d.role;
+    document.getElementById('s5-det-exp').textContent=d.exp;
+    document.getElementById('s5-det-code').textContent=d.code;
+    if(s5Ph)s5Ph.style.display='none';s5Det.removeAttribute('hidden');
+  });
+  nd.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nd.click();}});
+});
+document.getElementById('s5-tog-orig').addEventListener('click',function(){
+  document.getElementById('s5-flow-orig').removeAttribute('hidden');
+  document.getElementById('s5-flow-ctrl').setAttribute('hidden','');
+  this.classList.add('on');document.getElementById('s5-tog-ctrl').classList.remove('on');
+});
+document.getElementById('s5-tog-ctrl').addEventListener('click',function(){
+  document.getElementById('s5-flow-ctrl').removeAttribute('hidden');
+  document.getElementById('s5-flow-orig').setAttribute('hidden','');
+  this.classList.add('on');document.getElementById('s5-tog-orig').classList.remove('on');
+});
+
+/* ── Slide 6: Layers ── */
+var LAYERS={
+  route:{role:'Route',code:'router.post(\n  "/pedidos/:id/aprovar",\n  authenticate,\n  aprovarPedido\n);',exp:'Existe uma etapa de autenticação antes do controller. Mas autenticação e autorização são verificações diferentes.'},
+  ctrl:{role:'Controller',code:'async function aprovarPedido(req, res) {\n  const pedidoId = Number(req.params.id);\n  await pedidoService.aprovar(pedidoId, req.user);\n  return res.sendStatus(204);\n}',exp:'O controller encaminha o identificador e a identidade do usuário ao service. Se o service utilizará essas informações para verificar permissões ainda precisa ser investigado.'},
+  svc:{role:'Service',code:'async function aprovar(pedidoId, currentUser) {\n  const pedido = await repositorio.buscarPorId(pedidoId);\n  if (!pedido) throw new Error("Pedido não encontrado");\n  await repositorio.atualizarStatus(pedidoId, "APPROVED");\n}',exp:'O service busca o pedido e solicita atualização de status. No trecho mostrado, não aparece verificação explícita do perfil nem da organização. Isso é uma hipótese de investigação, não prova de vulnerabilidade.'},
+  repo:{role:'Repository',code:'async function buscarPorId(id) {\n  return prisma.order.findUnique({ where: { id } });\n}',exp:'Consulta corretamente estruturada no ORM. Evita determinadas categorias de injeção, mas não determina se o usuário tem permissão para acessar ou modificar o registro.'}
+};
+var s6Det=document.getElementById('s6-det');
+var s6Ph=document.querySelector('#s6-info .s6-ph');
+document.querySelectorAll('[data-ln]').forEach(function(nd){
+  nd.addEventListener('click',function(){
+    var d=LAYERS[nd.dataset.ln];if(!d)return;
+    document.querySelectorAll('[data-ln]').forEach(function(n){n.classList.remove('on');n.setAttribute('aria-pressed','false');});
+    nd.classList.add('on');nd.setAttribute('aria-pressed','true');
+    document.getElementById('s6-det-role').textContent=d.role;
+    document.getElementById('s6-det-code').textContent=d.code;
+    document.getElementById('s6-det-exp').textContent=d.exp;
+    if(s6Ph)s6Ph.style.display='none';s6Det.removeAttribute('hidden');
+  });
+  nd.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nd.click();}});
+});
+var ID_LAYERS=['l-route','l-ctrl','l-svc','l-repo'];
+document.getElementById('s6-track-id').addEventListener('click',function(){
+  ID_LAYERS.forEach(function(id){
+    var n=document.getElementById(id);
+    if(n){n.classList.remove('auth-active');n.classList.add('id-active');}
+  });
+});
+document.getElementById('s6-track-auth').addEventListener('click',function(){
+  ['l-ctrl','l-svc'].forEach(function(id){
+    var n=document.getElementById(id);
+    if(n){n.classList.remove('id-active');n.classList.add('auth-active');}
+  });
+  ['l-route','l-repo'].forEach(function(id){
+    var n=document.getElementById(id);if(n)n.classList.remove('id-active','auth-active');
+  });
+});
+document.getElementById('s6-track-reset').addEventListener('click',function(){
+  ID_LAYERS.forEach(function(id){var n=document.getElementById(id);if(n)n.classList.remove('id-active','auth-active','on');n&&n.setAttribute('aria-pressed','false');});
+  s6Det.setAttribute('hidden','');if(s6Ph)s6Ph.style.display='';
+});
+
+/* ── Slide 7: Quiz ── */
+var QUIZ=[
+  {correct:1,fb:{0:'A. Verificar que um valor é string não controla quais caracteres ou instruções ele contém.',1:'B. Correto. A verificação restringe o tipo, mas não neutraliza o conteúdo para execução de comandos.',2:'C. A verificação de tipos do TypeScript não constitui sanitização de comandos.'},next:'s7-next1'},
+  {correct:2,fb:{0:'A. O nome da variável não altera o conteúdo recebido.',1:'B. A normalização não é suficiente para neutralizar o risco específico de injeção de comandos.',2:'C. Correto. Lista de valores permitidos + execFile reduz a superfície de risco discutida. Adequação final depende da implementação.'},next:'s7-next2'},
+  {correct:2,fb:{0:'A. Validar o identificador não determina a permissão do usuário.',1:'B. O ORM não garante, sozinho, o cumprimento das regras de autorização.',2:'C. Correto. A política de acesso envolve identidade, papel e relação com o recurso.'},next:'s7-next3'},
+  {correct:1,fb:{0:'A. A ausência de alertas não equivale à ausência de vulnerabilidades.',1:'B. Correto. O resultado precisa ser interpretado considerando regras, modelos, configurações e cobertura.',2:'C. Resultados automatizados e revisão manual devem ser confrontados com evidências.'},next:'s7-finish'}
+];
+var steps=['s7-s1','s7-s2','s7-s3','s7-s4'];
+function setupStep(idx){
+  var q=QUIZ[idx];
+  var step=document.getElementById(steps[idx]);
+  var choices=step.querySelectorAll('.s7-choice');
+  var fb=document.getElementById('s7-fb'+(idx+1));
+  var nextBtn=document.getElementById(q.next);
+  choices.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      if(ch.classList.contains('correct')||ch.classList.contains('wrong'))return;
+      var v=parseInt(ch.dataset.v);
+      choices.forEach(function(c){c.disabled=true;});
+      var isOk=v===q.correct;
+      ch.classList.add(isOk?'correct':'wrong');
+      if(!isOk)choices[q.correct].classList.add('correct');
+      fb.textContent=q.fb[v];
+      fb.className='s7-fb show '+(isOk?'ok':'ko');
+      nextBtn.disabled=false;
+    });
+  });
+  if(nextBtn&&idx<3){
+    nextBtn.addEventListener('click',function(){
+      step.classList.remove('active');
+      document.getElementById(steps[idx+1]).classList.add('active');
+    });
   }
 }
-// A checagem de tipo confirma que é string, mas não impede
-// que conteúdo malicioso chegue ao shell.</code></pre>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="cena viz-scene" data-nome="Visual 2: Fluxo intermodular" id="visual-2">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Conceito em perspectiva</p><h2>Fluxo intermodular: a propagação cruza camadas</h2></div>
-    <div class="visual-panel">
-      <div class="viz-heading"><span class="viz-mark">DIAGRAMA</span><h3>O dado externo percorre Route → Controller → Service → Repository</h3></div>
-      <div class="hypo-flow" aria-label="Fluxo de dado externo entre camadas">
-        <div class="hypo-step"><div class="hypo-num">R</div><h4>Route</h4><p><code>req.params.id</code> entra como string; middleware extrai usuário do JWT</p></div>
-        <div class="hypo-step"><div class="hypo-num">C</div><h4>Controller</h4><p>Passa <code>orderId</code> e <code>currentUser</code> ao service; pode não validar nada aqui</p></div>
-        <div class="hypo-step"><div class="hypo-num">S</div><h4>Service</h4><p>Deveria verificar org, papel e propriedade antes de chamar o repository</p></div>
-        <div class="hypo-step"><div class="hypo-num">Repo</div><h4>Repository</h4><p>Consulta parametrizada; retorna o registro se existir. Não sabe sobre autorização.</p></div>
-      </div>
-      <p class="viz-caption">Uma ferramenta de fluxo de dados pode rastrear que <code>req.params.id</code> chega à consulta; verificar autorização exige analisar o service.</p>
-    </div>
-  </div>
-</section>
-
-<section class="cena" data-nome="Barreira adequada" id="interacao-1">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Aplicação rápida · interação 1</p><h2>E agora, como você decidiria?</h2></div>
-    <div class="lab quiz" data-correct="1" data-explanation="Sanitização deve ser adequada ao contexto da sink. Verificar tipo confirma que é string, mas não impede que o conteúdo cause injeção de comando.">
-      <div class="lab-cab"><p class="eyebrow">para praticar</p><h3>Barreira adequada</h3></div>
-      <p class="instrucao">Um dado externo passa por <code>typeof input === 'string'</code> antes de chegar ao <code>exec()</code>. Isso constitui sanitização suficiente?</p>
-      <div class="choices" role="group">
-        <button class="choice" data-value="0" type="button">Sim; a verificação de tipo é proteção suficiente</button>
-        <button class="choice" data-value="1" type="button">Não; verificar tipo não impede injeção de comando via conteúdo da string</button>
-        <button class="choice" data-value="2" type="button">Depende da versão do TypeScript</button>
-      </div>
-      <div class="quiz-actions"><button class="btn prim check-answer" disabled type="button">Conferir resposta</button><button class="btn reset-answer" type="button">Refazer</button></div>
-      <div aria-live="polite" class="feedback" role="status"></div>
-    </div>
-  </div>
-</section>
+steps.forEach(function(_,i){setupStep(i);});
+var finBtn=document.getElementById('s7-finish');
+var synth=document.getElementById('s7-synth');
+if(finBtn)finBtn.addEventListener('click',function(){
+  document.getElementById('s7-s4').classList.remove('active');
+  synth.classList.add('show');
+  var redoBtn=document.getElementById('s7-redo');
+  if(redoBtn)redoBtn.style.display='inline-flex';
+});
+function redoQuiz(){
+  steps.forEach(function(id,i){
+    var step=document.getElementById(id);
+    step.classList.toggle('active',i===0);
+    step.querySelectorAll('.s7-choice').forEach(function(ch){ch.classList.remove('correct','wrong','selected');ch.disabled=false;});
+    var fb=document.getElementById('s7-fb'+(i+1));
+    fb.className='s7-fb';fb.textContent='';
+    var nb=document.getElementById(QUIZ[i].next);if(nb)nb.disabled=true;
+  });
+  if(synth)synth.classList.remove('show');
+}
+var r1=document.getElementById('s7-redo');
+var r2=document.getElementById('s7-redo2');
+if(r1)r1.addEventListener('click',redoQuiz);
+if(r2)r2.addEventListener('click',redoQuiz);
+})();
+</script>
 
 <section class="cena" data-nome="Conceito: CodeQL e seus limites" id="conceito-5">
   <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 3</p><h2>CodeQL: modelagem de fluxo e limitações práticas</h2></div>
+    <div><p class="eyebrow">Fundamentação teórica · 4</p><h2>CodeQL: modelagem de fluxo e limitações práticas</h2></div>
     <div class="section-text"><div class="learning-grid">
       <article class="study-card"><span class="study-card-no">01</span><p>O CodeQL representa o código como banco de dados de fatos e permite consultas em QL. Suporta análise local (dentro de uma função) e global (entre módulos), rastreando propagação de taint.</p></article>
       <article class="study-card"><span class="study-card-no">02</span><p>O acesso a funcionalidades avançadas em repositórios privados requer licença institucional. Para o laboratório, trabalhar com resultados fornecidos pelo curso ou com repositório público de demonstração controlado.</p></article>
@@ -1524,7 +2415,7 @@ function handle(req: { query: { filename?: string } }) {
 
 <section class="cena" data-nome="Conceito: Revisão assistida por IA" id="conceito-6">
   <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 4</p><h2>Revisão assistida por IA: hipótese, não diagnóstico</h2></div>
+    <div><p class="eyebrow">Fundamentação teórica · 5</p><h2>Revisão assistida por IA: hipótese, não diagnóstico</h2></div>
     <div class="section-text"><div class="learning-grid">
       <article class="study-card"><span class="study-card-no">01</span><p>A IA generativa pode apoiar: explicação de código, elaboração de checklists, hipóteses de risco, identificação de testes negativos e proposição de correções.</p></article>
       <article class="study-card"><span class="study-card-no">02</span><p>Hipóteses de IA precisam ser validadas contra evidências concretas: localização no código, condição reproduzível e impacto verificado. Uma resposta sem essas três informações é ponto de partida, não conclusão.</p></article>
@@ -1555,7 +2446,7 @@ function handle(req: { query: { filename?: string } }) {
 
 <section class="cena" data-nome="Conceito: Falhas que dependem de política de negócio" id="conceito-7">
   <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 5</p><h2>Por que falhas de autorização resistem à análise de taint</h2></div>
+    <div><p class="eyebrow">Fundamentação teórica · 6</p><h2>Por que falhas de autorização resistem à análise de taint</h2></div>
     <div class="section-text"><div class="learning-grid">
       <article class="study-card"><span class="study-card-no">01</span><p>Em <code>GET /orders/:id</code>, o código busca por chave e responde ao cliente. Uma ferramenta poderia saber que um usuário A não deve consultar o pedido de B? Somente se a política for modelada com dados, anotações ou regras apropriadas.</p></article>
       <article class="study-card"><span class="study-card-no">02</span><p>Um grafo de taint pode descobrir que a chave vem da URL. Entretanto, conhecer a origem da chave não define quem pode acessar o registro. O método manual da aula 2 continua necessário para entender proprietários e privilégios.</p></article>
