@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -1373,9 +1373,11 @@ res.redirect(destino);</pre>
 .s47-trans{background:var(--surface);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:20px;font-size:.9rem;line-height:1.6}
 /* tooltips */
 .cena .tt-term{border-bottom:1.5px dotted var(--orange-ink);cursor:help;position:relative;display:inline}
-.cena .tt-box{position:absolute;z-index:300;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.77rem;line-height:1.5;padding:8px 12px;border-radius:8px;width:230px;max-width:calc(100vw - 24px);pointer-events:none;opacity:0;transition:opacity .14s;text-align:left;white-space:normal;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.cena .tt-box{position:absolute;z-index:2000;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:.77rem;line-height:1.5;padding:8px 12px;border-radius:8px;width:230px;max-width:calc(100vw - 24px);pointer-events:none;opacity:0;transition:opacity .14s;text-align:left;white-space:normal;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .cena .tt-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--ink)}
 .cena .tt-term[data-tt="open"] .tt-box{opacity:1;pointer-events:auto}
+/* vtable-scroll com tt-term: remove overflow-clipping para o tooltip escapar */
+.cena .vtable-scroll:has(.tt-term){overflow:visible}
 /* two-col compare */
 .s47-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
 .s47-col{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.88rem}
@@ -1479,15 +1481,15 @@ res.redirect(destino);</pre>
 .s5-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 /* Layer diagram (Slide 6) */
 .layers-diag{display:flex;flex-direction:column;gap:3px}
-.layer-nd{display:flex;align-items:flex-start;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 13px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%;transition:border-color .12s,background .12s}
+.layer-nd{display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:10px 13px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%;transition:border-color .12s,background .12s}
 .layer-nd:hover,.layer-nd:focus{border-color:var(--orange);outline:none}
 .layer-nd.on{background:var(--orange-soft);border-color:var(--orange)}
 .layer-nd.id-active{box-shadow:inset 3px 0 0 var(--orange)}
 .layer-nd.auth-active{box-shadow:inset 3px 0 0 var(--warn)}
 .layer-num{width:28px;height:28px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;flex-shrink:0}
 .layer-nd.on .layer-num{background:var(--orange-soft)}
-.layer-body{flex:1}
-.layer-title{font-weight:700;font-size:.88rem;margin-bottom:2px}
+.layer-body{flex:1;display:flex;flex-direction:column;gap:3px}
+.layer-title{font-weight:700;font-size:.88rem}
 .layer-sub{font-size:.76rem;color:var(--ink-2)}
 .layer-arr{text-align:center;color:var(--muted);font-size:.82rem;padding:1px 0}
 .s6-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
@@ -2150,15 +2152,15 @@ function initCodeTabs(container){
 var s4code=document.getElementById('s4-code');
 if(s4code)initCodeTabs(s4code);
 
-/* ── Copy buttons ── */
-document.querySelectorAll('.s47-ccopy').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var el=document.getElementById(btn.dataset.src);
-    if(!el)return;
-    navigator.clipboard&&navigator.clipboard.writeText(el.textContent).then(function(){
-      var orig=btn.innerHTML;btn.textContent='Copiado!';
-      setTimeout(function(){btn.innerHTML=orig;},1500);
-    });
+/* ── Copy buttons (event delegation: covers all slides) ── */
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('.s47-ccopy');
+  if(!btn)return;
+  var el=document.getElementById(btn.dataset.src);
+  if(!el)return;
+  navigator.clipboard&&navigator.clipboard.writeText(el.textContent).then(function(){
+    var orig=btn.innerHTML;btn.textContent='Copiado!';
+    setTimeout(function(){btn.innerHTML=orig;},1500);
   });
 });
 
@@ -2413,120 +2415,2232 @@ if(r2)r2.addEventListener('click',redoQuiz);
 })();
 </script>
 
-<section class="cena" data-nome="Conceito: CodeQL e seus limites" id="conceito-5">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 4</p><h2>CodeQL: modelagem de fluxo e limitações práticas</h2></div>
-    <div class="section-text"><div class="learning-grid">
-      <article class="study-card"><span class="study-card-no">01</span><p>O CodeQL representa o código como banco de dados de fatos e permite consultas em QL. Suporta análise local (dentro de uma função) e global (entre módulos), rastreando propagação de taint.</p></article>
-      <article class="study-card"><span class="study-card-no">02</span><p>O acesso a funcionalidades avançadas em repositórios privados requer licença institucional. Para o laboratório, trabalhar com resultados fornecidos pelo curso ou com repositório público de demonstração controlado.</p></article>
-      <article class="study-card"><span class="study-card-no">03</span><p>Mesmo com modelagem de fluxo global, o CodeQL não interpreta política organizacional. Ele pode rastrear que um ID vem de <code>req.params</code>, mas não decide se o sujeito autenticado tem ou não autorização sobre aquele recurso.</p></article>
-      <article class="study-card"><span class="study-card-no">04</span><p>Resultados de CodeQL precisam de triagem: um caminho source → sink pode ser bloqueado por sanitização não modelada nas bibliotecas utilizadas. Registrar a versão das queries e das extensões de modelo.</p></article>
-    </div></div>
-  </div>
-</section>
+<style>
+/* === Slides 8-14: common explorer pattern === */
+.sexp-layout{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:14px;align-items:start}
+.sexp-list{display:flex;flex-direction:column;gap:4px;min-width:150px}
+.sexp-arr{text-align:center;font-size:.85rem;color:var(--muted);line-height:1;padding:1px 0;user-select:none}
+.sexp-btn{padding:9px 13px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.86rem;font-weight:600;color:var(--muted);cursor:pointer;text-align:left;width:100%;transition:border-color .12s,background .12s}
+.sexp-btn:hover,.sexp-btn:focus{border-color:var(--orange);outline:none}
+.sexp-btn.on{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
+.sexp-panel{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:16px;min-height:120px}
+.sexp-ph{color:var(--muted);font-size:.82rem;text-align:center;padding:16px 0}
+.sexp-det[hidden]{display:none}
+.sexp-title{font-size:1rem;font-weight:700;color:var(--ink);margin:0 0 8px}
+.sexp-row{font-size:.87rem;line-height:1.55;margin:5px 0}
+.sexp-lbl{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px;margin-top:8px}
+/* clause explorer (Slide 9) */
+.s9-clause-wrap{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.s9-clause-bar{background:var(--surface);border-bottom:1.5px solid var(--line);padding:8px 12px;font-size:.8rem;font-weight:600;color:var(--muted)}
+.s9-clist{display:flex;flex-direction:column;gap:1px}
+.s9-cbtn{display:block;width:100%;padding:9px 14px;background:none;border:none;border-left:3px solid transparent;font:inherit;font-size:.84rem;text-align:left;cursor:pointer;transition:background .12s,border-color .12s;color:var(--ink);font-family:var(--f-mono)}
+.s9-cbtn:hover{background:var(--surface)}
+.s9-cbtn.on{background:var(--orange-soft);border-left-color:var(--orange);color:var(--orange-ink);font-weight:600}
+/* toggle buttons */
+.s-toggle{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.s-tog-btn{padding:7px 16px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.84rem;font-weight:600;color:var(--muted);cursor:pointer;transition:border-color .12s,background .12s}
+.s-tog-btn.on{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
+/* trajectory nodes (Slide 12) */
+.s12-traj{display:flex;flex-direction:column;gap:4px}
+.s12-tnd{display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:9px 13px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%;transition:border-color .12s,background .12s}
+.s12-tnd:hover,.s12-tnd:focus{border-color:var(--orange);outline:none}
+.s12-tnd.on{background:var(--orange-soft);border-color:var(--orange)}
+.s12-tsrc{border-color:var(--orange);background:var(--orange-soft)}
+.s12-tsink{border-color:var(--bad);background:var(--bad-soft)}
+.s12-trole{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:4px;background:var(--surface);flex-shrink:0}
+.s12-tsrc .s12-trole{background:var(--orange-soft);color:var(--orange-ink)}
+.s12-tsink .s12-trole{background:var(--bad-soft);color:var(--bad)}
+.s12-tname{font-size:.82rem;font-weight:600}
+.s12-tarr{color:var(--muted);font-size:.8rem;text-align:center;padding:1px 0}
+/* SARIF interactive viewer (Slide 12) */
+:root{
+  --sj-struct:#7C3AED;--sj-struct-ink:#5B21B6;--sj-struct-bg:rgba(124,58,237,.12);
+  --sj-tool:#2563EB;--sj-tool-ink:#1D4ED8;--sj-tool-bg:rgba(37,99,235,.12);
+  --sj-result:#C05200;--sj-result-ink:#9C4000;--sj-result-bg:rgba(192,82,0,.1);
+  --sj-msg:#059669;--sj-msg-ink:#047857;--sj-msg-bg:rgba(5,150,105,.1);
+  --sj-loc:#DC2626;--sj-loc-ink:#B91C1C;--sj-loc-bg:rgba(220,38,38,.1);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --sj-struct:#A78BFA;--sj-struct-ink:#C4B5FD;--sj-struct-bg:rgba(167,139,250,.14);
+  --sj-tool:#60A5FA;--sj-tool-ink:#93C5FD;--sj-tool-bg:rgba(96,165,250,.14);
+  --sj-result:#FB923C;--sj-result-ink:#FCA668;--sj-result-bg:rgba(251,146,60,.14);
+  --sj-msg:#34D399;--sj-msg-ink:#6EE7B7;--sj-msg-bg:rgba(52,211,153,.14);
+  --sj-loc:#F87171;--sj-loc-ink:#FCA5A5;--sj-loc-bg:rgba(248,113,113,.14);
+}}
+:root[data-theme="dark"]{
+  --sj-struct:#A78BFA;--sj-struct-ink:#C4B5FD;--sj-struct-bg:rgba(167,139,250,.14);
+  --sj-tool:#60A5FA;--sj-tool-ink:#93C5FD;--sj-tool-bg:rgba(96,165,250,.14);
+  --sj-result:#FB923C;--sj-result-ink:#FCA668;--sj-result-bg:rgba(251,146,60,.14);
+  --sj-msg:#34D399;--sj-msg-ink:#6EE7B7;--sj-msg-bg:rgba(52,211,153,.14);
+  --sj-loc:#F87171;--sj-loc-ink:#FCA5A5;--sj-loc-bg:rgba(248,113,113,.14);
+}
+.sarif-viewer{margin-top:14px}
+.sarif-legend{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.sarif-legend-lbl{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.sarif-leg-btn{padding:3px 10px;border-radius:12px;border:1.5px solid;font-size:.73rem;font-weight:600;cursor:pointer;font-family:inherit;background:transparent;transition:box-shadow .12s,background .12s}
+.sarif-leg-btn[data-grp="struct"]{border-color:var(--sj-struct);color:var(--sj-struct-ink)}
+.sarif-leg-btn[data-grp="tool"]{border-color:var(--sj-tool);color:var(--sj-tool-ink)}
+.sarif-leg-btn[data-grp="result"]{border-color:var(--sj-result);color:var(--sj-result-ink)}
+.sarif-leg-btn[data-grp="msg"]{border-color:var(--sj-msg);color:var(--sj-msg-ink)}
+.sarif-leg-btn[data-grp="loc"]{border-color:var(--sj-loc);color:var(--sj-loc-ink)}
+.sarif-leg-btn.on[data-grp="struct"],.sarif-leg-btn[data-grp="struct"]:hover{background:var(--sj-struct-bg);box-shadow:0 0 0 2px var(--sj-struct)}
+.sarif-leg-btn.on[data-grp="tool"],.sarif-leg-btn[data-grp="tool"]:hover{background:var(--sj-tool-bg);box-shadow:0 0 0 2px var(--sj-tool)}
+.sarif-leg-btn.on[data-grp="result"],.sarif-leg-btn[data-grp="result"]:hover{background:var(--sj-result-bg);box-shadow:0 0 0 2px var(--sj-result)}
+.sarif-leg-btn.on[data-grp="msg"],.sarif-leg-btn[data-grp="msg"]:hover{background:var(--sj-msg-bg);box-shadow:0 0 0 2px var(--sj-msg)}
+.sarif-leg-btn.on[data-grp="loc"],.sarif-leg-btn[data-grp="loc"]:hover{background:var(--sj-loc-bg);box-shadow:0 0 0 2px var(--sj-loc)}
+.sj-k{border-bottom:2px solid currentColor;border-radius:2px 2px 0 0;cursor:pointer;transition:background .1s,color .1s}
+.sj-k[data-g="struct"]{color:var(--sj-struct-ink)}
+.sj-k[data-g="tool"]{color:var(--sj-tool-ink)}
+.sj-k[data-g="result"]{color:var(--sj-result-ink)}
+.sj-k[data-g="msg"]{color:var(--sj-msg-ink)}
+.sj-k[data-g="loc"]{color:var(--sj-loc-ink)}
+.sj-k:focus{outline:2px dashed currentColor;outline-offset:2px;border-radius:2px}
+.sj-k.hl[data-g="struct"],.sj-k[data-g="struct"]:hover{background:var(--sj-struct-bg)}
+.sj-k.hl[data-g="tool"],.sj-k[data-g="tool"]:hover{background:var(--sj-tool-bg)}
+.sj-k.hl[data-g="result"],.sj-k[data-g="result"]:hover{background:var(--sj-result-bg)}
+.sj-k.hl[data-g="msg"],.sj-k[data-g="msg"]:hover{background:var(--sj-msg-bg)}
+.sj-k.hl[data-g="loc"],.sj-k[data-g="loc"]:hover{background:var(--sj-loc-bg)}
+.sj-blk{transition:background .12s;border-radius:3px}
+.sj-blk.hl[data-g="struct"]{background:var(--sj-struct-bg)}
+.sj-blk.hl[data-g="tool"]{background:var(--sj-tool-bg)}
+.sj-blk.hl[data-g="result"]{background:var(--sj-result-bg)}
+.sj-blk.hl[data-g="msg"]{background:var(--sj-msg-bg)}
+.sj-blk.hl[data-g="loc"]{background:var(--sj-loc-bg)}
+.sarif-tt{position:fixed;z-index:9000;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 15px;max-width:280px;box-shadow:0 4px 20px rgba(0,0,0,.14);pointer-events:none;opacity:0;transition:opacity .15s;font-family:var(--f-body,sans-serif);font-size:.82rem;color:var(--ink);line-height:1.5}
+.sarif-tt.vis{opacity:1}
+.sarif-tt-grp{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;display:block}
+.sarif-tt-grp[data-g="struct"]{color:var(--sj-struct-ink)}
+.sarif-tt-grp[data-g="tool"]{color:var(--sj-tool-ink)}
+.sarif-tt-grp[data-g="result"]{color:var(--sj-result-ink)}
+.sarif-tt-grp[data-g="msg"]{color:var(--sj-msg-ink)}
+.sarif-tt-grp[data-g="loc"]{color:var(--sj-loc-ink)}
+.sarif-tt-title{font-weight:700;font-size:.85rem;margin-bottom:5px}
+.sarif-synthesis{border-collapse:collapse;width:100%;font-size:.82rem;margin-top:4px}
+.sarif-synthesis th{text-align:left;padding:6px 11px;background:var(--surface);border-bottom:2px solid var(--line);font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sarif-synthesis td{padding:7px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+.sarif-synthesis tr:last-child td{border-bottom:none}
+.sarif-synthesis td code{font-family:var(--f-mono,monospace);font-size:.8rem;background:var(--sunk);padding:1px 5px;border-radius:3px}
+/* triage checklist */
+.s12-chklist{display:flex;flex-direction:column;gap:6px}
+.s12-chk{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;cursor:pointer;user-select:none}
+.s12-chk-cb{flex-shrink:0;margin-top:2px;width:16px;height:16px;accent-color:var(--orange);cursor:pointer}
+.s12-chk-body{flex:1;font-size:.88rem;line-height:1.5}
+.s12-chk-q{font-size:.77rem;color:var(--ink-2);margin-top:4px;display:none}
+.s12-chk.open .s12-chk-q{display:block}
+/* AI prompt sections */
+.s13-prompt{background:var(--sunk);border-radius:8px;padding:14px 16px;font-size:.86rem;line-height:1.65;position:relative}
+.s13-psec{margin:6px 0;padding:6px 0 6px 10px;border-left:3px solid var(--line)}
+.s13-psec.ctx{border-left-color:var(--orange)}
+.s13-psec.pol{border-left-color:var(--good)}
+.s13-psec.ev{border-left-color:var(--muted)}
+.s13-psec.lim{border-left-color:var(--warn)}
+.s13-psec.tsk{border-left-color:var(--orange-ink)}
+.s13-plbl{font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.s13-psec.ctx .s13-plbl{color:var(--orange-ink)}
+.s13-psec.pol .s13-plbl{color:var(--good)}
+.s13-psec.tsk .s13-plbl{color:var(--orange-ink)}
+/* guided investigation (Slide 14) */
+.s14-guided{display:flex;flex-direction:column;gap:14px}
+.s14-step{display:none}
+.s14-step.active{display:block}
+.s14-stepnum{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.s14-stepchoices{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.s14-stchoice{padding:10px 14px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;font:inherit;font-size:.88rem;text-align:left;cursor:pointer;transition:border-color .12s,background .12s;color:var(--ink)}
+.s14-stchoice:hover{border-color:var(--orange)}
+.s14-stchoice.ok{border-color:var(--good);background:var(--good-soft)}
+.s14-stchoice.ko{border-color:var(--bad);background:var(--bad-soft)}
+.s14-fb{margin:10px 0;padding:11px 14px;border-radius:8px;font-size:.88rem;line-height:1.55;display:none}
+.s14-fb.show{display:block}
+.s14-fb.ok{background:var(--good-soft);border-left:4px solid var(--good)}
+.s14-fb.ko{background:var(--surface);border-left:4px solid var(--muted)}
+.s14-stactions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* flow diagram */
+.s14-flowdiag{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px}
+.s14-flowstep{padding:7px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:7px;font-size:.88rem;font-weight:600;color:var(--ink);min-width:200px;text-align:center}
+.s14-flowarr{color:var(--muted);font-size:.82rem;padding:3px 10px}
+/* index nav */
+.s11-idx{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px}
+.s11-btn{padding:5px 12px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;font-size:.82rem;font-weight:600;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:border-color .12s,background .12s,color .12s}
+.s11-btn:hover{border-color:var(--orange);color:var(--orange-ink)}
+.s11-btn.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.s11-btn-expand{border-style:dashed;margin-left:2px}
+.s11-btn-expand.on{background:var(--sunk);border-color:var(--muted);border-style:solid;color:var(--ink)}
+/* usage cards */
+.s11-usecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:14px 0}
+.s11-usecard{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px}
+.s11-usecard-title{font-weight:700;font-size:.92rem;margin-bottom:5px}
+.s11-usecard-desc{font-size:.84rem;color:var(--ink-2);line-height:1.5}
+/* command steps */
+.s11-cmd-step{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.s11-cmd-step-label{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:6px}
+.s11-cmd-step-title{font-size:.95rem;font-weight:700;margin-bottom:8px}
+.s11-cmd-note{font-size:.8rem;color:var(--muted);margin-top:6px;font-style:italic}
+/* responsive */
+@media(max-width:680px){
+  .sexp-layout{grid-template-columns:1fr}
+  .sexp-list{flex-direction:row;flex-wrap:wrap;min-width:0}
+}
+</style>
 
-<section class="cena" data-nome="Conceito: Revisão assistida por IA" id="conceito-6">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 5</p><h2>Revisão assistida por IA: hipótese, não diagnóstico</h2></div>
-    <div class="section-text"><div class="learning-grid">
-      <article class="study-card"><span class="study-card-no">01</span><p>A IA generativa pode apoiar: explicação de código, elaboração de checklists, hipóteses de risco, identificação de testes negativos e proposição de correções.</p></article>
-      <article class="study-card"><span class="study-card-no">02</span><p>Hipóteses de IA precisam ser validadas contra evidências concretas: localização no código, condição reproduzível e impacto verificado. Uma resposta sem essas três informações é ponto de partida, não conclusão.</p></article>
-      <article class="study-card"><span class="study-card-no">03</span><p>Nas entregas: registrar ferramenta/modelo, propósito da consulta, informações fornecidas e resultado da validação independente. Nunca encaminhar credenciais, tokens, arquivos <code>.env</code> ou dados reais para ferramentas externas.</p></article>
-      <article class="study-card"><span class="study-card-no">04</span><p>Comparar as hipóteses de IA com os achados manuais (aula 2) e os alertas SAST (aula 3) para identificar convergência e divergência. Divergência pode indicar falso positivo da IA, falso negativo da ferramenta, ou nova hipótese a investigar.</p></article>
-    </div></div>
-  </div>
-</section>
 
-<section class="cena viz-scene" data-nome="Visual 3: Comparação de métodos" id="visual-3">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Conceito em perspectiva</p><h2>Quatro abordagens: o que cada uma contribui</h2></div>
-    <div class="visual-panel">
-      <div class="viz-heading"><span class="viz-mark">MATRIZ</span><h3>Pontos fortes e atenções de cada método</h3></div>
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 8: FUNDAMENTAÇÃO TEÓRICA · 4
+     CodeQL: do código-fonte à investigação de segurança
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="CodeQL: do código-fonte à investigação de segurança" id="conceito-5">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Fundamentação teórica · 4</p>
+    <h2>CodeQL: do código-fonte à investigação de segurança</h2>
+  </div>
+  <div class="section-text">
+
+    <!-- Recuperação do fluxo -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Recuperando o que investigamos até aqui</h3>
+      <p class="s47-p">Nos slides anteriores, acompanhamos o caminho de uma informação recebida por uma API. No cenário de exportação de relatórios, identificamos manualmente:</p>
+      <figure style="margin:24px auto;max-width:380px;text-align:center">
+        <svg viewBox="0 0 340 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trajetória do dado: req.body.formato → formato → exportarRelatorio(formato) → normalizado → comando → exec(comando)" style="width:100%;height:auto">
+          <style>
+            .tf-nd{fill:var(--surface,#FFFCF8);stroke:var(--line,#E5C8B2);stroke-width:1.5}
+            .tf-src{fill:var(--orange-soft,#FFE7D6);stroke:var(--orange,#FF6002);stroke-width:2}
+            .tf-snk{fill:var(--sunk,#FBEEE1);stroke:var(--ink,#212121);stroke-width:2}
+            .tf-txt{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;fill:var(--ink,#212121);text-anchor:middle;dominant-baseline:central}
+            .tf-src-txt{fill:var(--orange-ink,#B84300)}
+            .tf-snk-txt{font-weight:700}
+            .tf-arr{stroke:var(--muted,#7D7168);stroke-width:1.5;marker-end:url(#tf-ah)}
+            .tf-badge{font-family:"Barlow",sans-serif;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;dominant-baseline:central}
+            .tf-src-badge{fill:var(--orange-ink,#B84300)}
+            .tf-snk-badge{fill:var(--muted,#7D7168)}
+          </style>
+          <defs>
+            <marker id="tf-ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="var(--muted,#7D7168)"/>
+            </marker>
+          </defs>
+          <rect class="tf-nd tf-src" x="10" y="2" width="250" height="42" rx="8"/>
+          <text class="tf-txt tf-src-txt" x="135" y="23">req.body.formato</text>
+          <text class="tf-badge tf-src-badge" x="272" y="23">ORIGEM</text>
+          <line class="tf-arr" x1="135" y1="44" x2="135" y2="66"/>
+          <rect class="tf-nd" x="10" y="70" width="250" height="42" rx="8"/>
+          <text class="tf-txt" x="135" y="91">formato</text>
+          <line class="tf-arr" x1="135" y1="112" x2="135" y2="134"/>
+          <rect class="tf-nd" x="10" y="138" width="250" height="42" rx="8"/>
+          <text class="tf-txt" x="135" y="159">exportarRelatorio(formato)</text>
+          <line class="tf-arr" x1="135" y1="180" x2="135" y2="202"/>
+          <rect class="tf-nd" x="10" y="206" width="250" height="42" rx="8"/>
+          <text class="tf-txt" x="135" y="227">normalizado</text>
+          <line class="tf-arr" x1="135" y1="248" x2="135" y2="270"/>
+          <rect class="tf-nd" x="10" y="274" width="250" height="42" rx="8"/>
+          <text class="tf-txt" x="135" y="295">comando</text>
+          <line class="tf-arr" x1="135" y1="316" x2="135" y2="338"/>
+          <rect class="tf-nd tf-snk" x="10" y="342" width="250" height="42" rx="8"/>
+          <text class="tf-txt tf-snk-txt" x="135" y="363">exec(comando)</text>
+          <text class="tf-badge tf-snk-badge" x="272" y="363">DESTINO</text>
+        </svg>
+        <figcaption style="font-size:.78rem;color:var(--muted);margin-top:6px">Trajetória identificada manualmente no cenário de exportação</figcaption>
+      </figure>
+      <p class="s47-p">Em uma aplicação com centenas de arquivos, acompanhar manualmente todos os caminhos possíveis pode ser difícil.</p>
+      <p class="wu-transition" style="margin:12px 0;font-size:1rem;color:var(--ink)"><strong>Como representar essas informações de maneira que uma ferramenta consiga investigá-las automaticamente?</strong></p>
+      <p class="s47-p">É nesse contexto que utilizaremos o <span class="tt-term" tabindex="0">CodeQL<span class="tt-box">Sistema de análise estática que transforma código em uma base consultável por queries QL.</span></span>.</p>
+    </div>
+
+    <!-- O que é o CodeQL? -->
+    <div class="s47-block">
+      <h3 class="s47-h3">O que é o CodeQL?</h3>
+      <div style="margin-top:14px;background:var(--surface,#FFFCF8);border:1.5px solid var(--line,#E5C8B2);border-radius:14px;padding:20px 22px">
+        <p class="s47-p" style="margin:0;line-height:1.75">O CodeQL é um sistema de análise estática de código, desenvolvido pela Semmle e atualmente mantido pelo GitHub, que permite identificar potenciais vulnerabilidades de segurança, problemas de qualidade e comportamentos relevantes em um programa. Seu funcionamento baseia-se na extração de informações do código-fonte para uma base de dados sobre a qual são executadas consultas escritas na <span class="tt-term" tabindex="0">linguagem declarativa<span class="tt-box">Paradigma em que o programador descreve o que deve ser encontrado, e não como percorrer o código para encontrá-lo.</span></span> <span class="tt-term" tabindex="0">QL<span class="tt-box">Query Language: linguagem declarativa utilizada pelo CodeQL para expressar propriedades sobre o programa a ser investigado.</span></span>. Essa abordagem permite investigar não apenas padrões sintáticos, mas também relações entre elementos do código, caminhos de execução e fluxos de dados, incluindo a propagação de informações potencialmente não confiáveis entre funções e módulos, sem a necessidade de executar a aplicação.</p>
+        <p style="margin:14px 0 0;font-size:.82rem"><a href="https://codeql.github.com/docs/codeql-overview/" rel="noopener noreferrer" style="color:var(--orange-ink);text-underline-offset:3px" target="_blank">CodeQL Overview — documentação oficial ↗</a></p>
+      </div>
+    </div>
+
+    <!-- Explorador das 6 etapas -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Como funciona uma análise com CodeQL?</h3>
+      <div class="sexp-layout" id="s8-explorer">
+        <div class="sexp-list">
+          <button class="sexp-btn" data-xk="src" type="button">1. Código-fonte</button>
+          <div class="sexp-arr" aria-hidden="true">↓</div>
+          <button class="sexp-btn" data-xk="ext" type="button">2. Extração</button>
+          <div class="sexp-arr" aria-hidden="true">↓</div>
+          <button class="sexp-btn" data-xk="db"  type="button">3. CodeQL Database</button>
+          <div class="sexp-arr" aria-hidden="true">↓</div>
+          <button class="sexp-btn" data-xk="ql"  type="button">4. Consultas QL</button>
+          <div class="sexp-arr" aria-hidden="true">↓</div>
+          <button class="sexp-btn" data-xk="res" type="button">5. Resultados</button>
+          <div class="sexp-arr" aria-hidden="true">↓</div>
+          <button class="sexp-btn" data-xk="tri" type="button">6. Triagem</button>
+        </div>
+        <div class="sexp-panel">
+          <div class="sexp-det" hidden>
+            <p class="sexp-title" id="s8-etapa-title"></p>
+            <span class="sexp-lbl">Responsabilidade</span>
+            <p class="sexp-row" id="s8-etapa-resp"></p>
+            <span class="sexp-lbl">Entrada</span>
+            <p class="sexp-row" id="s8-etapa-input"></p>
+            <span class="sexp-lbl">Resultado produzido</span>
+            <p class="sexp-row" id="s8-etapa-output"></p>
+            <span class="sexp-lbl">No cenário de exportação</span>
+            <p class="sexp-row" id="s8-etapa-scenario"></p>
+            <span class="sexp-lbl" id="s8-etapa-art-lbl">Exemplo</span>
+            <pre class="sexp-row" id="s8-etapa-artifact" style="font-family:var(--f-mono);font-size:.79rem;background:var(--sunk);padding:9px 11px;border-radius:6px;margin:4px 0;overflow-x:auto;white-space:pre-wrap;line-height:1.5"></pre>
+          </div>
+          <div class="s8-nav" style="display:flex;gap:8px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+            <button class="btn" id="s8-prev" type="button" disabled>← Anterior</button>
+            <span id="s8-ctr" style="flex:1;text-align:center;font-size:.82rem;color:var(--muted)">1 / 6</span>
+            <button class="btn" id="s8-next" type="button">Próximo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela: App DB vs CodeQL DB -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Duas bases de dados com propósitos diferentes</h3>
       <div class="vtable-scroll"><table class="visual-table">
-        <thead><tr><th>Abordagem</th><th>Tende a contribuir com</th><th>Exige atenção a</th><th>Falha típica que pode perder</th></tr></thead>
+        <thead><tr><th>Banco de dados da aplicação</th><th>CodeQL Database</th></tr></thead>
         <tbody>
-          <tr><td>Revisão manual</td><td>Política de negócio e autorização contextual</td><td>Consistência e viés de revisão</td><td>Padrões de código perigoso em escala</td></tr>
-          <tr><td>Semgrep</td><td>Padrões e regras declaradas em todo o repositório</td><td>Falso positivo e cobertura de regras</td><td>Lógica de autorização não modelada</td></tr>
-          <tr><td>CodeQL</td><td>Fluxo de dados intermodular modelado</td><td>Sources/sinks e limites de bibliotecas</td><td>Autorizações que dependem de contexto de negócio</td></tr>
-          <tr><td>IA</td><td>Hipóteses, explicações e checklist</td><td>Alucinação e ausência de evidência</td><td>Qualquer coisa fora do contexto fornecido</td></tr>
+          <tr><td>Armazena informações operacionais</td><td>Armazena informações extraídas do programa</td></tr>
+          <tr><td>Contém pedidos, usuários e produtos</td><td>Representa funções, expressões e relações</td></tr>
+          <tr><td>Consultado durante o funcionamento da aplicação</td><td>Consultado durante a análise do código</td></tr>
+          <tr><td>Pode utilizar PostgreSQL ou MySQL</td><td>Utiliza a representação específica do CodeQL</td></tr>
         </tbody>
       </table></div>
-      <p class="viz-caption">Compare sobre o mesmo commit e explicite as diferenças de escopo entre os métodos.</p>
     </div>
-  </div>
-</section>
 
-<section class="cena" data-nome="Conceito: Falhas que dependem de política de negócio" id="conceito-7">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 6</p><h2>Por que falhas de autorização resistem à análise de taint</h2></div>
-    <div class="section-text"><div class="learning-grid">
-      <article class="study-card"><span class="study-card-no">01</span><p>Em <code>GET /orders/:id</code>, o código busca por chave e responde ao cliente. Uma ferramenta poderia saber que um usuário A não deve consultar o pedido de B? Somente se a política for modelada com dados, anotações ou regras apropriadas.</p></article>
-      <article class="study-card"><span class="study-card-no">02</span><p>Um grafo de taint pode descobrir que a chave vem da URL. Entretanto, conhecer a origem da chave não define quem pode acessar o registro. O método manual da aula 2 continua necessário para entender proprietários e privilégios.</p></article>
-    </div></div>
-  </div>
-</section>
-
-<section class="cena" data-nome="IA assistida" id="interacao-2">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Aplicação rápida · interação 2</p><h2>E agora, como você decidiria?</h2></div>
-    <div class="lab quiz" data-correct="1" data-explanation="A IA auxilia na formulação de hipóteses, mas não é fonte conclusiva de diagnóstico. A validação independente é obrigatória.">
-      <div class="lab-cab"><p class="eyebrow">para praticar</p><h3>IA assistida</h3></div>
-      <p class="instrucao">Uma IA afirma que há IDOR, mas não informa requisito, localização nem teste. Como agir?</p>
-      <div class="choices" role="group">
-        <button class="choice" data-value="0" type="button">Aceitar como achado confirmado</button>
-        <button class="choice" data-value="1" type="button">Registrar como hipótese e procurar evidências reproduzíveis</button>
-        <button class="choice" data-value="2" type="button">Ignorar todos os resultados de IA</button>
-      </div>
-      <div class="quiz-actions"><button class="btn prim check-answer" disabled type="button">Conferir resposta</button><button class="btn reset-answer" type="button">Refazer</button></div>
-      <div aria-live="polite" class="feedback" role="status"></div>
+    <!-- Tabela: Semgrep vs CodeQL -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Semgrep e CodeQL: recuperando a Aula 3</h3>
+      <div class="vtable-scroll"><table class="visual-table">
+        <thead><tr><th>Característica</th><th>Semgrep Community Edition</th><th>CodeQL</th></tr></thead>
+        <tbody>
+          <tr><td>Forma de análise</td><td>Analisa os arquivos do projeto</td><td>Extrai informações e consulta uma base do programa</td></tr>
+          <tr><td>Definição das verificações</td><td>Regras declaradas principalmente em YAML</td><td>Consultas escritas em QL</td></tr>
+          <tr><td>Análise de taint</td><td>Suportada, com limitações de escopo na edição Community</td><td>Suportada por análises locais e globais</td></tr>
+          <tr><td>Fluxo entre módulos</td><td>Limitado na edição Community</td><td>Suportado pela análise global, conforme a modelagem</td></tr>
+          <tr><td>Resultados</td><td>Ocorrências associadas às regras</td><td>Resultados de consultas, alertas e trajetórias</td></tr>
+        </tbody>
+      </table></div>
+      <div class="s47-note">As duas ferramentas possuem capacidades que podem se complementar. Não reduza a comparação à ideia de que Semgrep analisa padrões e CodeQL analisa fluxos.</div>
     </div>
-  </div>
-</section>
 
-<section class="cena" data-nome="Caso para discussão" id="estudo-caso">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Exemplo comentado</p><h2>Leia, formule hipótese, depois analise</h2></div>
-    <div class="lab">
-      <div class="lab-cab"><p class="eyebrow">Estudo de caso independente</p><h3>Exemplo isolado: source → sink</h3></div>
-      <p class="instrucao">Leia o trecho, identifique source, propagação e sink, formule hipótese e só então abra a análise.</p>
-      <pre class="codigo"><code>function preview(req: Request) {
-  const input = req.query.file;
-  if (typeof input === 'string') {
-    exec(input);
-  }
-}</code></pre>
-      <details class="conta">
-        <summary>Mostrar discussão orientadora</summary>
-        <div class="corpo">
-          <p><strong>Source:</strong> <code>req.query.file</code>: parâmetro HTTP controlável pelo cliente.<br>
-          <strong>Propagação:</strong> <code>const input = req.query.file</code>: atribuição transfere a influência.<br>
-          <strong>Sem barreira adequada:</strong> <code>typeof input === 'string'</code> verifica tipo, não sanitiza.<br>
-          <strong>Sink:</strong> <code>exec(input)</code>: execução de shell com dado externo.</p>
-          <p>Por que a checagem de tipo não é proteção contextual suficiente para uma sink de execução de comando?</p>
-          <p class="ref-nota">Este exemplo é independente da API avaliada no projeto.</p>
+    <!-- Verificação rápida -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Verificação rápida de compreensão</h3>
+      <div class="lab quiz s8-quiz-pcf" id="s8-quiz"
+           data-correct="1"
+           data-explanation="A CodeQL Database representa informações extraídas do programa, não as tabelas operacionais da aplicação.">
+        <div class="lab-cab"><p class="eyebrow">para praticar</p><h3>CodeQL Database</h3></div>
+        <p class="instrucao">A CodeQL Database corresponde ao banco de dados utilizado pela aplicação?</p>
+        <div class="choices" role="group">
+          <button class="choice" data-value="0" type="button">A. Sim. O CodeQL consulta diretamente as tabelas operacionais da aplicação.</button>
+          <button class="choice" data-value="1" type="button">B. Não. Trata-se de uma base criada a partir da representação do código analisado.</button>
+          <button class="choice" data-value="2" type="button">C. Sim. O CodeQL precisa dos registros reais dos usuários para investigar vulnerabilidades.</button>
         </div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="cena" data-nome="Registro de ideias" id="anotacoes">
-  <div class="wrap pilha">
-    <div><p class="eyebrow">Reflexão individual ou em dupla</p><h2>Explique antes de concluir</h2></div>
-    <div class="lab" data-journal="">
-      <div class="lab-cab"><p class="eyebrow">Pausa para discussão</p><h3>Registre uma hipótese em suas palavras</h3></div>
-      <p class="instrucao">Escreva uma justificativa breve sobre o conceito da aula. A anotação é local e opcional.</p>
-      <textarea aria-label="Seu rascunho" class="journal" placeholder="Qual hipótese você levantaria? Que evidência faltaria para confirmá-la?"></textarea>
-      <div class="actions-row">
-        <button class="btn prim" data-copy type="button">Copiar meu rascunho</button>
-        <button class="btn" data-clear type="button">Limpar</button>
-        <span class="note-local" role="status"></span>
+        <div class="quiz-actions"><button class="btn prim check-answer" disabled type="button">Conferir resposta</button><button class="btn reset-answer" type="button">Refazer</button></div>
+        <div aria-live="polite" class="feedback" role="status"></div>
       </div>
-      <p class="note-local">Não há envio de respostas nem coleta de dados nesta atividade.</p>
     </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Agora sabemos que o CodeQL permite investigar informações sobre o programa. Mas como formulamos uma pergunta para essa base? Para responder, precisamos conhecer a linguagem <span class="tt-term" tabindex="0">QL<span class="tt-box">Linguagem declarativa de consultas utilizada pelo CodeQL para investigar representações de programas.</span></span>.
+    </div>
+
   </div>
+</div>
 </section>
 
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 9: FUNDAMENTAÇÃO TEÓRICA · 5
+     Consultando o código com QL
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Consultando o código com QL" id="codeql-queries">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Fundamentação teórica · 5</p>
+    <h2>Consultando o código com QL</h2>
+  </div>
+  <div class="section-text">
+
+    <!-- Intro: QL declarativa -->
+    <div class="s47-block">
+      <h3 class="s47-h3">O que é QL?</h3>
+      <p class="s47-p"><span class="tt-term" tabindex="0">QL<span class="tt-box">Linguagem declarativa de consultas utilizada para investigar informações em uma CodeQL Database.</span></span> é uma <span class="tt-term" tabindex="0">linguagem declarativa<span class="tt-box">Abordagem que descreve as propriedades que os resultados devem satisfazer, sem especificar os passos para encontrá-los.</span></span> de consultas. Em vez de descrever as instruções para percorrer e filtrar o código, descrevemos as propriedades que os elementos encontrados devem satisfazer.</p>
+      <div class="s47-compare">
+        <div class="s47-col s47-col-warn">
+          <p class="s47-col-lbl">Abordagem imperativa</p>
+          <ul>
+            <li>Percorrer os arquivos</li>
+            <li>Interpretar estruturas</li>
+            <li>Localizar chamadas de funções</li>
+            <li>Verificar seus nomes</li>
+            <li>Armazenar as ocorrências</li>
+          </ul>
+        </div>
+        <div class="s47-col s47-col-ok">
+          <p class="s47-col-lbl">Abordagem declarativa (QL)</p>
+          <ul>
+            <li>Descrever quais elementos devem ser encontrados</li>
+            <li>Especificar as condições que precisam satisfazer</li>
+            <li>O motor avalia a consulta sobre a base</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explorador da consulta 1: 4 cláusulas -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Uma primeira consulta: quatro cláusulas</h3>
+      <p class="s47-p">Selecione cada cláusula para entender sua função:</p>
+      <div class="s9-clause-wrap" id="s9-query1">
+        <div class="s9-clause-bar">Explorador de consulta QL</div>
+        <div class="sexp-layout" style="padding:10px;gap:10px">
+          <div class="s9-clist">
+            <button class="s9-cbtn" data-xk="imp" type="button">import javascript</button>
+            <button class="s9-cbtn" data-xk="frm" type="button">from CallExpr call</button>
+            <button class="s9-cbtn" data-xk="whe" type="button">where call.getCalleeName() = "exec"</button>
+            <button class="s9-cbtn" data-xk="sel" type="button">select call</button>
+          </div>
+          <div class="sexp-panel">
+            <p class="sexp-ph">Selecione uma cláusula para ver sua definição.</p>
+            <div class="sexp-det" hidden>
+              <p class="sexp-title" id="s9-clause-title"></p>
+              <span class="sexp-lbl">Função na consulta</span>
+              <p class="sexp-row" id="s9-clause-func"></p>
+              <span class="sexp-lbl">Relação com a pergunta investigada</span>
+              <p class="sexp-row" id="s9-clause-rel"></p>
+            </div>
+          </div>
+        </div>
+        <div style="border-top:1.5px solid var(--line);position:relative">
+          <button class="s47-ccopy" data-src="s9-q1-code" aria-label="Copiar código" style="top:8px;right:8px">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code id="s9-q1-code">import javascript
+
+from CallExpr call
+where call.getCalleeName() = "exec"
+select call</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toggle: Consulta por nome vs por API -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Investigando uma API específica</h3>
+      <p class="s47-p">A primeira consulta identifica chamadas pelo nome. A segunda utiliza abstrações das bibliotecas de fluxo de dados para investigar chamadas associadas ao módulo <code>child_process</code>:</p>
+      <div class="s-toggle">
+        <button class="s-tog-btn on" id="s9-tog-name" type="button">Consulta por nome</button>
+        <button class="s-tog-btn" id="s9-tog-api" type="button">Consulta por relação com a API</button>
+      </div>
+      <div id="s9-panel-name">
+        <div style="position:relative">
+          <button class="s47-ccopy" data-src="s9-q-name" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo"><code id="s9-q-name">import javascript
+
+from CallExpr call
+where call.getCalleeName() = "exec"
+select call, "Revisar esta chamada."</code></pre>
+        </div>
+        <div class="s47-note">Investiga o nome reconhecido da chamada. Pode identificar tanto a API do Node.js quanto funções locais com o mesmo nome.</div>
+      </div>
+      <div id="s9-panel-api" hidden>
+        <div style="position:relative">
+          <button class="s47-ccopy" data-src="s9-q-api" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo"><code id="s9-q-api">import javascript
+
+from DataFlow::CallNode call
+where
+  call =
+    DataFlow::moduleMember(
+      "node:child_process", "exec"
+    ).getACall()
+  or
+  call =
+    DataFlow::moduleMember(
+      "child_process", "exec"
+    ).getACall()
+select call,
+  "Revisar esta operação de execução de comandos."</code></pre>
+        </div>
+        <div class="vtable-scroll" style="margin-top:12px"><table class="visual-table">
+          <thead><tr><th>Elemento</th><th>Finalidade</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tt-term" tabindex="0">DataFlow::CallNode<span class="tt-box">Representação de um nó de chamada na biblioteca de fluxo de dados do CodeQL.</span></span></td><td>Nó de chamada no modelo de fluxo</td></tr>
+            <tr><td><span class="tt-term" tabindex="0">moduleMember()<span class="tt-box">Permite identificar referências a membros de determinado módulo reconhecido pela biblioteca.</span></span></td><td>Identifica membros de um módulo específico</td></tr>
+            <tr><td><span class="tt-term" tabindex="0">getACall()<span class="tt-box">Permite investigar chamadas relacionadas à referência modelada.</span></span></td><td>Localiza chamadas à referência modelada</td></tr>
+          </tbody>
+        </table></div>
+        <div class="s47-note">Nenhuma das duas consultas verifica, isoladamente, se o argumento é influenciado por uma entrada não confiável.</div>
+      </div>
+    </div>
+
+    <!-- Situações A/B/C -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Comparação de chamadas: três situações</h3>
+      <div class="s-toggle">
+        <button class="s-tog-btn on" id="s9-sit-a" type="button">Situação A</button>
+        <button class="s-tog-btn" id="s9-sit-b" type="button">Situação B</button>
+        <button class="s-tog-btn" id="s9-sit-c" type="button">Situação C</button>
+      </div>
+      <div id="s9-sit-panel-a">
+        <pre class="codigo"><code>import { exec } from "node:child_process";
+exec(comando);</code></pre>
+        <div class="s47-note"><strong>Consulta por nome:</strong> pode identificar. <strong>Consulta por API:</strong> pode identificar, dependendo do reconhecimento do import. Esta é a situação de maior interesse para o nosso cenário.</div>
+      </div>
+      <div id="s9-sit-panel-b" hidden>
+        <pre class="codigo"><code>function exec(tarefa: string) {
+  console.log(tarefa);
+}
+exec("gerar relatório");</code></pre>
+        <div class="s47-note"><strong>Consulta por nome:</strong> pode identificar (mesmo nome). <strong>Consulta por API:</strong> tende a não identificar (não é a API child_process). Isso mostra como a escolha da representação influencia a precisão.</div>
+      </div>
+      <div id="s9-sit-panel-c" hidden>
+        <pre class="codigo"><code>import {
+  exec as executarComando
+} from "node:child_process";
+executarComando(comando);</code></pre>
+        <div class="s47-note"><strong>Consulta por nome "exec":</strong> não identifica (nome diferente). <strong>Consulta por API:</strong> pode identificar, dependendo de como a biblioteca reconhece o alias. A cobertura depende do reconhecimento realizado pela ferramenta.</div>
+      </div>
+      <p class="s47-p" style="margin-top:10px">Para investigar se o argumento de <code>exec()</code> é influenciado por dados externos, precisamos configurar uma análise de fluxo, que será apresentada no próximo slide.</p>
+    </div>
+
+    <!-- Quiz -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Verificação rápida de compreensão</h3>
+      <div class="lab s9-quiz-pcf" id="s9-quiz">
+        <div class="lab-cab"><p class="eyebrow">para praticar</p><h3>Interpretando um resultado</h3></div>
+        <p class="instrucao">Uma consulta identificou a chamada <code>exec("report-tool --format pdf")</code>. Qual conclusão é adequada?</p>
+        <div class="choices" role="group">
+          <button class="choice" data-value="0" type="button">A. A existência de uma chamada a exec() confirma uma vulnerabilidade de injeção de comandos.</button>
+          <button class="choice" data-value="1" type="button">B. A consulta identificou uma operação sensível, mas precisamos investigar a origem dos argumentos e os controles existentes.</button>
+          <button class="choice" data-value="2" type="button">C. A chamada é necessariamente segura porque utiliza uma string.</button>
+        </div>
+        <div class="quiz-actions"><button class="btn prim check-answer" type="button" disabled>Conferir resposta</button><button class="btn reset-answer" type="button">Refazer</button></div>
+        <div aria-live="polite" class="feedback" role="status"></div>
+      </div>
+    </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Conseguimos formular consultas que identificam uma operação sensível. Mas nosso problema inicial não era apenas encontrar <code>exec()</code>: precisamos descobrir como uma entrada externa pode chegar ao seu argumento.
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 10: FUNDAMENTAÇÃO TEÓRICA · 6
+     Investigando trajetórias com CodeQL
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Investigando trajetórias com CodeQL" id="codeql-fluxo">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Fundamentação teórica · 6</p>
+    <h2>Investigando trajetórias com CodeQL</h2>
+  </div>
+  <div class="section-text">
+
+    <!-- Código de referência -->
+    <div class="s47-block">
+      <h3 class="s47-h3">O código de referência</h3>
+      <div class="s47-ctabs" id="s10-code">
+        <div class="s47-ctabbar" role="tablist">
+          <button class="s47-ctab on" role="tab" aria-selected="true" data-t="route">routes/relatorios.ts</button>
+          <button class="s47-ctab" role="tab" aria-selected="false" data-t="service">services/relatorioService.ts</button>
+        </div>
+        <div class="s47-cpanel" data-p="route">
+          <button class="s47-ccopy" data-src="s10-route" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code id="s10-route">import { Router } from "express";
+import { exportarRelatorio } from "../services/relatorioService";
+
+const router = Router();
+
+router.post("/relatorios/exportar", (req, res) => {
+  const formato = req.body.formato;
+
+  if (typeof formato !== "string") {
+    return res.status(400).json({ erro: "Formato inválido" });
+  }
+
+  exportarRelatorio(formato);
+
+  return res.status(202).json({ status: "solicitado" });
+});
+
+export default router;</code></pre>
+        </div>
+        <div class="s47-cpanel" data-p="service" hidden>
+          <button class="s47-ccopy" data-src="s10-service" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code id="s10-service">import { exec } from "node:child_process";
+
+export function exportarRelatorio(formato: string): void {
+  const normalizado = formato.trim();
+  const comando = `report-tool --format ${normalizado}`;
+  exec(comando);
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Local vs Global -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Análise local e análise global</h3>
+      <div class="vtable-scroll"><table class="visual-table">
+        <thead><tr><th>Característica</th><th>Análise local</th><th>Análise global</th></tr></thead>
+        <tbody>
+          <tr><td>Escopo</td><td>Relações internas à função</td><td>Relações que podem atravessar funções</td></tr>
+          <tr><td>Argumentos e parâmetros</td><td>Investigação restrita ao contexto local</td><td>Pode modelar a transferência entre chamadas</td></tr>
+          <tr><td>Módulos</td><td>Não acompanha relações intermodulares</td><td>Pode investigar relações entre módulos</td></tr>
+          <tr><td>Custo computacional</td><td>Geralmente menor</td><td>Pode exigir maior processamento</td></tr>
+        </tbody>
+      </table></div>
+      <div class="s47-note">A análise global não significa que todos os caminhos possíveis são identificados. Sua cobertura depende das consultas, dos modelos e das características do programa.</div>
+    </div>
+
+    <!-- Data Flow vs Taint Tracking -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Data Flow e Taint Tracking no CodeQL</h3>
+      <div class="s47-compare">
+        <div class="s47-col">
+          <p class="s47-col-lbl">Data Flow</p>
+          <p>Investiga principalmente relações de propagação que preservam valores, conforme as abstrações utilizadas.</p>
+        </div>
+        <div class="s47-col">
+          <p class="s47-col-lbl"><span class="tt-term" tabindex="0">Taint Tracking<span class="tt-box">Rastreamento da influência de dados potencialmente não confiáveis, inclusive após determinadas transformações.</span></span></p>
+          <p>Inclui relações nas quais um valor pode continuar influenciado por outro, mesmo depois de transformações. Exemplo: <code>normalizado = formato.trim()</code> ainda carrega a influência de <code>formato</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explorador da consulta de fluxo global -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Uma consulta de fluxo global: explorando cada parte</h3>
+      <div class="sexp-layout" id="s10-flow-exp">
+        <div class="sexp-list">
+          <button class="sexp-btn" data-xk="cfg" type="button">Configuração</button>
+          <button class="sexp-btn" data-xk="src" type="button">Source</button>
+          <button class="sexp-btn" data-xk="snk" type="button">Sink</button>
+          <button class="sexp-btn" data-xk="tt"  type="button">TaintTracking</button>
+          <button class="sexp-btn" data-xk="flw" type="button">Flow</button>
+          <button class="sexp-btn" data-xk="res" type="button">Resultado</button>
+        </div>
+        <div class="sexp-panel">
+          <p class="sexp-ph">Selecione um elemento para ver sua definição.</p>
+          <div class="sexp-det" hidden>
+            <p class="sexp-title" id="s10-flow-title"></p>
+            <span class="sexp-lbl">Definição</span>
+            <p class="sexp-row" id="s10-flow-def"></p>
+            <span class="sexp-lbl">Papel na investigação</span>
+            <p class="sexp-row" id="s10-flow-role"></p>
+            <span class="sexp-lbl">Trecho QL</span>
+            <code class="s47-rdet-code" id="s10-flow-code"></code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toggle: Consulta de fluxo vs Path Query -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Consulta de fluxo e Path Query</h3>
+      <div class="s-toggle">
+        <button class="s-tog-btn on" id="s10-tog-flow" type="button">Consulta de fluxo</button>
+        <button class="s-tog-btn" id="s10-tog-path" type="button">Path Query</button>
+      </div>
+      <div id="s10-panel-flow">
+        <div style="position:relative">
+          <button class="s47-ccopy" data-src="s10-q-flow" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo"><code id="s10-q-flow">import javascript
+
+module ReportConfig
+  implements DataFlow::ConfigSig {
+
+  predicate isSource(DataFlow::Node source) {
+    source instanceof RemoteFlowSource
+  }
+
+  predicate isSink(DataFlow::Node sink) {
+    sink =
+      DataFlow::moduleMember(
+        "node:child_process", "exec"
+      ).getACall().getArgument(0)
+    or
+    sink =
+      DataFlow::moduleMember(
+        "child_process", "exec"
+      ).getACall().getArgument(0)
+  }
+}
+
+module ReportFlow =
+  TaintTracking::Global&lt;ReportConfig&gt;;
+
+from DataFlow::Node source,
+     DataFlow::Node sink
+where ReportFlow::flow(source, sink)
+select sink,
+  "Uma entrada externa pode influenciar este argumento."</code></pre>
+        </div>
+        <div class="s47-note">Consulta exploratória: retorna o destino relacionado ao fluxo, sem disponibilizar visualmente todas as etapas da trajetória.</div>
+      </div>
+      <div id="s10-panel-path" hidden>
+        <div style="position:relative">
+          <button class="s47-ccopy" data-src="s10-q-path" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo"><code id="s10-q-path">/**
+ * @name Fluxo externo ate exec
+ * @description Investiga entradas externas
+ *              que podem influenciar exec.
+ * @kind path-problem
+ * @problem.severity warning
+ * @precision medium
+ * @id aula4/remote-to-exec
+ */
+
+import javascript
+
+module ReportConfig
+  implements DataFlow::ConfigSig {
+
+  predicate isSource(DataFlow::Node source) {
+    source instanceof RemoteFlowSource
+  }
+
+  predicate isSink(DataFlow::Node sink) {
+    sink =
+      DataFlow::moduleMember(
+        "node:child_process", "exec"
+      ).getACall().getArgument(0)
+    or
+    sink =
+      DataFlow::moduleMember(
+        "child_process", "exec"
+      ).getACall().getArgument(0)
+  }
+}
+
+module ReportFlow =
+  TaintTracking::Global&lt;ReportConfig&gt;;
+
+import ReportFlow::PathGraph
+
+from ReportFlow::PathNode source,
+     ReportFlow::PathNode sink
+where ReportFlow::flowPath(source, sink)
+select sink.getNode(), source, sink,
+  "Uma entrada externa pode influenciar este comando."</code></pre>
+        </div>
+        <div class="vtable-scroll" style="margin-top:12px"><table class="visual-table">
+          <thead><tr><th>Elemento adicionado</th><th>Finalidade</th></tr></thead>
+          <tbody>
+            <tr><td><code>@kind path-problem</code></td><td>Identifica a consulta como uma investigação de trajetória</td></tr>
+            <tr><td><code>@id</code></td><td>Define um identificador para a consulta</td></tr>
+            <tr><td><span class="tt-term" tabindex="0">PathGraph<span class="tt-box">Abstração utilizada na representação das relações de trajetória em uma Path Query.</span></span></td><td>Disponibiliza relações para representar o caminho</td></tr>
+            <tr><td><span class="tt-term" tabindex="0">PathNode<span class="tt-box">Representa os nós utilizados na trajetória em uma Path Query.</span></span></td><td>Nós da trajetória</td></tr>
+            <tr><td><code>flowPath()</code></td><td>Investiga o caminho de fluxo entre os nós</td></tr>
+          </tbody>
+        </table></div>
+        <div class="s47-note">Esta consulta tem finalidade educacional. Valide a compatibilidade com a versão das bibliotecas disponível no ambiente.</div>
+      </div>
+    </div>
+
+    <!-- Barreiras -->
+    <div class="s47-block">
+      <h3 class="s47-h3">E quando existe uma barreira?</h3>
+      <p class="s47-p">Retomando a implementação com lista de valores permitidos e <code>execFile()</code>:</p>
+      <pre class="codigo"><code>import { execFile } from "node:child_process";
+
+export function exportarRelatorio(formato: string): void {
+  const normalizado = formato.trim().toLowerCase();
+
+  if (normalizado !== "pdf" && normalizado !== "csv") {
+    throw new Error("Formato não permitido");
+  }
+
+  execFile("report-tool", ["--format", normalizado]);
+}</code></pre>
+      <div class="s47-compare">
+        <div class="s47-col s47-col-ok">
+          <p class="s47-col-lbl">O que mudou</p>
+          <ul>
+            <li>Valor restringido a formatos permitidos</li>
+            <li>Execução com executável fixo e argumentos separados</li>
+            <li>A consulta definida para <code>exec()</code> não identificará este destino</li>
+          </ul>
+        </div>
+        <div class="s47-col s47-col-warn">
+          <p class="s47-col-lbl">Atenção</p>
+          <ul>
+            <li>A ausência do alerta ocorre porque o <em>destino investigado</em> mudou</li>
+            <li>Isso é diferente de a ferramenta reconhecer formalmente a validação como barreira</li>
+            <li>Uma barreira precisa representar um controle efetivo para o risco investigado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exercício: 3 situações -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Investigação interativa: três situações</h3>
+      <div class="s-toggle">
+        <button class="s-tog-btn on" id="s10-sit-a" type="button">Situação A</button>
+        <button class="s-tog-btn" id="s10-sit-b" type="button">Situação B</button>
+        <button class="s-tog-btn" id="s10-sit-c" type="button">Situação C</button>
+      </div>
+      <div id="s10-sit-panel-a">
+        <pre class="codigo"><code>const normalizado = formato.trim();
+const comando = `report-tool --format ${normalizado}`;
+exec(comando);</code></pre>
+        <div class="s47-note"><strong>A entrada pode continuar influenciando o argumento de exec()?</strong> Sim. As transformações não eliminam necessariamente a influência do dado. <code>trim()</code> remove espaços, mas o conteúdo original permanece presente na string interpolada.</div>
+      </div>
+      <div id="s10-sit-panel-b" hidden>
+        <pre class="codigo"><code>if (typeof formato === "string") {
+  exportarRelatorio(formato);
+}</code></pre>
+        <div class="s47-note"><strong>Esta verificação deve ser tratada como barreira contra injeção de comandos?</strong> Não. Ela verifica o tipo, mas não restringe suficientemente o conteúdo. O valor continua sendo controlado pelo cliente após a verificação.</div>
+      </div>
+      <div id="s10-sit-panel-c" hidden>
+        <pre class="codigo"><code>execFile("report-tool", ["--format", normalizado]);</code></pre>
+        <div class="s47-note"><strong>Se a consulta definida para exec() não apresentar resultados, isso comprova que todos os riscos foram eliminados?</strong> Não. O destino investigado mudou. A nova implementação precisa ser avaliada em relação à política de valores permitidos, à API utilizada e aos demais riscos relevantes.</div>
+      </div>
+    </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Compreendemos como uma consulta CodeQL pode representar nossa investigação. Mas como preparar o ambiente, selecionar consultas e executar efetivamente uma análise?
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 11: FUNDAMENTAÇÃO TÉCNICA · 1
+     CodeQL na prática: instalação, configuração e execução
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="CodeQL na prática: instalação, configuração e execução" id="codeql-pratica">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Fundamentação técnica · 1</p>
+    <h2>CodeQL na prática: instalação, configuração e execução</h2>
+  </div>
+  <div class="section-text">
+
+    <!-- Índice -->
+    <div class="s11-idx">
+      <button class="s11-btn" data-s11="s11-uso" type="button">Formas de uso</button>
+      <button class="s11-btn" data-s11="s11-lic" type="button">Licenciamento</button>
+      <button class="s11-btn" data-s11="s11-inst" type="button">Instalação</button>
+      <button class="s11-btn" data-s11="s11-pkgs" type="button">Consultas e pacotes</button>
+      <button class="s11-btn" data-s11="s11-exec" type="button">Execução local</button>
+      <button class="s11-btn" data-s11="s11-custom" type="button">Consultas personalizadas</button>
+      <button class="s11-btn" data-s11="s11-vscode" type="button">VS Code</button>
+      <button class="s11-btn" data-s11="s11-gh" type="button">GitHub Actions</button>
+      <button class="s11-btn" data-s11="s11-cfg" type="button">Configuração</button>
+      <button class="s11-btn" data-s11="s11-quiz" type="button">Verificação</button>
+      <button class="s11-btn s11-btn-expand" id="s11-expandall" type="button">Expandir tudo</button>
+    </div>
+
+    <!-- Formas de uso -->
+    <div class="s47-block" id="s11-uso" hidden>
+      <h3 class="s47-h3">Formas de utilização</h3>
+      <div class="s11-usecards">
+        <div class="s11-usecard">
+          <div class="s11-usecard-title"><span class="tt-term" tabindex="0">CLI<span class="tt-box">Interface de linha de comando que permite executar operações do CodeQL pelo terminal.</span></span> (CodeQL CLI)</div>
+          <div class="s11-usecard-desc">Criar bases, executar consultas, gerenciar Query Packs e exportar resultados. Adequada para demonstrações, investigações locais e integração com automações.</div>
+        </div>
+        <div class="s11-usecard">
+          <div class="s11-usecard-title">VS Code</div>
+          <div class="s11-usecard-desc">Extensão oficial para elaboração e execução de consultas, inspeção de resultados e visualização de trajetórias. Especialmente útil para estudar consultas personalizadas.</div>
+        </div>
+        <div class="s11-usecard">
+          <div class="s11-usecard-title">GitHub Code Scanning</div>
+          <div class="s11-usecard-desc">Integração automatizada ao repositório. Resultados apresentados diretamente na interface do GitHub, associados ao código e aos pull requests.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Licenciamento -->
+    <div class="s47-block" id="s11-lic" hidden>
+      <div class="callout orange">
+        <h3>Licenciamento e condições de utilização</h3>
+        <p>A disponibilidade do CodeQL depende das condições de licenciamento e do ambiente. Não presuma que baixar a CLI elimina as restrições para analisar qualquer código privado. Para as atividades da disciplina, utilize os ambientes autorizados pelo curso, exemplos fictícios, repositórios públicos controlados ou resultados previamente disponibilizados.</p>
+      </div>
+    </div>
+
+    <!-- Instalação -->
+    <div class="s47-block" id="s11-inst" hidden>
+      <h3 class="s47-h3">Instalação da CLI</h3>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Passo 1</div>
+        <div class="s11-cmd-step-title">Obter o <span class="tt-term" tabindex="0">CodeQL Bundle<span class="tt-box">Distribuição que reúne o executável da CLI e componentes necessários para as consultas oficiais.</span></span></div>
+        <p class="s47-p">Acesse <a href="https://github.com/github/codeql-action/releases" target="_blank" rel="noopener">github.com/github/codeql-action/releases</a> e baixe o pacote compatível com seu sistema operacional e arquitetura.</p>
+      </div>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Passo 2</div>
+        <div class="s11-cmd-step-title">Extrair os arquivos</div>
+        <p class="s47-p">Extraia o pacote em um diretório apropriado do ambiente local.</p>
+      </div>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Passo 3</div>
+        <div class="s11-cmd-step-title">Configurar o <span class="tt-term" tabindex="0">PATH<span class="tt-box">Variável de ambiente que indica os diretórios nos quais o sistema procura executáveis chamados pelo terminal.</span></span></div>
+        <p class="s47-p">Adicione o diretório que contém o executável à variável de ambiente PATH do seu sistema.</p>
+      </div>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Passo 4</div>
+        <div class="s11-cmd-step-title">Verificar a instalação</div>
+        <div style="position:relative;margin:8px 0">
+          <button class="s47-ccopy" data-src="s11-verify" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo"><code id="s11-verify">codeql version
+codeql resolve languages
+codeql resolve packs</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consultas e pacotes -->
+    <div class="s47-block" id="s11-pkgs" hidden>
+      <h3 class="s47-h3">Consultas, bibliotecas e pacotes</h3>
+      <div class="vtable-scroll"><table class="visual-table">
+        <thead><tr><th>Artefato</th><th>Extensão</th><th>Finalidade</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tt-term" tabindex="0">Query<span class="tt-box">Consulta que investiga informações representadas na CodeQL Database.</span></span></td><td><code>.ql</code></td><td>Define uma investigação sobre o programa</td></tr>
+          <tr><td>Library</td><td><code>.qll</code></td><td>Disponibiliza classes, predicados e abstrações reutilizáveis</td></tr>
+          <tr><td><span class="tt-term" tabindex="0">Query Pack<span class="tt-box">Pacote que reúne consultas e suas dependências, com metadados descritivos.</span></span></td><td><code>qlpack.yml</code></td><td>Empacota consultas com dependências</td></tr>
+          <tr><td><span class="tt-term" tabindex="0">Query Suite<span class="tt-box">Seleção organizada de consultas para execução em conjunto.</span></span></td><td><code>.qls</code></td><td>Seleciona conjuntos de consultas</td></tr>
+          <tr><td><span class="tt-term" tabindex="0">Model Pack<span class="tt-box">Pacote que amplia a modelagem de APIs e bibliotecas utilizadas pela análise.</span></span></td><td><code>qlpack.yml</code></td><td>Amplia a modelagem de APIs e bibliotecas</td></tr>
+        </tbody>
+      </table></div>
+      <div class="s47-note">Uma Query Suite seleciona consultas. Um Model Pack amplia informações utilizadas pela análise. Não confunda esses dois mecanismos.</div>
+    </div>
+
+    <!-- Execução local -->
+    <div class="s47-block" id="s11-exec" hidden>
+      <h3 class="s47-h3">Executando uma análise local</h3>
+      <p class="s47-p">Considere o diretório de demonstração:</p>
+      <pre class="codigo"><code>relatorios-demo/
+├── routes/
+│   └── relatorios.ts
+├── services/
+│   └── relatorioService.ts
+├── package.json
+└── tsconfig.json</code></pre>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Etapa A</div>
+        <div class="s11-cmd-step-title">Criar a CodeQL Database</div>
+        <div style="position:relative;margin:8px 0">
+          <button class="s47-ccopy" data-src="s11-db-create" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo"><code id="s11-db-create">codeql database create ../codeql-db \
+  --language=javascript-typescript \
+  --source-root=.</code></pre>
+        </div>
+        <div class="s11-cmd-note">Exemplo para shells Bash. Versão em linha única: <code>codeql database create ../codeql-db --language=javascript-typescript --source-root=.</code></div>
+        <div class="vtable-scroll" style="margin-top:8px"><table class="visual-table">
+          <thead><tr><th>Parâmetro</th><th>Finalidade</th></tr></thead>
+          <tbody>
+            <tr><td><code>database create</code></td><td>Operação de criação da base</td></tr>
+            <tr><td><code>../codeql-db</code></td><td>Diretório de saída (fora do projeto)</td></tr>
+            <tr><td><code>--language</code></td><td>Linguagem utilizada para extração</td></tr>
+            <tr><td><code>--source-root=.</code></td><td>Diretório raiz do código analisado</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Etapa B</div>
+        <div class="s11-cmd-step-title">Executar as consultas oficiais</div>
+        <div style="position:relative;margin:8px 0">
+          <button class="s47-ccopy" data-src="s11-db-analyze" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo"><code id="s11-db-analyze">codeql database analyze ../codeql-db \
+  javascript-code-scanning.qls \
+  --format=sarifv2.1.0 \
+  --output=../codeql-results.sarif</code></pre>
+        </div>
+        <div class="vtable-scroll" style="margin-top:8px"><table class="visual-table">
+          <thead><tr><th>Parâmetro</th><th>Finalidade</th></tr></thead>
+          <tbody>
+            <tr><td><code>database analyze</code></td><td>Executa consultas sobre uma base existente</td></tr>
+            <tr><td><code>javascript-code-scanning.qls</code></td><td>Suíte oficial selecionada</td></tr>
+            <tr><td><code>--format=sarifv2.1.0</code></td><td>Formato de saída</td></tr>
+            <tr><td><code>--output</code></td><td>Arquivo que receberá os resultados</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Etapa C</div>
+        <div class="s11-cmd-step-title">Suítes de consultas disponíveis</div>
+        <div class="vtable-scroll"><table class="visual-table">
+          <thead><tr><th>Suíte</th><th>Finalidade</th></tr></thead>
+          <tbody>
+            <tr><td><code>javascript-code-scanning.qls</code></td><td>Conjunto padrão utilizado no Code Scanning</td></tr>
+            <tr><td><code>javascript-security-extended.qls</code></td><td>Inclui consultas adicionais de segurança</td></tr>
+            <tr><td><code>javascript-security-and-quality.qls</code></td><td>Inclui verificações de segurança e qualidade</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Etapa D</div>
+        <div class="s11-cmd-step-title">Reutilizando a mesma base</div>
+        <p class="s47-p">A criação da base e a execução das consultas são etapas independentes. Uma mesma base pode ser utilizada para executar diferentes consultas sobre a mesma versão do código.</p>
+      </div>
+
+      <div class="s11-cmd-step">
+        <div class="s11-cmd-step-label">Etapa E</div>
+        <div class="s11-cmd-step-title">Comparando versões do código</div>
+        <pre class="codigo"><code>codeql-db-before/
+codeql-db-after/
+
+codeql-before.sarif
+codeql-after.sarif</code></pre>
+        <p class="s47-p">Se o código for alterado, crie uma nova base. Utilize diretórios separados para facilitar a comparação antes e depois de uma correção.</p>
+      </div>
+    </div>
+
+    <!-- Consultas personalizadas -->
+    <div class="s47-block" id="s11-custom" hidden>
+      <h3 class="s47-h3">Consultas personalizadas</h3>
+      <div class="s47-ctabs" id="s11-custom-tabs">
+        <div class="s47-ctabbar" role="tablist">
+          <button class="s47-ctab on" role="tab" aria-selected="true" data-t="qlpack">qlpack.yml</button>
+          <button class="s47-ctab" role="tab" aria-selected="false" data-t="localizar">localizar-exec.ql</button>
+          <button class="s47-ctab" role="tab" aria-selected="false" data-t="remote">remote-to-exec.ql</button>
+        </div>
+        <div class="s47-cpanel" data-p="qlpack">
+          <button class="s47-ccopy" data-src="s11-qlpack" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code id="s11-qlpack">name: aula4/queries
+version: 0.0.1
+dependencies:
+  codeql/javascript-all: "*"</code></pre>
+        </div>
+        <div class="s47-cpanel" data-p="localizar" hidden>
+          <button class="s47-ccopy" data-src="s11-loc-exec" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code id="s11-loc-exec">import javascript
+
+from DataFlow::CallNode call
+where
+  call =
+    DataFlow::moduleMember(
+      "node:child_process", "exec"
+    ).getACall()
+  or
+  call =
+    DataFlow::moduleMember(
+      "child_process", "exec"
+    ).getACall()
+select call,
+  "Revisar esta operação de execução de comandos."</code></pre>
+        </div>
+        <div class="s47-cpanel" data-p="remote" hidden>
+          <button class="s47-ccopy" data-src="s11-remote-exec" aria-label="Copiar código">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code id="s11-remote-exec">/**
+ * @kind path-problem
+ * @id aula4/remote-to-exec
+ * @problem.severity warning
+ * @precision medium
+ */
+import javascript
+
+module ReportConfig implements DataFlow::ConfigSig {
+  predicate isSource(DataFlow::Node source) {
+    source instanceof RemoteFlowSource
+  }
+  predicate isSink(DataFlow::Node sink) {
+    sink =
+      DataFlow::moduleMember(
+        "node:child_process","exec"
+      ).getACall().getArgument(0)
+    or
+    sink =
+      DataFlow::moduleMember(
+        "child_process","exec"
+      ).getACall().getArgument(0)
+  }
+}
+module ReportFlow = TaintTracking::Global&lt;ReportConfig&gt;;
+import ReportFlow::PathGraph
+from ReportFlow::PathNode source, ReportFlow::PathNode sink
+where ReportFlow::flowPath(source, sink)
+select sink.getNode(), source, sink,
+  "Uma entrada externa pode influenciar este comando."</code></pre>
+        </div>
+      </div>
+      <div style="position:relative;margin-top:10px">
+        <button class="s47-ccopy" data-src="s11-pack-install" aria-label="Copiar código">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+        </button>
+        <pre class="codigo"><code id="s11-pack-install">codeql pack install</code></pre>
+      </div>
+    </div>
+
+    <!-- VS Code -->
+    <div class="s47-block" id="s11-vscode" hidden>
+      <h3 class="s47-h3">Visual Studio Code</h3>
+      <ol style="font-size:.9rem;line-height:1.65;padding-left:20px">
+        <li>Instalar a extensão oficial: <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-codeql" target="_blank" rel="noopener">marketplace.visualstudio.com/items?itemName=GitHub.vscode-codeql</a></li>
+        <li>Abrir o diretório do Query Pack</li>
+        <li>Configurar a utilização da CLI, quando necessário</li>
+        <li>Adicionar a CodeQL Database</li>
+        <li>Selecionar a consulta que será executada</li>
+        <li>Executar a consulta e inspecionar os resultados</li>
+      </ol>
+    </div>
+
+    <!-- GitHub Actions -->
+    <div class="s47-block" id="s11-gh" hidden>
+      <h3 class="s47-h3">Automatizando no GitHub Actions</h3>
+      <p class="s47-p">Arquivo: <code>.github/workflows/codeql.yml</code></p>
+      <div style="position:relative">
+        <button class="s47-ccopy" data-src="s11-workflow" aria-label="Copiar código">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+        </button>
+        <pre class="codigo"><code id="s11-workflow">name: CodeQL Analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          config-file: ./.github/codeql/codeql-config.yml
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4</code></pre>
+      </div>
+      <div class="vtable-scroll" style="margin-top:12px"><table class="visual-table">
+        <thead><tr><th>Elemento</th><th>Finalidade</th></tr></thead>
+        <tbody>
+          <tr><td><code>on</code></td><td>Define os eventos que iniciam a execução</td></tr>
+          <tr><td><code>permissions</code></td><td>Define permissões concedidas ao workflow</td></tr>
+          <tr><td><code>checkout</code></td><td>Disponibiliza os arquivos do repositório</td></tr>
+          <tr><td><code>init</code></td><td>Inicializa a análise CodeQL e suas configurações</td></tr>
+          <tr><td><code>languages</code></td><td>Define a linguagem investigada</td></tr>
+          <tr><td><code>build-mode</code></td><td>Estratégia de build aplicável à análise</td></tr>
+          <tr><td><code>analyze</code></td><td>Executa as consultas e disponibiliza os resultados</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Configuração -->
+    <div class="s47-block" id="s11-cfg" hidden>
+      <h3 class="s47-h3">Arquivo de configuração</h3>
+      <p class="s47-p">Arquivo: <code>.github/codeql/codeql-config.yml</code></p>
+      <div style="position:relative">
+        <button class="s47-ccopy" data-src="s11-cfg-file" aria-label="Copiar código">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+        </button>
+        <pre class="codigo"><code id="s11-cfg-file">name: "Analise de seguranca JavaScript e TypeScript"
+
+queries:
+  - uses: security-extended
+
+paths:
+  - src
+
+paths-ignore:
+  - "**/*.test.ts"
+  - "**/*.spec.ts"</code></pre>
+      </div>
+      <div class="s47-note">Na CLI, utilize <code>--codescanning-config=./.github/codeql/codeql-config.yml</code> durante a criação da base. Ajuste <code>paths</code> de acordo com a estrutura do seu projeto.</div>
+    </div>
+
+    <!-- Quizzes -->
+    <div class="s47-block" id="s11-quiz" hidden>
+      <h3 class="s47-h3">Verificação rápida de compreensão</h3>
+
+      <div class="lab s11-quiz-pcf" id="s11-quiz1" style="margin-bottom:16px">
+        <div class="lab-cab"><p class="eyebrow">para praticar</p><h3>Reutilizando a base</h3></div>
+        <p class="instrucao">Criamos uma CodeQL Database e queremos executar outra suíte sobre a mesma versão do código. Qual procedimento é adequado?</p>
+        <div class="choices" role="group">
+          <button class="choice" data-value="0" type="button">A. Criar obrigatoriamente outra base.</button>
+          <button class="choice" data-value="1" type="button">B. Reutilizar a base existente e executar a nova suíte.</button>
+          <button class="choice" data-value="2" type="button">C. Alterar o banco PostgreSQL da aplicação.</button>
+        </div>
+        <div class="quiz-actions"><button class="btn prim check-answer" type="button" disabled>Conferir resposta</button><button class="btn reset-answer" type="button">Refazer</button></div>
+        <div aria-live="polite" class="feedback" role="status"></div>
+      </div>
+
+      <div class="lab s11-quiz-pcf" id="s11-quiz2">
+        <div class="lab-cab"><p class="eyebrow">para praticar</p><h3>Nova versão do código</h3></div>
+        <p class="instrucao">Alteramos o código para corrigir uma operação insegura. A base criada antes da alteração já representa automaticamente a versão corrigida?</p>
+        <div class="choices" role="group">
+          <button class="choice" data-value="0" type="button">A. Sim.</button>
+          <button class="choice" data-value="1" type="button">B. Não. É necessário extrair a nova versão.</button>
+          <button class="choice" data-value="2" type="button">C. Sim, desde que o nome do projeto permaneça igual.</button>
+        </div>
+        <div class="quiz-actions"><button class="btn prim check-answer" type="button" disabled>Conferir resposta</button><button class="btn reset-answer" type="button">Refazer</button></div>
+        <div aria-live="polite" class="feedback" role="status"></div>
+      </div>
+    </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Agora sabemos como produzir os resultados da análise. Entretanto, encontrar um alerta ou receber um arquivo <span class="tt-term" tabindex="0">SARIF<span class="tt-box">Static Analysis Results Interchange Format: formato padronizado para representação de resultados de análise estática.</span></span> não significa que concluímos a investigação. Precisamos compreender o que essas informações representam.
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 12: FUNDAMENTAÇÃO TÉCNICA · 2
+     Interpretando os resultados do CodeQL
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Interpretando os resultados do CodeQL" id="conceito-7">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Fundamentação técnica · 2</p>
+    <h2>Interpretando os resultados do CodeQL</h2>
+  </div>
+  <div class="section-text">
+
+    <!-- Metadados da consulta oficial -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Uma consulta oficial: <span class="tt-term" tabindex="0">js/command-line-injection<span class="tt-box">Consulta oficial do CodeQL que investiga entradas externas que podem influenciar comandos do sistema operacional.</span></span></h3>
+      <div class="vtable-scroll"><table class="visual-table">
+        <thead><tr><th>Informação</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tt-term" tabindex="0">Query ID<span class="tt-box">Identificador da consulta que produziu o resultado. Permite localizar sua documentação.</span></span></td><td><code>js/command-line-injection</code></td></tr>
+          <tr><td>Kind</td><td><code>path-problem</code></td></tr>
+          <tr><td>Severity</td><td><code>error</code></td></tr>
+          <tr><td><span class="tt-term" tabindex="0">Security severity<span class="tt-box">Classificação numérica da gravidade de segurança associada à consulta. Não equivale a uma avaliação contextual do risco em cada aplicação.</span></span></td><td>9.8</td></tr>
+          <tr><td><span class="tt-term" tabindex="0">Precision<span class="tt-box">Classificação da precisão esperada dos resultados da consulta. Alta precisão não significa ausência de resultados que requerem investigação.</span></span></td><td><code>high</code></td></tr>
+          <tr><td><span class="tt-term" tabindex="0">CWE<span class="tt-box">Common Weakness Enumeration: catálogo de classes de fraquezas de software e hardware.</span></span></td><td>CWE-78, CWE-88</td></tr>
+        </tbody>
+      </table></div>
+      <div class="s47-note">Esses metadados correspondem à consulta oficial publicada. Não representam uma avaliação individual do impacto do nosso projeto fictício.</div>
+    </div>
+
+    <!-- Trajetória interativa -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Trajetória: seis nós a investigar</h3>
+      <p class="s47-p" style="font-size:.82rem;color:var(--muted);margin-bottom:10px">Representação didática construída a partir do exemplo da aula. Não corresponde a um resultado capturado de uma execução real do CodeQL.</p>
+      <div class="sexp-layout" id="s12-traj-exp">
+        <div class="s12-traj" style="min-width:200px">
+          <button class="s12-tnd s12-tsrc" data-xk="n1" type="button"><span class="s12-trole">Source</span><span class="s12-tname">req.body.formato</span></button>
+          <div class="s12-tarr">↓</div>
+          <button class="s12-tnd" data-xk="n2" type="button"><span class="s12-trole">Propagação</span><span class="s12-tname">const formato = req.body.formato</span></button>
+          <div class="s12-tarr">↓</div>
+          <button class="s12-tnd" data-xk="n3" type="button"><span class="s12-trole">Propagação</span><span class="s12-tname">exportarRelatorio(formato)</span></button>
+          <div class="s12-tarr">↓</div>
+          <button class="s12-tnd" data-xk="n4" type="button"><span class="s12-trole">Transformação</span><span class="s12-tname">formato.trim()</span></button>
+          <div class="s12-tarr">↓</div>
+          <button class="s12-tnd" data-xk="n5" type="button"><span class="s12-trole">Construção</span><span class="s12-tname">report-tool --format ${normalizado}</span></button>
+          <div class="s12-tarr">↓</div>
+          <button class="s12-tnd s12-tsink" data-xk="n6" type="button"><span class="s12-trole">Sink</span><span class="s12-tname">exec(comando)</span></button>
+        </div>
+        <div class="sexp-panel">
+          <p class="sexp-ph">Selecione um nó para ver detalhes e uma pergunta de investigação.</p>
+          <div class="sexp-det" hidden>
+            <p class="sexp-title" id="s12-nd-title"></p>
+            <span class="sexp-lbl">Arquivo</span>
+            <p class="sexp-row" id="s12-nd-file"></p>
+            <span class="sexp-lbl">Papel</span>
+            <p class="sexp-row" id="s12-nd-role"></p>
+            <span class="sexp-lbl">Pergunta de investigação</span>
+            <p class="sexp-row" id="s12-nd-q" style="color:var(--orange-ink);font-weight:600"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explorador SARIF -->
+    <div class="s47-block">
+      <h3 class="s47-h3">O formato SARIF</h3>
+      <p class="s47-p">O <strong>SARIF (Static Analysis Results Interchange Format)</strong> é um padrão aberto, baseado em JSON, desenvolvido para representar e compartilhar resultados de ferramentas de análise estática de código.</p>
+      <p class="s47-p" style="margin-top:10px">Seu objetivo é padronizar informações como:</p>
+      <ul class="s47-lista">
+        <li>Regras executadas</li>
+        <li>Problemas identificados</li>
+        <li>Níveis de severidade</li>
+        <li>Localizações no código</li>
+        <li>Trajetórias de fluxo de dados, quando disponíveis</li>
+      </ul>
+      <p class="s47-p" style="margin-top:10px">Ao utilizar esse formato, ferramentas como CodeQL e Semgrep facilitam a integração dos resultados com editores de código, plataformas de segurança e pipelines de CI/CD, permitindo centralizar, comparar e gerenciar os achados de diferentes análises.</p>
+      <div class="sarif-viewer" id="s12-sarif-viewer">
+        <p class="s47-p" style="font-size:.84rem;color:var(--ink-2);margin-bottom:12px"><strong>Explore a estrutura do SARIF:</strong> passe o cursor ou selecione as propriedades destacadas para compreender quais informações são armazenadas e como se relacionam com o resultado da análise.</p>
+        <div class="sarif-legend" role="group" aria-label="Grupos de propriedades">
+          <span class="sarif-legend-lbl">Grupos:</span>
+          <button class="sarif-leg-btn" data-grp="struct" type="button">Estrutura do relatório</button>
+          <button class="sarif-leg-btn" data-grp="tool" type="button">Identificação da ferramenta</button>
+          <button class="sarif-leg-btn" data-grp="result" type="button">Resultados da análise</button>
+          <button class="sarif-leg-btn" data-grp="msg" type="button">Descrição da ocorrência</button>
+          <button class="sarif-leg-btn" data-grp="loc" type="button">Localização no código</button>
+        </div>
+        <div style="position:relative;margin-bottom:4px">
+          <button class="s47-ccopy" id="s12-sarif-copy-btn" aria-label="Copiar JSON">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+          </button>
+          <pre class="codigo sarif-code" id="s12-sarif-code">{
+  <span class="sj-blk" data-g="struct"><span class="sj-k" data-k="version" data-g="struct" tabindex="0" role="button" aria-label="version">"version"</span>: "2.1.0"</span>,
+  <span class="sj-blk" data-g="struct"><span class="sj-k" data-k="runs" data-g="struct" tabindex="0" role="button" aria-label="runs">"runs"</span>: [
+    {
+      <span class="sj-blk" data-g="tool"><span class="sj-k" data-k="tool" data-g="tool" tabindex="0" role="button" aria-label="tool">"tool"</span>: {
+        <span class="sj-blk" data-g="tool"><span class="sj-k" data-k="driver" data-g="tool" tabindex="0" role="button" aria-label="driver">"driver"</span>: { <span class="sj-blk" data-g="tool"><span class="sj-k" data-k="name" data-g="tool" tabindex="0" role="button" aria-label="name">"name"</span>: "CodeQL"</span> }</span>
+      }</span>,
+      <span class="sj-blk" data-g="result"><span class="sj-k" data-k="results" data-g="result" tabindex="0" role="button" aria-label="results">"results"</span>: [
+        {
+          <span class="sj-blk" data-g="result"><span class="sj-k" data-k="ruleId" data-g="result" tabindex="0" role="button" aria-label="ruleId">"ruleId"</span>: "js/command-line-injection"</span>,
+          <span class="sj-blk" data-g="msg"><span class="sj-k" data-k="message" data-g="msg" tabindex="0" role="button" aria-label="message">"message"</span>: {
+            <span class="sj-blk" data-g="msg"><span class="sj-k" data-k="text" data-g="msg" tabindex="0" role="button" aria-label="text">"text"</span>: "Possível fluxo externo até exec."</span>
+          }</span>,
+          <span class="sj-blk" data-g="loc"><span class="sj-k" data-k="locations" data-g="loc" tabindex="0" role="button" aria-label="locations">"locations"</span>: [
+            {
+              <span class="sj-blk" data-g="loc"><span class="sj-k" data-k="physicalLocation" data-g="loc" tabindex="0" role="button" aria-label="physicalLocation">"physicalLocation"</span>: {
+                <span class="sj-blk" data-g="loc"><span class="sj-k" data-k="artifactLocation" data-g="loc" tabindex="0" role="button" aria-label="artifactLocation">"artifactLocation"</span>: {
+                  <span class="sj-blk" data-g="loc"><span class="sj-k" data-k="uri" data-g="loc" tabindex="0" role="button" aria-label="uri">"uri"</span>: "services/relatorioService.ts"</span>
+                }</span>,
+                <span class="sj-blk" data-g="loc"><span class="sj-k" data-k="region" data-g="loc" tabindex="0" role="button" aria-label="region">"region"</span>: { <span class="sj-blk" data-g="loc"><span class="sj-k" data-k="startLine" data-g="loc" tabindex="0" role="button" aria-label="startLine">"startLine"</span>: 11</span> }</span>
+              }</span>
+            }
+          ]</span>
+        }
+      ]</span>
+    }
+  ]</span>
+}</pre>
+        </div>
+        <p class="s47-p" style="font-size:.82rem;color:var(--ink-2);margin:14px 0 8px">Informações que podemos extrair desse exemplo:</p>
+        <table class="sarif-synthesis">
+          <thead><tr><th>Pergunta de investigação</th><th>Informação extraída</th></tr></thead>
+          <tbody>
+            <tr><td>Qual formato foi utilizado?</td><td>SARIF 2.1.0</td></tr>
+            <tr><td>Qual ferramenta produziu o resultado?</td><td>CodeQL</td></tr>
+            <tr><td>Qual consulta está associada à ocorrência?</td><td><code>js/command-line-injection</code></td></tr>
+            <tr><td>O que foi reportado?</td><td>Possível fluxo externo até <code>exec()</code></td></tr>
+            <tr><td>Em qual arquivo?</td><td><code>services/relatorioService.ts</code></td></tr>
+            <tr><td>Em qual linha?</td><td>11</td></tr>
+          </tbody>
+        </table>
+        <div class="sarif-tt" id="s12-sarif-tt" role="tooltip" aria-hidden="true">
+          <span class="sarif-tt-grp" id="s12-sarif-tt-grp"></span>
+          <div class="sarif-tt-title" id="s12-sarif-tt-title"></div>
+          <div id="s12-sarif-tt-body"></div>
+        </div>
+      </div>
+      <div class="s47-note">JSON ilustrativo simplificado. Os números de linha são exemplos pedagógicos.</div>
+      <div class="wu-transition" style="margin-top:16px">
+        <strong>O SARIF também pode representar trajetórias?</strong><br>
+        Sim. Além das localizações associadas ao resultado, o formato SARIF permite representar informações de fluxo por meio de propriedades como <code>codeFlows</code> e <code>threadFlows</code>. O exemplo apresentado foi simplificado para facilitar a compreensão da estrutura básica; não contém a representação completa da trajetória entre source e sink. Não confunda a propriedade <code>locations</code> com a representação de uma trajetória completa.
+      </div>
+    </div>
+
+    <!-- Triagem -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Como realizar a triagem de um alerta?</h3>
+      <p class="s47-p">Marque as etapas conforme você as compreende. Clique para ver a pergunta correspondente.</p>
+      <div class="s12-chklist" id="s12-triage">
+        <label class="s12-chk"><input class="s12-chk-cb" type="checkbox"><div class="s12-chk-body"><strong>1. Compreender a consulta</strong><span class="s12-chk-q">Qual problema a consulta pretende identificar? Consulte sua documentação e condições.</span></div></label>
+        <label class="s12-chk"><input class="s12-chk-cb" type="checkbox"><div class="s12-chk-body"><strong>2. Verificar a localização</strong><span class="s12-chk-q">Em qual arquivo e operação o resultado foi identificado?</span></div></label>
+        <label class="s12-chk"><input class="s12-chk-cb" type="checkbox"><div class="s12-chk-body"><strong>3. Investigar a origem</strong><span class="s12-chk-q">A informação é efetivamente controlada por uma entidade externa relevante?</span></div></label>
+        <label class="s12-chk"><input class="s12-chk-cb" type="checkbox"><div class="s12-chk-body"><strong>4. Acompanhar a trajetória</strong><span class="s12-chk-q">Quais funções, parâmetros e transformações aparecem no caminho?</span></div></label>
+        <label class="s12-chk"><input class="s12-chk-cb" type="checkbox"><div class="s12-chk-body"><strong>5. Identificar controles</strong><span class="s12-chk-q">Existem validações, restrições ou outras proteções efetivas? A ferramenta as reconheceu corretamente?</span></div></label>
+        <label class="s12-chk"><input class="s12-chk-cb" type="checkbox"><div class="s12-chk-body"><strong>6. Avaliar condições e impacto</strong><span class="s12-chk-q">A operação pode ocorrer nas condições previstas? Qual comportamento indevido poderia resultar?</span></div></label>
+        <label class="s12-chk"><input class="s12-chk-cb" type="checkbox"><div class="s12-chk-body"><strong>7. Decidir</strong><span class="s12-chk-q">O resultado pode ser confirmado, refutado ou mantido como hipótese que necessita de investigação adicional?</span></div></label>
+      </div>
+    </div>
+
+    <!-- Antes e depois -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Comparação antes e depois de uma correção</h3>
+      <div class="s47-ctabs" id="s12-beforeafter">
+        <div class="s47-ctabbar" role="tablist">
+          <button class="s47-ctab on" role="tab" aria-selected="true" data-t="before">Antes</button>
+          <button class="s47-ctab" role="tab" aria-selected="false" data-t="after">Depois</button>
+        </div>
+        <div class="s47-cpanel" data-p="before">
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code>const normalizado = formato.trim();
+const comando = `report-tool --format ${normalizado}`;
+exec(comando);</code></pre>
+        </div>
+        <div class="s47-cpanel" data-p="after" hidden>
+          <pre class="codigo" style="margin:0;border-radius:0;border:none"><code>const normalizado = formato.trim().toLowerCase();
+
+if (normalizado !== "pdf" && normalizado !== "csv") {
+  throw new Error("Formato não permitido");
+}
+
+execFile("report-tool", ["--format", normalizado]);</code></pre>
+        </div>
+      </div>
+      <div class="s47-note">Se a consulta anterior deixar de apresentar determinado resultado, investigue a razão. Não considere automaticamente o desaparecimento do alerta como comprovação de que todos os riscos foram eliminados.</div>
+    </div>
+
+    <!-- FP/FN -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Falsos positivos, falsos negativos e limites de modelagem</h3>
+      <div class="s47-compare">
+        <div class="s47-col">
+          <p class="s47-col-lbl"><span class="tt-term" tabindex="0">Falso positivo<span class="tt-box">Ocorrência sinalizada cuja indicação de vulnerabilidade não se sustenta após validação.</span></span></p>
+          <p>Uma proteção efetiva existe no código, mas não foi reconhecida pelo modelo da consulta.</p>
+        </div>
+        <div class="s47-col">
+          <p class="s47-col-lbl"><span class="tt-term" tabindex="0">Falso negativo<span class="tt-box">Vulnerabilidade existente que não foi identificada pela análise.</span></span></p>
+          <p>Uma biblioteca intermediária propaga o dado, mas esse comportamento não está representado no modelo utilizado.</p>
+        </div>
+      </div>
+      <div class="s47-note">Não classifique todo resultado não confirmado como falso positivo. A ausência de evidência suficiente não equivale à demonstração de que o alerta está incorreto.</div>
+    </div>
+
+    <!-- Autorização -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Por que falhas de autorização exigem outro tipo de investigação?</h3>
+      <p class="s47-p">Retomando o cenário de aprovação de pedidos. Política: somente usuários com perfil MANAGER podem aprovar pedidos pertencentes à sua organização.</p>
+      <div class="s47-compare">
+        <div class="s47-col">
+          <p class="s47-col-lbl">Investigação de fluxo</p>
+          <pre style="font-size:.78rem;line-height:1.5;margin:0">req.params.id → pedidoId
+  → buscarPorId(pedidoId)
+  → atualizarStatus(...)</pre>
+          <p style="margin-top:8px;font-size:.84rem">O identificador externo influencia a seleção e modificação de um registro?</p>
+        </div>
+        <div class="s47-col">
+          <p class="s47-col-lbl">Investigação de autorização</p>
+          <pre style="font-size:.78rem;line-height:1.5;margin:0">Usuário autenticado
+  → Perfil MANAGER?
+  → Pertence à organização?
+  → Operação permitida?</pre>
+          <p style="margin-top:8px;font-size:.84rem">O usuário atende à política de aprovação definida pela aplicação?</p>
+        </div>
+      </div>
+      <div class="s47-note">O CodeQL não conhece automaticamente a política de aprovação de pedidos de uma organização. Não confunda a identificação de um fluxo com a comprovação de uma falha de autorização.</div>
+    </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Conseguimos utilizar ferramentas para identificar operações e investigar trajetórias. Mas parte do trabalho continua dependendo da capacidade do revisor de formular perguntas e interpretar evidências. Como a inteligência artificial pode contribuir sem substituir essa responsabilidade?
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 13: CONCEITO · 6
+     Revisão assistida por IA: da hipótese à evidência
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Revisão assistida por IA: da hipótese à evidência" id="conceito-6">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Conceito · 6</p>
+    <h2>Revisão assistida por IA: da hipótese à evidência</h2>
+  </div>
+  <div class="section-text">
+
+    <div class="s47-block">
+      <h3 class="s47-h3">O que a IA oferece e o que continua sendo sua responsabilidade</h3>
+      <div class="vtable-scroll"><table class="visual-table">
+        <thead><tr><th>Dimensão</th><th>O que a IA oferece</th><th>O que continua sendo sua responsabilidade</th></tr></thead>
+        <tbody>
+          <tr><td>Cobertura</td><td>Verificação sistemática de padrões conhecidos em grande volume de código</td><td>Decidir quais padrões e consultas são adequados para o contexto</td></tr>
+          <tr><td>Formulação</td><td>Sugestões de interpretação e perguntas de investigação</td><td>Validar se a sugestão é coerente com o código e o contexto do sistema</td></tr>
+          <tr><td>Triagem</td><td>Resumir alertas e classificar por prioridade preliminar</td><td>Confirmar ou refutar cada resultado com base em evidências concretas</td></tr>
+          <tr><td>Revisão</td><td>Identificar problemas comuns em trechos específicos</td><td>Compreender o design do sistema, as políticas e os requisitos de negócio</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Código de exemplo -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Código para análise: serviço de aprovação</h3>
+      <div style="position:relative">
+        <button class="s47-ccopy" data-src="s13-svc-code" aria-label="Copiar código">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
+        </button>
+        <pre class="codigo"><code id="s13-svc-code">// aprovacaoService.ts
+export async function aprovarPedido(
+  pedidoId: string,
+  userId: string
+): Promise&lt;void&gt; {
+  const pedido = await db.pedidos.findById(pedidoId);
+  await db.pedidos.update(pedidoId, { status: "aprovado" });
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- Comparação de prompts -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Dois prompts, duas abordagens</h3>
+      <div class="s47-compare">
+        <div class="s47-col">
+          <p class="s47-col-lbl" style="color:var(--red-ink)">Insuficiente</p>
+          <div class="s13-prompt-box s13-prompt-bad">
+            <p class="s13-prompt-lead">Prompt enviado para a IA:</p>
+            <p class="s13-prompt-text">"Esse código tem vulnerabilidades?"</p>
+          </div>
+          <ul class="s47-lista" style="margin-top:8px">
+            <li>Não especifica o contexto do sistema</li>
+            <li>Não descreve a política de negócio</li>
+            <li>Resposta provável: lista genérica de riscos</li>
+          </ul>
+        </div>
+        <div class="s47-col">
+          <p class="s47-col-lbl" style="color:var(--green-ink)">Estruturado</p>
+          <div class="s13-prompt-box s13-prompt-good" id="s13-prompt-structured" hidden>
+            <p class="s13-prompt-lead">Prompt enviado para a IA:</p>
+            <p class="s13-prompt-text">"Estou revisando o código da função <code>aprovarPedido</code> de uma aplicação de gestão de pedidos. A política é: somente usuários com perfil MANAGER e pertencentes à mesma organização do pedido podem aprovar pedidos. Analise se a função implementa essa política corretamente. Baseie sua análise apenas no código fornecido; não presuma que controles existem em camadas não mostradas."</p>
+          </div>
+          <button class="s13-reveal-btn" id="s13-reveal-prompt" type="button">Revelar prompt estruturado</button>
+          <ul class="s47-lista" style="margin-top:8px">
+            <li>Define claramente a política de negócio</li>
+            <li>Delimita o escopo da análise</li>
+            <li>Orienta a IA a não presumir controles ocultos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="s47-block lab" id="s13-quiz">
+      <p class="quiz-title">Verificação</p>
+      <p class="quiz-stem">Depois de enviar o prompt estruturado, a IA indica que a função não verifica o perfil do usuário antes de aprovar. Qual é o próximo passo correto?</p>
+      <div class="quiz-choices">
+        <button class="choice" type="button" data-value="A">Registrar imediatamente como vulnerabilidade confirmada no relatório.</button>
+        <button class="choice" type="button" data-value="B">Descartar a observação, pois a verificação pode estar em outra camada.</button>
+        <button class="choice" type="button" data-value="C">Tratar como hipótese e investigar se o controle existe em alguma camada da aplicação.</button>
+        <button class="choice" type="button" data-value="D">Solicitar à IA que corrija o código antes de investigar.</button>
+      </div>
+      <div class="quiz-actions">
+        <button class="check-answer" type="button" disabled>Verificar</button>
+        <button class="reset-answer" type="button">Resetar</button>
+      </div>
+      <div class="feedback" role="status"></div>
+    </div>
+
+    <div class="s47-trans">
+      <strong>Conexão com o próximo slide:</strong> Conhecemos as ferramentas individualmente: busca de padrões com Semgrep, análise de fluxo com CodeQL, investigação com IA. Como usá-las em conjunto para uma revisão integrada e eficaz?
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SLIDE 14: INTERAÇÃO · 2
+     Integrando as abordagens de revisão de código
+     ═══════════════════════════════════════════════════════ -->
+<section class="cena" data-nome="Integrando as abordagens de revisão de código" id="interacao-2">
+<div class="wrap pilha">
+  <div>
+    <p class="eyebrow">Interação · 2</p>
+    <h2>Integrando as abordagens de revisão de código</h2>
+  </div>
+  <div class="section-text">
+
+    <!-- Tabela comparativa das 4 abordagens -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Quatro abordagens, quatro papéis</h3>
+      <div class="vtable-scroll"><table class="visual-table">
+        <thead><tr><th>Abordagem</th><th>Mecanismo principal</th><th>Ponto forte</th><th>Limitação</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Revisão manual</strong></td><td>Leitura e julgamento do revisor</td><td>Compreensão de contexto, design e requisitos de negócio</td><td>Cobertura limitada pelo tempo disponível</td></tr>
+          <tr><td><strong>Semgrep</strong></td><td>Correspondência de padrões sintáticos e análise de fluxo suportada</td><td>Verificação rápida e consistente de anti-padrões conhecidos</td><td>Cobertura dependente das regras, modelos e edição utilizada</td></tr>
+          <tr><td><strong>CodeQL</strong></td><td>Consultas sobre grafo de código</td><td>Rastreamento de trajetórias de dados entre módulos</td><td>Requer configuração, banco de dados e modelagem prévia</td></tr>
+          <tr><td><strong>Revisão com IA</strong></td><td>Análise e geração de linguagem natural</td><td>Formulação de hipóteses e perguntas estruturadas</td><td>Não confirma vulnerabilidades; requer validação do revisor</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <!-- Investigação guiada em 4 etapas -->
+    <div class="s47-block">
+      <h3 class="s47-h3">Investigação guiada: aplicando as abordagens ao nosso cenário</h3>
+      <p class="s47-p" style="margin-bottom:12px">Responda às perguntas para avançar pelas etapas.</p>
+
+      <!-- Etapa 1 -->
+      <div class="s14-step" id="s14-step1">
+        <div class="s14-step-header">
+          <span class="s14-step-num">1</span>
+          <strong>Executar Semgrep</strong>
+        </div>
+        <p class="s14-step-desc">O Semgrep foi executado na base de código e sinalizou dois resultados: uso de <code>exec()</code> sem validação e uso de <code>eval()</code>. Qual é o próximo passo imediato ao examinar esses resultados?</p>
+        <div class="s14-quiz lab quiz" id="s14-q1" data-correct="1">
+          <div class="quiz-choices">
+            <button class="choice" type="button" data-value="A">Registrar as duas ocorrências como vulnerabilidades confirmadas.</button>
+            <button class="choice" type="button" data-value="B">Verificar o contexto de cada resultado para determinar se a ocorrência é relevante.</button>
+            <button class="choice" type="button" data-value="C">Reescrever as funções antes de concluir a análise.</button>
+            <button class="choice" type="button" data-value="D">Encerrar a análise, pois o Semgrep não detectou injeção de SQL.</button>
+          </div>
+          <div class="quiz-actions">
+            <button class="check-answer" type="button" disabled>Verificar</button>
+            <button class="reset-answer" type="button">Resetar</button>
+          </div>
+          <div class="feedback" role="status"></div>
+        </div>
+        <div class="s14-next-hint" hidden><p class="s14-hint-text">Verificar o contexto evita registrar falsos positivos e direciona a investigação para as ocorrências relevantes. Continue para a próxima etapa.</p><button class="s14-advance" data-next="s14-step2" type="button">Avançar para Etapa 2</button></div>
+      </div>
+
+      <!-- Etapa 2 -->
+      <div class="s14-step s14-step-locked" id="s14-step2">
+        <div class="s14-step-header">
+          <span class="s14-step-num">2</span>
+          <strong>Executar CodeQL</strong>
+        </div>
+        <p class="s14-step-desc">O Semgrep indicou que o <code>exec()</code> em <code>exportarRelatorio</code> merece investigação mais profunda. O CodeQL rastreou o fluxo e encontrou um caminho de <code>req.body.formato</code> até <code>exec(comando)</code>. O que esse resultado demonstra?</p>
+        <div class="s14-quiz lab quiz" id="s14-q2" data-correct="1">
+          <div class="quiz-choices">
+            <button class="choice" type="button" data-value="A">Que a vulnerabilidade está definitivamente presente e deve ser corrigida sem investigação adicional.</button>
+            <button class="choice" type="button" data-value="B">Que existe um caminho de dados entre a entrada e a operação; a análise do contexto e dos controles ainda é necessária.</button>
+            <button class="choice" type="button" data-value="C">Que o Semgrep deveria ter identificado o mesmo resultado sem o CodeQL.</button>
+            <button class="choice" type="button" data-value="D">Que o problema não pode ser analisado por ferramentas automáticas.</button>
+          </div>
+          <div class="quiz-actions">
+            <button class="check-answer" type="button" disabled>Verificar</button>
+            <button class="reset-answer" type="button">Resetar</button>
+          </div>
+          <div class="feedback" role="status"></div>
+        </div>
+        <div class="s14-next-hint" hidden><p class="s14-hint-text">O resultado do CodeQL é uma hipótese qualificada: há um caminho detectável. A investigação do contexto é o próximo passo antes de qualquer conclusão. Continue.</p><button class="s14-advance" data-next="s14-step3" type="button">Avançar para Etapa 3</button></div>
+      </div>
+
+      <!-- Etapa 3 -->
+      <div class="s14-step s14-step-locked" id="s14-step3">
+        <div class="s14-step-header">
+          <span class="s14-step-num">3</span>
+          <strong>Consultar a IA com um prompt estruturado</strong>
+        </div>
+        <p class="s14-step-desc">Você enviam um prompt à IA descrevendo a função <code>exportarRelatorio</code> e a trajetória identificada pelo CodeQL. A IA observa que não há validação de lista de permitidos antes do <code>exec()</code>. Como interpretar essa resposta?</p>
+        <div class="s14-quiz lab quiz" id="s14-q3" data-correct="1">
+          <div class="quiz-choices">
+            <button class="choice" type="button" data-value="A">Como confirmação suficiente para registrar a vulnerabilidade imediatamente.</button>
+            <button class="choice" type="button" data-value="B">Como evidência a descartar, pois a IA não tem acesso ao código completo.</button>
+            <button class="choice" type="button" data-value="C">Como hipótese que aponta onde verificar no código e orienta a próxima etapa da investigação.</button>
+            <button class="choice" type="button" data-value="D">Como substituição da análise do CodeQL para este resultado.</button>
+          </div>
+          <div class="quiz-actions">
+            <button class="check-answer" type="button" disabled>Verificar</button>
+            <button class="reset-answer" type="button">Resetar</button>
+          </div>
+          <div class="feedback" role="status"></div>
+        </div>
+        <div class="s14-next-hint" hidden><p class="s14-hint-text">A IA formula hipóteses e orienta a investigação. A validação final depende da análise do revisor sobre o código e o contexto. Continue para a etapa final.</p><button class="s14-advance" data-next="s14-step4" type="button">Avançar para Etapa 4</button></div>
+      </div>
+
+      <!-- Etapa 4 -->
+      <div class="s14-step s14-step-locked" id="s14-step4">
+        <div class="s14-step-header">
+          <span class="s14-step-num">4</span>
+          <strong>Concluir a revisão manual</strong>
+        </div>
+        <p class="s14-step-desc">Após analisar o código completo de <code>exportarRelatorio</code>, você confirma que <code>req.body.formato</code> é passado sem validação de lista de permitidos até <code>exec(comando)</code>. Qual é a conclusão correta?</p>
+        <div class="s14-quiz lab quiz" id="s14-q4" data-correct="1">
+          <div class="quiz-choices">
+            <button class="choice" type="button" data-value="A">Que apenas o CodeQL identificou o problema; Semgrep e IA não contribuíram.</button>
+            <button class="choice" type="button" data-value="B">Que cada abordagem contribuiu com uma perspectiva diferente e a conclusão final decorreu da análise combinada.</button>
+            <button class="choice" type="button" data-value="C">Que a revisão manual poderia ter sido substituída pelas ferramentas automáticas.</button>
+            <button class="choice" type="button" data-value="D">Que o problema teria sido encontrado por qualquer ferramenta individualmente.</button>
+          </div>
+          <div class="quiz-actions">
+            <button class="check-answer" type="button" disabled>Verificar</button>
+            <button class="reset-answer" type="button">Resetar</button>
+          </div>
+          <div class="feedback" role="status"></div>
+        </div>
+        <div class="s14-next-hint" hidden><p class="s14-hint-text">Parabéns. A revisão integrada combina as perspectivas de cada abordagem. Nenhuma substitui as demais; cada uma contribui com o que faz melhor.</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+
+<style>
+/* Slide 12: checklist de triagem */
+.s12-chklist{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.s12-chk{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:8px 10px;border-radius:6px;border:1.5px solid var(--border);background:var(--surface-2);transition:background .15s}
+.s12-chk:hover{background:var(--accent-bg)}
+.s12-chk-cb{flex-shrink:0;margin-top:2px;accent-color:var(--accent)}
+.s12-chk-body{display:flex;flex-direction:column;gap:4px}
+.s12-chk-q{font-size:.82rem;color:var(--muted);display:none}
+.s12-chk-cb:checked~.s12-chk-body .s12-chk-q{display:block;color:var(--accent)}
+
+/* ── Slide 13: prompt reveal ── */
+.s13-prompt-box{border-radius:8px;padding:12px 16px;margin-bottom:4px}
+.s13-prompt-bad{background:color-mix(in srgb,var(--red-ink) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--red-ink) 30%,transparent)}
+.s13-prompt-good{background:color-mix(in srgb,var(--green-ink) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--green-ink) 30%,transparent)}
+.s13-prompt-lead{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.s13-prompt-text{font-size:.85rem;line-height:1.55;color:var(--fg)}
+.s13-reveal-btn{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:.82rem;font-weight:600;cursor:pointer;margin-bottom:8px;transition:opacity .15s}
+.s13-reveal-btn:hover{opacity:.85}
+
+/* ── Slide 14: investigação guiada ── */
+.s14-step{border:1.5px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--surface-2);transition:border-color .2s}
+.s14-step-locked{opacity:.45;pointer-events:none}
+.s14-step-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.s14-step-num{background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;flex-shrink:0}
+.s14-step-locked .s14-step-num{background:var(--muted)}
+.s14-step-desc{font-size:.88rem;line-height:1.6;color:var(--fg);margin-bottom:12px}
+.s14-quiz{margin-top:0}
+.s14-next-hint{margin-top:12px;padding:10px 14px;background:color-mix(in srgb,var(--green-ink) 8%,transparent);border:1.5px solid color-mix(in srgb,var(--green-ink) 30%,transparent);border-radius:8px}
+.s14-hint-text{font-size:.85rem;color:var(--fg);margin-bottom:8px}
+.s14-advance{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:.82rem;font-weight:600;cursor:pointer;transition:opacity .15s}
+.s14-advance:hover{opacity:.85}
+</style>
+
+
+<script>
+(function(){
+/* ═══════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════ */
+function initCodeTabsGen(container){
+  if(!container)return;
+  var tabs=container.querySelectorAll('.s47-ctab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      var key=tab.dataset.t;
+      tabs.forEach(function(t){
+        t.classList.toggle('on',t===tab);
+        t.setAttribute('aria-selected',t===tab?'true':'false');
+      });
+      container.querySelectorAll('.s47-cpanel').forEach(function(p){
+        p.dataset.p===key?p.removeAttribute('hidden'):p.setAttribute('hidden','');
+      });
+    });
+  });
+}
+
+function initExplorer(containerId,data,renderFn,btnSel){
+  var container=document.getElementById(containerId);
+  if(!container)return;
+  var btns=container.querySelectorAll(btnSel||'.sexp-btn');
+  var ph=container.querySelector('.sexp-ph');
+  var det=container.querySelector('.sexp-det');
+  btns.forEach(function(btn){
+    btn.setAttribute('aria-pressed','false');
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');});
+      btn.classList.add('on');btn.setAttribute('aria-pressed','true');
+      var key=btn.dataset.xk;
+      if(ph)ph.setAttribute('hidden','');
+      if(det){det.removeAttribute('hidden');renderFn(det,data[key],key);}
+    });
+  });
+}
+
+function initToggle2(b1Id,b2Id,p1Id,p2Id){
+  var b1=document.getElementById(b1Id),b2=document.getElementById(b2Id);
+  var p1=document.getElementById(p1Id),p2=document.getElementById(p2Id);
+  if(!b1||!b2||!p1||!p2)return;
+  function show1(){b1.classList.add('on');b2.classList.remove('on');b1.setAttribute('aria-pressed','true');b2.setAttribute('aria-pressed','false');p1.removeAttribute('hidden');p2.setAttribute('hidden','');}
+  function show2(){b2.classList.add('on');b1.classList.remove('on');b2.setAttribute('aria-pressed','true');b1.setAttribute('aria-pressed','false');p2.removeAttribute('hidden');p1.setAttribute('hidden','');}
+  b1.addEventListener('click',show1);b2.addEventListener('click',show2);
+}
+
+/* Per-choice quiz with custom feedback (overrides site.js generic) */
+function initQuizCustom(boxId,choices){
+  var box=document.getElementById(boxId);
+  if(!box)return;
+  var selected=null;
+  var cbs=box.querySelectorAll('.choice');
+  var fb=box.querySelector('.feedback');
+  var checkBtn=box.querySelector('.check-answer');
+  var resetBtn=box.querySelector('.reset-answer');
+  cbs.forEach(function(c){
+    c.addEventListener('click',function(){
+      selected=c.dataset.value;
+      cbs.forEach(function(b){b.setAttribute('aria-pressed',b===c?'true':'false');});
+      if(checkBtn)checkBtn.disabled=false;
+      if(fb){fb.innerHTML='';fb.removeAttribute('data-state');}
+    });
+  });
+  if(checkBtn){
+    checkBtn.addEventListener('click',function(){
+      if(!selected)return;
+      var info=choices[selected]||{correct:false,text:'Revise sua resposta.'};
+      if(fb){
+        fb.dataset.state=info.correct?'correct':'incorrect';
+        var lead=document.createElement('strong');
+        lead.textContent=info.correct?'Correto. ':'Vamos revisar. ';
+        var txt=document.createElement('span');
+        txt.textContent=info.text;
+        fb.replaceChildren(lead,txt);
+      }
+    });
+  }
+  if(resetBtn){
+    resetBtn.addEventListener('click',function(){
+      selected=null;
+      cbs.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      if(checkBtn)checkBtn.disabled=true;
+      if(fb){fb.innerHTML='';fb.removeAttribute('data-state');}
+    });
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   SLIDE 8 - Explorador de 6 etapas
+═══════════════════════════════════════════════ */
+var s8Keys=['src','ext','db','ql','res','tri'];
+var s8Data={
+  src:{title:'1. Código-fonte',resp:'Fornecer os arquivos do projeto ao extrator.',input:'Arquivos do repositório dentro do escopo definido.',output:'Conjunto de arquivos a ser analisado.',scenario:'routes/relatorios.ts e services/relatorioService.ts são os arquivos considerados no exemplo.',artLbl:'Arquivos no escopo',art:'routes/relatorios.ts\nservices/relatorioService.ts'},
+  ext:{title:'2. Extração',resp:'Identificar informações sobre as construções da linguagem e relações entre elementos do programa.',input:'Arquivos do projeto incluídos no escopo.',output:'Fatos e relações sobre o programa utilizados para construir a base.',scenario:'O extractor analisa chamadas, importações e passagens de argumento nos dois arquivos do cenário.',artLbl:'Fatos extraídos (exemplos)',art:'call(exec, cmd)\narg(cmd, req.body.formato)\nimport(exec, child_process)'},
+  db:{title:'3. CodeQL Database',resp:'Armazenar fatos e relações extraídos, tornando-os consultáveis por QL.',input:'Resultado produzido pela extração.',output:'Base que representa informações do programa investigável por consultas.',scenario:'A base contém a representação de req.body.formato, das chamadas a exportarRelatorio() e a exec().',artLbl:'Conteúdo representado na base',art:'req.body.formato → exportarRelatorio(formato) → exec(comando)\n[nós, arestas e relações de fluxo de dados]'},
+  ql:{title:'4. Consultas QL',resp:'Expressar as propriedades investigadas sobre o programa.',input:'CodeQL Database e consultas selecionadas.',output:'Resultados correspondentes às condições investigadas.',scenario:'Uma consulta de taint pode investigar se req.body.formato pode influenciar o argumento de exec().',artLbl:'Consulta QL utilizada',art:'import DataFlow, TaintTracking\nclass ReportConfig extends TaintTracking::Configuration {\n  override predicate isSource(DataFlow::Node n) {\n    n = any(HTTP::RequestInputAccess r) }\n  override predicate isSink(DataFlow::Node n) {\n    n = any(SystemCommandExecution e).getACommandArgument() }\n}\nfrom ReportConfig cfg, DataFlow::PathNode src, DataFlow::PathNode sink\nwhere cfg.hasFlowPath(src, sink)\nselect sink, src, sink, "Dado não confiável alcança exec()"'},
+  res:{title:'5. Resultados',resp:'Apresentar os elementos que correspondem às condições investigadas.',input:'Avaliação das consultas sobre a base.',output:'Ocorrências, localizações e, nas Path Queries, trajetórias entre origem e destino.',scenario:'A ferramenta pode identificar uma trajetória de req.body.formato até exec(comando).',artLbl:'Trajetória identificada',art:'Source: req.body.formato  (routes/relatorios.ts:12)\n  → exportarRelatorio(formato)  (relatorioService.ts:5)\n  → exec(comando)              (relatorioService.ts:9)\nSink: exec()'},
+  tri:{title:'6. Triagem e validação',resp:'Investigar e classificar os resultados produzidos pela análise.',input:'Resultados da ferramenta e conhecimento do contexto da aplicação.',output:'Decisão fundamentada: confirmado, refutado ou inconclusivo.',scenario:'O revisor verifica se a verificação typeof previne a injeção e avalia as condições para a ocorrência do problema.',artLbl:'Checklist de triagem',art:'[ ] O dado chega sem validação suficiente?\n[ ] A trajetória é alcançável em produção?\n[ ] Existe sanitização entre origem e destino?\n[ ] O typeof impede entradas maliciosas?\n→ Classificar: confirmado / refutado / inconclusivo'}
+};
+(function(){
+  var container=document.getElementById('s8-explorer');
+  if(!container)return;
+  var btns=Array.from(container.querySelectorAll('.sexp-btn'));
+  var ph=container.querySelector('.sexp-ph');
+  var det=container.querySelector('.sexp-det');
+  var artLblEl=container.querySelector('#s8-etapa-art-lbl');
+  var artEl=container.querySelector('#s8-etapa-artifact');
+  var ctr=document.getElementById('s8-ctr');
+  var prevBtn=document.getElementById('s8-prev');
+  var nextBtn=document.getElementById('s8-next');
+  var cur=0;
+  function show(idx){
+    cur=idx;
+    var key=s8Keys[idx];
+    var item=s8Data[key];
+    btns.forEach(function(b,i){b.classList.toggle('on',i===idx);b.setAttribute('aria-pressed',i===idx?'true':'false');});
+    if(ph)ph.setAttribute('hidden','');
+    if(det){
+      det.removeAttribute('hidden');
+      det.querySelector('#s8-etapa-title').textContent=item.title;
+      det.querySelector('#s8-etapa-resp').textContent=item.resp;
+      det.querySelector('#s8-etapa-input').textContent=item.input;
+      det.querySelector('#s8-etapa-output').textContent=item.output;
+      det.querySelector('#s8-etapa-scenario').textContent=item.scenario;
+      if(artLblEl)artLblEl.textContent=item.artLbl||'Exemplo';
+      if(artEl)artEl.textContent=item.art||'';
+    }
+    if(ctr)ctr.textContent=(idx+1)+' / '+s8Keys.length;
+    if(prevBtn)prevBtn.disabled=idx===0;
+    if(nextBtn)nextBtn.disabled=idx===s8Keys.length-1;
+  }
+  btns.forEach(function(btn,i){
+    btn.setAttribute('aria-pressed','false');
+    btn.addEventListener('click',function(){show(i);});
+  });
+  if(prevBtn)prevBtn.addEventListener('click',function(){if(cur>0)show(cur-1);});
+  if(nextBtn)nextBtn.addEventListener('click',function(){if(cur<s8Keys.length-1)show(cur+1);});
+  show(0);
+})();
+initQuizCustom('s8-quiz',{
+  '0':{correct:false,text:'A análise não é realizada mediante consultas às tabelas operacionais da aplicação.'},
+  '1':{correct:true,text:'A CodeQL Database representa informações extraídas do programa, não as tabelas operacionais da aplicação.'},
+  '2':{correct:false,text:'A análise estática não depende dos registros reais dos usuários.'}
+});
+
+/* ═══════════════════════════════════════════════
+   SLIDE 9 - Explorador de cláusulas
+═══════════════════════════════════════════════ */
+var s9Data={
+  imp:{title:'import javascript',func:'Disponibiliza classes, predicados e abstrações para investigação de programas JavaScript e TypeScript.',rel:'A biblioteca carregada aqui contém o tipo CallExpr e as abstrações de fluxo de dados utilizadas nas cláusulas seguintes.'},
+  frm:{title:'from CallExpr call',func:'Declara uma variável chamada call, do tipo CallExpr. Estamos investigando expressões de chamada presentes no programa.',rel:'CallExpr representa chamadas de função no nível sintático. A variável call representa cada ocorrência encontrada na base.'},
+  whe:{title:'where call.getCalleeName() = "exec"',func:'Restringe os resultados às chamadas cujo nome identificado é exec.',rel:'Essa condição limita o conjunto de resultados às chamadas que atendem ao critério estabelecido. Outros nomes de função serão excluídos.'},
+  sel:{title:'select call',func:'Define quais elementos serão retornados pela consulta.',rel:'O resultado apresenta cada chamada identificada. É possível incluir mensagens explicativas como segundo argumento do select.'}
+};
+initExplorer('s9-query1',s9Data,function(det,item){
+  det.querySelector('#s9-clause-title').textContent=item.title;
+  det.querySelector('#s9-clause-func').textContent=item.func;
+  det.querySelector('#s9-clause-rel').textContent=item.rel;
+},'.s9-cbtn');
+initToggle2('s9-tog-name','s9-tog-api','s9-panel-name','s9-panel-api');
+(function(){
+  var s9SitDefs=[['s9-sit-a','s9-sit-panel-a'],['s9-sit-b','s9-sit-panel-b'],['s9-sit-c','s9-sit-panel-c']];
+  var btns=s9SitDefs.map(function(d){return document.getElementById(d[0]);}).filter(Boolean);
+  var panels=s9SitDefs.map(function(d){return document.getElementById(d[1]);}).filter(Boolean);
+  btns.forEach(function(btn,i){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');});
+      btn.classList.add('on');btn.setAttribute('aria-pressed','true');
+      panels.forEach(function(p,j){j===i?p.removeAttribute('hidden'):p.setAttribute('hidden','');});
+    });
+  });
+})();
+initQuizCustom('s9-quiz',{
+  '0':{correct:false,text:'Identificar uma operação sensível não comprova que sua utilização seja vulnerável.'},
+  '1':{correct:true,text:'A operação precisa ser investigada considerando os dados que recebe, as relações de propagação e os controles existentes.'},
+  '2':{correct:false,text:'O tipo string, isoladamente, não comprova segurança.'}
+});
+
+/* ═══════════════════════════════════════════════
+   SLIDE 10 - Code tabs + explorador de fluxo
+═══════════════════════════════════════════════ */
+initCodeTabsGen(document.getElementById('s10-code'));
+var s10FlowData={
+  cfg:{title:'Configuração do módulo',role:'Estrutura que define as regras da análise',def:'Um módulo de configuração que implementa DataFlow::ConfigSig define quais nós são considerados source e sink pela análise de taint.',code:'module ReportConfig\n  implements DataFlow::ConfigSig { ... }'},
+  src:{title:'Source',role:'Origem dos dados investigados',def:'Ponto onde um dado potencialmente não confiável entra no sistema. RemoteFlowSource modela entradas externas reconhecidas pelas bibliotecas do CodeQL.',code:'predicate isSource(DataFlow::Node source) {\n  source instanceof RemoteFlowSource\n}'},
+  snk:{title:'Sink',role:'Destino relevante da investigação',def:'Operação que não deveria receber dados não confiáveis. O primeiro argumento de exec() é modelado como sink porque é o comando executado pelo sistema.',code:'predicate isSink(DataFlow::Node sink) {\n  sink = DataFlow::moduleMember(\n    "node:child_process", "exec"\n  ).getACall().getArgument(0)\n}'},
+  tt:{title:'TaintTracking::Global',role:'Mecanismo de análise de taint global',def:'Módulo que conecta sources a sinks rastreando propagação de dados, incluindo transformações que preservam a influência. A análise é global: atravessa funções e módulos.',code:'module ReportFlow =\n  TaintTracking::Global<ReportConfig>;'},
+  flw:{title:'ReportFlow::flow',role:'Verificação da relação de fluxo',def:'Predicado que verifica se existe um caminho de taint reconhecido pela análise entre um source e um sink. Cada par (source, sink) com flow constitui um resultado.',code:'where ReportFlow::flow(source, sink)'},
+  res:{title:'select',role:'Apresentação do resultado',def:'Define quais informações são retornadas. O destino identificado é apresentado junto com uma mensagem explicativa para o revisor.',code:'select sink,\n  "Uma entrada externa pode influenciar\n   este argumento."'}
+};
+initExplorer('s10-flow-exp',s10FlowData,function(det,item){
+  det.querySelector('#s10-flow-title').textContent=item.title;
+  det.querySelector('#s10-flow-def').textContent=item.def;
+  det.querySelector('#s10-flow-role').textContent=item.role;
+  var codeEl=det.querySelector('#s10-flow-code');
+  if(codeEl)codeEl.textContent=item.code||'';
+});
+initToggle2('s10-tog-flow','s10-tog-path','s10-panel-flow','s10-panel-path');
+(function(){
+  var s10SitDefs=[['s10-sit-a','s10-sit-panel-a'],['s10-sit-b','s10-sit-panel-b'],['s10-sit-c','s10-sit-panel-c']];
+  var btns=s10SitDefs.map(function(d){return document.getElementById(d[0]);}).filter(Boolean);
+  var panels=s10SitDefs.map(function(d){return document.getElementById(d[1]);}).filter(Boolean);
+  btns.forEach(function(btn,i){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');});
+      btn.classList.add('on');btn.setAttribute('aria-pressed','true');
+      panels.forEach(function(p,j){j===i?p.removeAttribute('hidden'):p.setAttribute('hidden','');});
+    });
+  });
+})();
+
+/* ═══════════════════════════════════════════════
+   SLIDE 11 - Custom tabs + quizzes
+═══════════════════════════════════════════════ */
+initCodeTabsGen(document.getElementById('s11-custom-tabs'));
+initQuizCustom('s11-quiz1',{
+  '0':{correct:false,text:'A criação da base e a execução das consultas são etapas distintas.'},
+  '1':{correct:true,text:'Uma mesma base pode servir a diferentes consultas sobre a mesma versão do código.'},
+  '2':{correct:false,text:'O banco operacional da aplicação não faz parte desse procedimento.'}
+});
+initQuizCustom('s11-quiz2',{
+  '0':{correct:false,text:'A base anterior representa a versão extraída naquele momento.'},
+  '1':{correct:true,text:'A nova análise precisa utilizar uma representação correspondente ao código atualizado.'},
+  '2':{correct:false,text:'O nome do projeto não atualiza a representação extraída.'}
+});
+
+/* ═══════════════════════════════════════════════
+   SLIDE 12 - Trajetória + SARIF + antes/depois
+═══════════════════════════════════════════════ */
+var s12NdData={
+  n1:{title:'req.body.formato',file:'routes/relatorio.ts',role:'Source: entrada externa do corpo da requisição HTTP',q:'Qual entidade controla o valor de req.body.formato? Existem restrições no protocolo ou na camada de rede?'},
+  n2:{title:'const formato = req.body.formato',file:'routes/relatorio.ts',role:'Propagação: o dado é atribuído a uma variável local',q:'O valor é inspecionado ou transformado antes desta atribuição?'},
+  n3:{title:'exportarRelatorio(formato)',file:'routes/relatorio.ts',role:'Propagação: o dado é passado como argumento para outra função',q:'A função exportarRelatorio recebe e usa o valor sem restrições adicionais?'},
+  n4:{title:'formato.trim()',file:'services/relatorioService.ts',role:'Transformação: trim() remove espaços mas preserva a contaminação',q:'A operação trim() elimina caracteres especiais relevantes para injeção de comando?'},
+  n5:{title:'report-tool --format ${normalizado}',file:'services/relatorioService.ts',role:'Construção: o dado é interpolado em uma string de comando',q:'O valor é validado por lista de permitidos antes da interpolação?'},
+  n6:{title:'exec(comando)',file:'services/relatorioService.ts',role:'Sink: o comando construído é executado pelo sistema operacional',q:'Qual é o impacto se um atacante controlar o valor do argumento neste ponto?'}
+};
+(function(){
+  var exp=document.getElementById('s12-traj-exp');
+  if(!exp)return;
+  var btns=exp.querySelectorAll('.s12-tnd');
+  var ph=exp.querySelector('.sexp-ph');
+  var det=exp.querySelector('.sexp-det');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){b.classList.remove('on');});
+      btn.classList.add('on');
+      var key=btn.dataset.xk;
+      var item=s12NdData[key];
+      if(ph)ph.setAttribute('hidden','');
+      if(det&&item){
+        det.removeAttribute('hidden');
+        det.querySelector('#s12-nd-title').textContent=item.title;
+        det.querySelector('#s12-nd-file').textContent=item.file;
+        det.querySelector('#s12-nd-role').textContent=item.role;
+        det.querySelector('#s12-nd-q').textContent=item.q;
+      }
+    });
+  });
+})();
+var s12SarifTtData={
+  version:{grp:'struct',title:'Versão do formato SARIF',body:'Identifica a versão da especificação SARIF utilizada na estrutura do relatório. O valor 2.1.0 corresponde à versão do formato, e não à versão do CodeQL.'},
+  runs:{grp:'struct',title:'Execuções de análise',body:'Array que reúne registros de execuções de ferramentas de análise estática. Um arquivo SARIF pode conter informações sobre uma ou mais execuções.'},
+  tool:{grp:'tool',title:'Ferramenta de análise',body:'Agrupa informações sobre a ferramenta responsável pela produção dos resultados.'},
+  driver:{grp:'tool',title:'Componente principal da ferramenta',body:'Representa o componente principal responsável pela análise. Pode incluir informações como nome, versão e regras disponibilizadas pela ferramenta.'},
+  name:{grp:'tool',title:'Nome da ferramenta',body:'Identifica a ferramenta responsável pelos resultados. Neste exemplo, a análise foi produzida pelo CodeQL.'},
+  results:{grp:'result',title:'Resultados da análise',body:'Array que reúne os resultados reportados durante a execução. A existência de um resultado não significa, necessariamente, que uma vulnerabilidade foi confirmada.'},
+  ruleId:{grp:'result',title:'Identificador da regra ou consulta',body:'Identifica a regra ou consulta associada ao resultado. Neste exemplo, js/command-line-injection corresponde à consulta oficial do CodeQL relacionada à utilização de comandos potencialmente influenciados por entradas não confiáveis.'},
+  message:{grp:'msg',title:'Mensagem do resultado',body:'Objeto que contém informações utilizadas para comunicar o significado da ocorrência identificada.'},
+  text:{grp:'msg',title:'Descrição textual',body:'Apresenta uma mensagem legível ao revisor, descrevendo o resultado reportado pela ferramenta.'},
+  locations:{grp:'loc',title:'Localizações da ocorrência',body:'Array que reúne localizações associadas ao resultado. Não representa, necessariamente, todas as etapas de uma trajetória de fluxo de dados.'},
+  physicalLocation:{grp:'loc',title:'Localização física',body:'Identifica uma localização em um artefato, como um arquivo de código-fonte, podendo especificar uma região dentro desse arquivo.'},
+  artifactLocation:{grp:'loc',title:'Identificação do artefato',body:'Contém informações que permitem identificar o arquivo ou outro artefato associado à ocorrência.'},
+  uri:{grp:'loc',title:'Endereço do artefato',body:'Identifica o endereço ou caminho do artefato relacionado ao resultado. Neste exemplo, aponta para o arquivo services/relatorioService.ts.'},
+  region:{grp:'loc',title:'Região do código',body:'Delimita uma região dentro do arquivo. Pode conter informações sobre linhas e colunas iniciais e finais.'},
+  startLine:{grp:'loc',title:'Linha inicial',body:'Identifica a linha inicial da região associada à ocorrência, utilizando uma numeração iniciada em 1. Neste exemplo didático, o resultado está associado à linha 11.'}
+};
+var s12SarifGrpLabel={struct:'Estrutura do relatório',tool:'Identificação da ferramenta',result:'Resultados da análise',msg:'Descrição da ocorrência',loc:'Localização no código'};
+(function(){
+  var viewer=document.getElementById('s12-sarif-viewer');
+  if(!viewer)return;
+  var tt=document.getElementById('s12-sarif-tt');
+  var ttGrp=document.getElementById('s12-sarif-tt-grp');
+  var ttTitle=document.getElementById('s12-sarif-tt-title');
+  var ttBody=document.getElementById('s12-sarif-tt-body');
+  var ttTimer=null;
+  var activeGrp=null;
+  function positionTt(el){
+    tt.style.left='-9999px'; tt.style.top='-9999px'; tt.classList.add('vis');
+    var r=el.getBoundingClientRect();
+    var tw=tt.offsetWidth; var th=tt.offsetHeight;
+    var vw=window.innerWidth; var vh=window.innerHeight;
+    var left=r.left; var top=r.bottom+8;
+    if(left+tw>vw-10)left=vw-tw-10;
+    if(left<10)left=10;
+    if(top+th>vh-10)top=r.top-th-8;
+    tt.style.left=left+'px'; tt.style.top=top+'px';
+  }
+  function showTt(key,el){
+    var d=s12SarifTtData[key]; if(!d)return;
+    clearTimeout(ttTimer);
+    ttGrp.textContent=s12SarifGrpLabel[d.grp]||'';
+    ttGrp.setAttribute('data-g',d.grp);
+    ttTitle.textContent=d.title;
+    ttBody.textContent=d.body;
+    tt.removeAttribute('aria-hidden');
+    positionTt(el);
+  }
+  function hideTt(delay){
+    ttTimer=setTimeout(function(){
+      tt.classList.remove('vis');
+      tt.setAttribute('aria-hidden','true');
+    },delay||0);
+  }
+  Array.from(viewer.querySelectorAll('.sj-k')).forEach(function(k){
+    var blk=k.parentElement;
+    function enter(){
+      if(blk&&blk.classList.contains('sj-blk'))blk.classList.add('hl');
+      showTt(k.dataset.k,k);
+    }
+    function leave(){
+      if(blk&&blk.classList.contains('sj-blk'))blk.classList.remove('hl');
+      hideTt(150);
+    }
+    k.addEventListener('mouseenter',enter);
+    k.addEventListener('mouseleave',leave);
+    k.addEventListener('focus',enter);
+    k.addEventListener('blur',leave);
+    k.addEventListener('keydown',function(e){if(e.key==='Escape')hideTt(0);});
+  });
+  Array.from(viewer.querySelectorAll('.sarif-leg-btn')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var grp=btn.dataset.grp;
+      if(activeGrp===grp){
+        clearHl();
+      } else {
+        clearHl();
+        activeGrp=grp;
+        btn.classList.add('on');
+        document.querySelectorAll('#s12-sarif-code .sj-k[data-g="'+grp+'"]').forEach(function(el){el.classList.add('hl');});
+        document.querySelectorAll('#s12-sarif-code .sj-blk[data-g="'+grp+'"]').forEach(function(el){el.classList.add('hl');});
+      }
+    });
+  });
+  function clearHl(){
+    document.querySelectorAll('#s12-sarif-code .hl').forEach(function(el){el.classList.remove('hl');});
+    viewer.querySelectorAll('.sarif-leg-btn.on').forEach(function(b){b.classList.remove('on');});
+    activeGrp=null;
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('#s12-sarif-viewer')){hideTt(0);clearHl();}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){hideTt(0);clearHl();}
+  });
+  var copyBtn=document.getElementById('s12-sarif-copy-btn');
+  if(copyBtn){
+    var copyOrig=copyBtn.innerHTML;
+    copyBtn.addEventListener('click',function(){
+      var text=document.getElementById('s12-sarif-code').innerText;
+      navigator.clipboard.writeText(text).then(function(){
+        copyBtn.textContent='Copiado!';
+        setTimeout(function(){copyBtn.innerHTML=copyOrig;},1800);
+      }).catch(function(){});
+    });
+  }
+})();
+initCodeTabsGen(document.getElementById('s12-beforeafter'));
+
+/* ═══════════════════════════════════════════════
+   SLIDE 13 - Reveal prompt + quiz
+═══════════════════════════════════════════════ */
+(function(){
+  var btn=document.getElementById('s13-reveal-prompt');
+  var panel=document.getElementById('s13-prompt-structured');
+  if(!btn||!panel)return;
+  btn.addEventListener('click',function(){
+    panel.removeAttribute('hidden');
+    btn.setAttribute('hidden','');
+  });
+})();
+initQuizCustom('s13-quiz',{
+  A:{correct:false,text:'Registrar como vulnerabilidade confirmada requer evidência concreta no código. A observação da IA é uma hipótese, não uma confirmação.'},
+  B:{correct:false,text:'Descartar sem verificar ignora uma hipótese relevante. A ausência de verificação pode ocultar uma vulnerabilidade real.'},
+  C:{correct:true,text:'A resposta da IA orienta onde verificar. O próximo passo é investigar se o controle de perfil existe em alguma camada da aplicação.'},
+  D:{correct:false,text:'Solicitar correção antes de confirmar o problema pode introduzir mudanças desnecessárias e não substitui a investigação.'}
+});
+
+/* ═══════════════════════════════════════════════
+   SLIDE 14 - Investigação guiada em 4 etapas
+═══════════════════════════════════════════════ */
+var s14Feedback={
+  's14-q1':{
+    A:{correct:false,text:'Registrar sem verificar pode incluir falsos positivos. O Semgrep sinaliza candidatos; a investigação do contexto confirma a relevância.'},
+    B:{correct:true,text:'Verificar o contexto de cada resultado evita registrar falsos positivos e direciona a investigação para as ocorrências relevantes.'},
+    C:{correct:false,text:'Reescrever antes de confirmar é prematuro e pode introduzir mudanças desnecessárias.'},
+    D:{correct:false,text:'A ausência de um padrão não encerra a análise; outros padrões e abordagens complementam a investigação.'}
+  },
+  's14-q2':{
+    A:{correct:false,text:'O resultado do CodeQL é uma hipótese qualificada: há um caminho detectável. A análise do contexto e dos controles ainda é necessária.'},
+    B:{correct:true,text:'O CodeQL demonstra que existe um caminho de dados entre a entrada e a operação. A triagem e a análise dos controles são os próximos passos.'},
+    C:{correct:false,text:'Semgrep e CodeQL têm mecanismos distintos; o CodeQL rastreia fluxos que a correspondência de padrões não alcança.'},
+    D:{correct:false,text:'Ferramentas automáticas identificaram o caminho; a análise manual complementa, não substitui.'}
+  },
+  's14-q3':{
+    A:{correct:false,text:'A observação da IA é uma hipótese, não uma confirmação. A validação depende da análise do código pelo revisor.'},
+    B:{correct:false,text:'Mesmo sem acesso ao código completo, a IA pode orientar a investigação. Descartar sem verificar ignora uma hipótese relevante.'},
+    C:{correct:true,text:'A IA formula hipóteses e orienta a investigação. A validação final depende da análise do revisor sobre o código e o contexto.'},
+    D:{correct:false,text:'A IA não substitui o CodeQL; cada abordagem contribui com uma perspectiva diferente na investigação.'}
+  },
+  's14-q4':{
+    A:{correct:false,text:'Cada abordagem contribuiu: Semgrep identificou o uso de exec(), CodeQL rastreou a trajetória, a IA formulou a hipótese e a revisão manual confirmou.'},
+    B:{correct:true,text:'Cada abordagem contribuiu com uma perspectiva diferente. A conclusão decorreu da análise combinada, não de uma única ferramenta.'},
+    C:{correct:false,text:'A revisão manual foi essencial para confirmar o contexto e os controles. As ferramentas automáticas não substituem o julgamento do revisor.'},
+    D:{correct:false,text:'Cada ferramenta tem limitações: a cobertura do Semgrep depende das regras e edição; o CodeQL requer configuração; a IA não confirma vulnerabilidades isoladamente.'}
+  }
+};
+['s14-q1','s14-q2','s14-q3','s14-q4'].forEach(function(qid){
+  initQuizCustom(qid,s14Feedback[qid]);
+});
+/* Advance buttons between steps */
+document.querySelectorAll('.s14-advance').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var nextId=btn.dataset.next;
+    var next=document.getElementById(nextId);
+    if(next)next.classList.remove('s14-step-locked');
+    if(next)next.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+/* Show hint after correct answer in s14 quizzes */
+(function(){
+  var pairs=[
+    {qid:'s14-q1',hintSel:'#s14-step1 .s14-next-hint'},
+    {qid:'s14-q2',hintSel:'#s14-step2 .s14-next-hint'},
+    {qid:'s14-q3',hintSel:'#s14-step3 .s14-next-hint'},
+    {qid:'s14-q4',hintSel:'#s14-step4 .s14-next-hint'}
+  ];
+  pairs.forEach(function(pair){
+    var box=document.getElementById(pair.qid);
+    if(!box)return;
+    var checkBtn=box.querySelector('.check-answer');
+    var hint=document.querySelector(pair.hintSel);
+    if(!checkBtn||!hint)return;
+    checkBtn.addEventListener('click',function(){
+      setTimeout(function(){
+        var fb=box.querySelector('.feedback');
+        if(fb&&fb.dataset.state==='correct'){hint.removeAttribute('hidden');}
+      },50);
+    });
+  });
+})();
+
+/* ═══════════════════════════════════════════════
+   GLOBAL INIT
+═══════════════════════════════════════════════ */
+/* Activate first tab in each .s47-ctabs that has no .on tab */
+document.querySelectorAll('.s47-ctabs').forEach(function(container){
+  var tabs=container.querySelectorAll('.s47-ctab');
+  var hasOn=false;
+  tabs.forEach(function(t){if(t.classList.contains('on'))hasOn=true;});
+  if(!hasOn&&tabs.length>0){tabs[0].click();}
+});
+
+/* ── Tooltips para slides 8-14 ── */
+document.querySelectorAll('#conceito-5 .tt-term,#codeql-queries .tt-term,#codeql-fluxo .tt-term,#codeql-pratica .tt-term,#conceito-7 .tt-term,#conceito-6 .tt-term,#interacao-2 .tt-term').forEach(function(el){
+  function open(){el.setAttribute('data-tt','open');}
+  function close(){el.removeAttribute('data-tt');}
+  el.addEventListener('mouseenter',open);
+  el.addEventListener('mouseleave',close);
+  el.addEventListener('focus',open);
+  el.addEventListener('blur',close);
+  el.addEventListener('click',function(e){e.stopPropagation();el.getAttribute('data-tt')==='open'?close():open();});
+});
+
+/* ── Slide 11: navegação por seção ── */
+(function(){
+  var ids=['s11-uso','s11-lic','s11-inst','s11-pkgs','s11-exec','s11-custom','s11-vscode','s11-gh','s11-cfg','s11-quiz'];
+  var blocks=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var btns=Array.from(document.querySelectorAll('#codeql-pratica .s11-btn[data-s11]'));
+  var expandBtn=document.getElementById('s11-expandall');
+
+  function hideAll(){blocks.forEach(function(b){b.setAttribute('hidden','');});}
+  function showAll(){blocks.forEach(function(b){b.removeAttribute('hidden');});}
+  function clearActive(){
+    btns.forEach(function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');});
+    if(expandBtn){expandBtn.classList.remove('on');expandBtn.setAttribute('aria-pressed','false');}
+  }
+  function showSection(id){
+    hideAll();clearActive();
+    var t=document.getElementById(id);
+    if(t)t.removeAttribute('hidden');
+    var b=document.querySelector('#codeql-pratica .s11-btn[data-s11="'+id+'"]');
+    if(b){b.classList.add('on');b.setAttribute('aria-pressed','true');}
+  }
+
+  btns.forEach(function(btn){
+    btn.setAttribute('aria-pressed','false');
+    btn.addEventListener('click',function(){showSection(btn.dataset.s11);});
+  });
+  if(expandBtn){
+    expandBtn.setAttribute('aria-pressed','false');
+    expandBtn.addEventListener('click',function(){
+      showAll();clearActive();
+      expandBtn.classList.add('on');expandBtn.setAttribute('aria-pressed','true');
+    });
+  }
+  showSection(ids[0]);
+})();
+
+})();
+</script>
 <section class="cena" data-nome="Orientações do laboratório" id="laboratorio">
   <div class="wrap pilha">
     <div><p class="eyebrow">Aplicação no projeto real</p><h2>Etapa 4 · Fluxo intermodular e IA</h2></div>
@@ -2562,7 +4676,12 @@ if(r2)r2.addEventListener('click',redoQuiz);
       <li><p><strong>Documentação:</strong> SEMGREP. <em>Taint Analysis</em>. <a href="https://semgrep.dev/docs/writing-rules/data-flow/taint-mode">semgrep.dev/docs/taint</a></p></li>
       <li><p><strong>Documentação:</strong> CODEQL. <em>CodeQL for JS/TS</em>. <a href="https://codeql.github.com/docs/codeql-language-guides/codeql-for-javascript/">codeql.github.com/js</a></p></li>
       <li><p><strong>Taxonomia:</strong> MITRE. <em>CWE-78: OS Command Injection</em>. <a href="https://cwe.mitre.org/data/definitions/78.html">cwe.mitre.org/78</a></p></li>
+      <li><p><strong>Taxonomia:</strong> MITRE. <em>CWE-88: Argument Injection</em>. <a href="https://cwe.mitre.org/data/definitions/88.html">cwe.mitre.org/88</a></p></li>
       <li><p><strong>Guia técnico:</strong> OWASP. <em>Secure Code Review Cheat Sheet</em>. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html">cheatsheetseries.owasp.org</a></p></li>
+      <li><p><strong>Documentação:</strong> GITHUB / CODEQL. <em>CodeQL CLI reference</em>. <a href="https://docs.github.com/en/code-security/codeql-cli/codeql-cli-reference">docs.github.com/codeql-cli</a></p></li>
+      <li><p><strong>Especificação:</strong> MICROSOFT / OASIS. <em>SARIF 2.1.0 specification</em>. <a href="https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html">oasis-open.org/sarif</a></p></li>
+      <li><p><strong>Documentação:</strong> GITHUB / CODEQL. <em>Writing path queries</em>. <a href="https://codeql.github.com/docs/writing-codeql-queries/creating-path-queries/">codeql.github.com/path-queries</a></p></li>
+      <li><p><strong>Documentação:</strong> GITHUB / CODEQL. <em>About CodeQL packs</em>. <a href="https://docs.github.com/en/code-security/codeql-cli/getting-started-with-the-codeql-cli/about-codeql-packs">docs.github.com/codeql-packs</a></p></li>
     </ul>
     <p class="note-local">Consulte as fontes originais para aprofundar o conteúdo.</p>
   </div>
@@ -2573,7 +4692,7 @@ if(r2)r2.addEventListener('click',redoQuiz);
     <div>
       <p class="eyebrow">Síntese</p>
       <h2>O conceito fica. A investigação continua.</h2>
-      <p class="lede" style="color:#E9DED2">Source, propagação, barreira e sink definem o vocabulário de análise de fluxo. Hipóteses de IA são pontos de partida que precisam de evidências. Falhas de autorização exigem revisão manual além do taint.</p>
+      <p class="lede" style="color:#E9DED2">Source, propagação, barreira e sink definem o vocabulário de análise de fluxo. O CodeQL permite investigar trajetórias com consultas QL sobre o grafo do código. A integração entre análise automatizada e revisão manual sustenta conclusões fundamentadas em evidências.</p>
     </div>
     <div class="actions-row">
       <a class="btn prim" href="aula-05.html" style="color:white">Avançar ao encontro 05</a>
