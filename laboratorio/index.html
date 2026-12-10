@@ -1970,78 +1970,792 @@ git push</code></pre>
 
     <!-- SEÇÃO 10: ETAPA 4 -->
     <section id="etapa-4">
+
+      <style>
+        /* ── Etapa 4 ── estilos específicos, sem conflito com Etapa 3 */
+        #etapa-4 .e4-os-sel { display:flex; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+        #etapa-4 .e4-os-btn {
+          padding:.4rem 1rem; border-radius:.5rem; border:1.5px solid var(--line);
+          background:var(--surface); color:var(--ink); font:inherit; cursor:pointer;
+          transition:background .15s, color .15s, border-color .15s;
+        }
+        #etapa-4 .e4-os-btn.ativo {
+          background:var(--orange); color:#fff; border-color:var(--orange);
+        }
+        #etapa-4 .e4-os-btn:focus-visible {
+          outline:2px solid var(--orange); outline-offset:2px;
+        }
+        #etapa-4 [data-e4-os-block] { margin-top:.75rem; }
+
+        /* fluxo visual */
+        #etapa-4 .e4-fluxo {
+          display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:1rem 0;
+        }
+        #etapa-4 .e4-fluxo-no {
+          background:var(--sunk); border:1.5px solid var(--line); border-radius:.5rem;
+          padding:.35rem .75rem; font-size:.85rem; color:var(--ink);
+        }
+        #etapa-4 .e4-fluxo-seta { color:var(--muted); font-size:1.1rem; }
+
+        /* tabela genérica dentro da etapa */
+        #etapa-4 .e4-tbl { width:100%; border-collapse:collapse; margin:.75rem 0; font-size:.9rem; }
+        #etapa-4 .e4-tbl th {
+          text-align:left; padding:.4rem .6rem;
+          background:var(--sunk); color:var(--ink); border-bottom:1.5px solid var(--line);
+        }
+        #etapa-4 .e4-tbl td {
+          padding:.4rem .6rem; border-bottom:1px solid var(--line); vertical-align:top;
+        }
+        #etapa-4 .e4-tbl tr:last-child td { border-bottom:none; }
+        #etapa-4 .e4-tbl code { font-size:.82rem; }
+
+        /* caixas de destaque */
+        #etapa-4 .e4-box {
+          border-left:3px solid var(--orange); background:var(--orange-soft,rgba(234,88,12,.08));
+          border-radius:0 .5rem .5rem 0; padding:.6rem 1rem; margin:.75rem 0;
+        }
+        #etapa-4 .e4-box-label {
+          font-size:.75rem; font-weight:700; text-transform:uppercase;
+          letter-spacing:.06em; color:var(--orange-ink, var(--orange)); margin-bottom:.25rem;
+        }
+
+        /* estrutura de diretórios */
+        #etapa-4 .e4-tree { font-family:var(--f-mono); font-size:.85rem; line-height:1.6; }
+        #etapa-4 .e4-tree-dir { color:var(--orange); font-weight:600; }
+        #etapa-4 .e4-tree-file { color:var(--ink); }
+        #etapa-4 .e4-tree-note { color:var(--muted); font-size:.8rem; }
+
+        /* diagnóstico */
+        #etapa-4 .e4-prob-item {
+          border:1px solid var(--line); border-radius:.5rem;
+          padding:.5rem .75rem; margin:.4rem 0; background:var(--surface);
+        }
+        #etapa-4 .e4-prob-tag {
+          display:inline-block; font-size:.72rem; font-weight:700;
+          text-transform:uppercase; letter-spacing:.05em;
+          padding:.1rem .4rem; border-radius:.25rem; margin-right:.4rem;
+        }
+        #etapa-4 .e4-prob-tag.win  { background:#1e3a5f22; color:#1e3a5f; }
+        #etapa-4 .e4-prob-tag.mac  { background:#6e3a5f22; color:#6e3a5f; }
+        #etapa-4 .e4-prob-tag.unix { background:#1e5f3a22; color:#1e5f3a; }
+        #etapa-4 .e4-prob-tag.geral{ background:var(--sunk); color:var(--ink-2); }
+
+        /* download card */
+        #etapa-4 .e4-dl-card {
+          display:flex; align-items:center; gap:1rem;
+          border:1.5px solid var(--orange); border-radius:.6rem;
+          padding:.75rem 1.1rem; margin:.75rem 0; background:var(--surface);
+        }
+        #etapa-4 .e4-dl-card a {
+          font-weight:700; color:var(--orange); text-decoration:none;
+        }
+        #etapa-4 .e4-dl-card a:hover { text-decoration:underline; }
+
+        /* steps accordion */
+        #etapa-4 .e4-step { border:1px solid var(--line); border-radius:.6rem; margin:.5rem 0; }
+        #etapa-4 .e4-step > summary {
+          list-style:none; display:flex; align-items:center; gap:.75rem;
+          padding:.6rem 1rem; cursor:pointer; user-select:none;
+          font-weight:600; color:var(--ink);
+        }
+        #etapa-4 .e4-step > summary::-webkit-details-marker { display:none; }
+        #etapa-4 .e4-step > summary::before {
+          content:'▶'; font-size:.7rem; color:var(--muted); flex-shrink:0;
+          transition:transform .2s;
+        }
+        #etapa-4 .e4-step[open] > summary::before { transform:rotate(90deg); }
+        #etapa-4 .e4-step .e4-step-num {
+          display:inline-flex; align-items:center; justify-content:center;
+          width:1.6rem; height:1.6rem; border-radius:50%;
+          background:var(--orange); color:#fff; font-size:.78rem;
+          font-weight:700; flex-shrink:0;
+        }
+        #etapa-4 .e4-step .e4-corpo { padding:.75rem 1rem 1rem 1rem; }
+
+        @media(max-width:640px){
+          #etapa-4 .e4-os-sel { flex-direction:column; }
+          #etapa-4 .e4-fluxo { flex-direction:column; align-items:flex-start; }
+        }
+      </style>
+
       <div class="abre">
         <span class="num">4</span>
         <p class="eyebrow">Etapa 4</p>
-        <h2>Fluxo de dados, CodeQL e IA</h2>
+        <h2>Fluxo de dados, CodeQL e revisão assistida por IA</h2>
         <p class="enc">Pergunta orientadora: de onde veio o dado e a que operação ele chegou?</p>
       </div>
+
       <article class="cap">
         <div class="pagina">
 
-          <p>Uma vulnerabilidade pode depender de como valores atravessam funções e camadas. Em análise de fluxo, identificamos uma <strong>source</strong> (ponto onde dados de interesse entram), acompanhamos a <strong>propagação</strong> e investigamos um <strong>sink</strong> (operação sensível). O percurso pode passar por route, controller, service e repository, e por isso é importante olhar além de um único arquivo.</p>
+          <p>Nas etapas anteriores, você investigou o código manualmente e utilizou o Semgrep para identificar construções potencialmente inseguras. Nesta etapa, utilizaremos o <span class="tt" data-tip="Ferramenta da GitHub para transformar código-fonte em uma representação consultável por meio de consultas QL">CodeQL</span> para explorar relações entre elementos do código e investigar como informações percorrem funções, arquivos e camadas da aplicação.</p>
+          <p>Também utilizaremos a inteligência artificial como recurso complementar para formular hipóteses e apoiar a interpretação de evidências. O objetivo não é apenas executar ferramentas, mas compreender o significado dos resultados e relacioná-los aos requisitos de segurança.</p>
 
-          <h3>Percurso com CodeQL</h3>
-          <ol class="passos">
-            <li>Escolha um alerta ou exemplo de fluxo disponibilizado para esta etapa.</li>
-            <li>Identifique a source, o sink, as funções intermediárias e possíveis validações ou sanitizações.</li>
-            <li>Registre o caminho de dados em um diagrama, indicando os arquivos e a natureza de cada transformação.</li>
-            <li>Avalie se a trajetória demonstrada é executável nas condições do projeto ou apenas uma relação de código de interesse.</li>
-            <li>Declare como o resultado foi obtido: consulta executada pela equipe, demonstração pública controlada ou relatório disponibilizado.</li>
-          </ol>
-
-          <div class="q cuidado">
-            <p class="rot">Atenção à infraestrutura</p>
-            <p>A integração de CodeQL/Code Scanning em repositórios privados pode exigir licenciamento não disponível na organização gratuita. Se o ambiente privado não permitir a execução, a atividade pode utilizar <strong>um repositório público demonstrativo e resultados disponibilizados pelo Moodle</strong>. A ausência de licença não invalida o objetivo de interpretar o método. Não invente saídas de CodeQL para preencher o relatório.</p>
+          <div class="e4-fluxo" aria-label="Fluxo da etapa">
+            <div class="e4-fluxo-no">Preparar ambiente</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Instalar CodeQL</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Validar</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Criar database</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Executar consultas</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Interpretar resultados</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Registrar conclusões</div>
           </div>
 
-          <p><strong>Exemplo conceitual (não é gabarito do projeto):</strong></p>
-          <div class="pre-wrap">
-            <button class="copy-btn" type="button">Copiar</button>
-            <pre><code>Parâmetro da URL (source)
-       ↓
-Controller recebe a requisição
-       ↓
-Service transforma ou encaminha o valor
-       ↓
-Repository constrói a operação
-       ↓
-Consulta ou chamada sensível (sink)</code></pre>
-          </div>
-          <p>Um dado atravessar várias funções não significa automaticamente que a aplicação é vulnerável. A conclusão depende da semântica da operação, do controle dos valores, das validações e das barreiras existentes.</p>
+          <!-- PASSO 1: COMPONENTES -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">1</span> O que precisamos instalar?</summary>
+            <div class="e4-corpo">
+              <table class="e4-tbl">
+                <thead><tr><th>Componente</th><th>Finalidade</th><th>Necessidade</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tt" data-tip="Interface de linha de comando para criar bases e analisar código com CodeQL">CodeQL CLI</span></td><td>Executar comandos de criação de bases e análise</td><td>Necessário (incluído no bundle)</td></tr>
+                  <tr><td><span class="tt" data-tip="Componente que extrai representação do código-fonte para a CodeQL Database">Extractor</span> JS/TS</td><td>Extrair informações do código-fonte</td><td>Incluído no bundle</td></tr>
+                  <tr><td><span class="tt" data-tip="Pacote organizado de consultas QL prontas para uso">Query Packs</span></td><td>Disponibilizar consultas de análise</td><td>Incluído no bundle</td></tr>
+                  <tr><td><span class="tt" data-tip="Pacote de bibliotecas utilizadas pelas consultas QL">Library Packs</span></td><td>Bibliotecas utilizadas pelas consultas</td><td>Incluído no bundle</td></tr>
+                  <tr><td>Node.js</td><td>Apoiar extração de TypeScript</td><td>Necessário</td></tr>
+                  <tr><td>VS Code</td><td>Explorar código e executar consultas</td><td>Recomendado</td></tr>
+                  <tr><td>Extensão CodeQL</td><td>Integrar consultas e bases ao editor</td><td>Recomendado</td></tr>
+                  <tr><td>SARIF Viewer</td><td>Visualizar relatórios <span class="tt" data-tip="Static Analysis Results Interchange Format: formato JSON padronizado para resultados de análise estática">SARIF</span> no editor</td><td>Opcional</td></tr>
+                </tbody>
+              </table>
+              <div class="e4-box">
+                <div class="e4-box-label">Atenção</div>
+                <p style="margin:0">Utilizaremos o <strong>bundle oficial</strong> em vez de instalar componentes separadamente. <strong>Não execute</strong> <code>npm install codeql</code> — esse comando não corresponde ao procedimento oficial.</p>
+              </div>
+            </div>
+          </details>
 
-          <h3>Percurso de IA</h3>
-          <p>A IA é introduzida <strong>depois</strong> da revisão manual independente e da etapa de SAST. Uma ferramenta generativa pode sugerir hipóteses, cenários negativos e melhorias, mas também pode omitir controles, atribuir comportamentos inexistentes ou afirmar exploração sem prova.</p>
+          <!-- PASSO 2: PRÉ-REQUISITOS -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">2</span> Pré-requisitos e compatibilidade</summary>
+            <div class="e4-corpo">
+              <table class="e4-tbl">
+                <thead><tr><th>Recurso</th><th>Recomendação</th></tr></thead>
+                <tbody>
+                  <tr><td>Memória RAM</td><td>8 GB ou mais</td></tr>
+                  <tr><td>Processador</td><td>Dois núcleos ou mais</td></tr>
+                  <tr><td>Armazenamento</td><td>SSD com pelo menos 14 GB disponíveis para o ambiente</td></tr>
+                  <tr><td>Sistema operacional</td><td>Plataforma suportada pela versão escolhida</td></tr>
+                  <tr><td>Node.js</td><td>Instalado e acessível pelo terminal</td></tr>
+                  <tr><td>Internet</td><td>Necessária para downloads</td></tr>
+                </tbody>
+              </table>
+              <p>Verificações iniciais no terminal:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>node --version</code></pre>
+              </div>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>git --version</code></pre>
+              </div>
+              <div class="e4-box">
+                <div class="e4-box-label">Sem recursos suficientes?</div>
+                <p style="margin:0">O estudante pode trabalhar em conjunto com outro integrante, utilizar uma demonstração autorizada ou interpretar resultados disponibilizados pelo professor. A ausência de execução não equivale à ausência de vulnerabilidades.</p>
+              </div>
+            </div>
+          </details>
 
-          <ol class="passos">
-            <li>Escolha trechos fictícios permitidos para análise. Não compartilhe <code>.env</code>, JWT, senhas, dados reais ou informações institucionais sensíveis.</li>
-            <li>Registre nome da ferramenta e modelo, data do uso, contexto e requisitos fornecidos.</li>
-            <li>Peça hipóteses com arquivo/função, requisito relacionado, condição de alcance e teste que poderia confirmar ou refutar cada hipótese.</li>
-            <li>Preserve a resposta original e <strong>avalie cada afirmação</strong> lendo o código ou usando um teste real quando viável.</li>
-            <li>Classifique o resultado como confirmado, não confirmado ou inconclusivo, explicando a evidência.</li>
-            <li>Compare as hipóteses com a revisão manual e as ferramentas de análise estática.</li>
-          </ol>
+          <!-- PASSO 3: LICENCIAMENTO -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">3</span> Licenciamento e disponibilidade</summary>
+            <div class="e4-corpo">
+              <p><strong>Situação A — CodeQL CLI local:</strong> A CLI pode ser instalada e utilizada nas condições previstas pelos termos de licenciamento. Os termos públicos contemplam pesquisa acadêmica, demonstração e análise de código aberto. A possibilidade técnica não representa autorização irrestrita para analisar qualquer código privado.</p>
+              <p><strong>Situação B — GitHub Code Scanning:</strong> A integração em repositórios privados possui condições próprias. A presença do GitHub Actions não garante acesso ao Code Scanning em repositórios privados.</p>
+              <p><strong>Situação C — Demonstração acadêmica autorizada:</strong> A equipe pode utilizar um exemplo independente, um repositório público autorizado ou resultados disponibilizados pelo professor.</p>
+              <div class="e4-box">
+                <div class="e4-box-label">Links oficiais</div>
+                <p style="margin:0">
+                  Termos: <a href="https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md" target="_blank" rel="noopener">github.com/github/codeql-cli-binaries — LICENSE.md</a><br>
+                  Documentação: <a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli" target="_blank" rel="noopener">docs.github.com — set-up-codeql-cli</a>
+                </p>
+              </div>
+            </div>
+          </details>
 
-          <p><strong>Prompt didático de partida:</strong></p>
-          <div class="pre-wrap">
-            <button class="copy-btn" type="button">Copiar</button>
-            <pre><code class="language-text">Você está revisando uma API fictícia usada para treinamento.
+          <!-- PASSO 4: DOWNLOAD -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">4</span> Download do bundle oficial</summary>
+            <div class="e4-corpo">
+              <div class="e4-dl-card">
+                <div>
+                  <div class="e4-box-label">Releases oficiais</div>
+                  <a href="https://github.com/github/codeql-action/releases" target="_blank" rel="noopener">github.com/github/codeql-action/releases</a>
+                </div>
+              </div>
+              <ol>
+                <li>Acesse a página de releases.</li>
+                <li>Localize uma versão estável identificada como CodeQL Bundle.</li>
+                <li>Abra a área <strong>Assets</strong> da release correspondente.</li>
+                <li>Identifique o pacote destinado ao seu sistema operacional.</li>
+                <li>Baixe o arquivo e registre a versão utilizada.</li>
+              </ol>
+              <table class="e4-tbl">
+                <thead><tr><th>Sistema operacional</th><th>Arquivo</th></tr></thead>
+                <tbody>
+                  <tr><td>Windows x64</td><td><code>codeql-bundle-win64.tar.gz</code></td></tr>
+                  <tr><td>macOS Intel</td><td><code>codeql-bundle-osx64.tar.gz</code></td></tr>
+                  <tr><td>macOS Apple Silicon</td><td><code>codeql-bundle-osx64.tar.gz</code></td></tr>
+                  <tr><td>Linux x64</td><td><code>codeql-bundle-linux64.tar.gz</code></td></tr>
+                  <tr><td>Linux ARM64</td><td><code>codeql-bundle-linux-arm64.tar.gz</code></td></tr>
+                </tbody>
+              </table>
+              <p>Os arquivos <code>.tar.gz</code> e <code>.tar.zst</code> contêm os mesmos componentes para a mesma plataforma e versão. Este guia utiliza <code>.tar.gz</code> para simplificar a descompressão. Não baixe o bundle que reúne todas as plataformas — essa modalidade está sendo descontinuada.</p>
+            </div>
+          </details>
+
+          <!-- PASSO 5: INSTALAÇÃO POR SO -->
+          <details class="e4-step" open>
+            <summary><span class="e4-step-num">5</span> Instalação — selecione o sistema operacional</summary>
+            <div class="e4-corpo">
+              <div class="e4-os-sel" id="e4-os-sel" role="group" aria-label="Sistema operacional">
+                <button class="e4-os-btn" data-e4-os="windows" aria-pressed="true" type="button">Windows</button>
+                <button class="e4-os-btn" data-e4-os="macos" aria-pressed="false" type="button">macOS</button>
+                <button class="e4-os-btn" data-e4-os="linux" aria-pressed="false" type="button">Linux</button>
+              </div>
+
+              <div data-e4-os-block="windows">
+                <h4>Windows — descompressão e posicionamento</h4>
+                <p>Recomendamos <span class="tt" data-tip="Terminal moderno da Microsoft disponível no Windows 10 e 11">Windows Terminal</span> com PowerShell 7+. Abra o terminal <strong>sem</strong> elevar privilégios de administrador.</p>
+                <p>Descompacte o bundle com PowerShell:</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>Expand-Archive -Path "$env:USERPROFILE\Downloads\codeql-bundle-win64.tar.gz" -DestinationPath "$env:USERPROFILE\codeql-bundle"</code></pre>
+                </div>
+                <p>Se o PowerShell não suportar <code>.tar.gz</code> nativamente, utilize o 7-Zip:</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>&amp; "C:\Program Files\7-Zip\7z.exe" x "$env:USERPROFILE\Downloads\codeql-bundle-win64.tar.gz" -o"$env:USERPROFILE\codeql-bundle"</code></pre>
+                </div>
+                <p>Após a extração, o executável estará em:</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>%USERPROFILE%\codeql-bundle\codeql\codeql.exe</code></pre>
+                </div>
+              </div>
+
+              <div data-e4-os-block="macos" hidden>
+                <h4>macOS — descompressão e posicionamento</h4>
+                <p>Verifique a arquitetura antes de baixar:</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>uname -m</code></pre>
+                </div>
+                <p><code>arm64</code> indica Apple Silicon; <code>x86_64</code> indica Intel. O bundle <code>osx64</code> funciona em ambas as arquiteturas.</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>mkdir -p ~/codeql-bundle
+tar -xzf ~/Downloads/codeql-bundle-osx64.tar.gz -C ~/codeql-bundle</code></pre>
+                </div>
+                <p>O executável estará em: <code>~/codeql-bundle/codeql/codeql</code></p>
+              </div>
+
+              <div data-e4-os-block="linux" hidden>
+                <h4>Linux — descompressão e posicionamento</h4>
+                <p>Verifique a arquitetura:</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>uname -m</code></pre>
+                </div>
+                <p><code>x86_64</code> → <code>linux64</code>; <code>aarch64</code> → <code>linux-arm64</code>.</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>mkdir -p ~/codeql-bundle
+tar -xzf ~/Downloads/codeql-bundle-linux64.tar.gz -C ~/codeql-bundle</code></pre>
+                </div>
+                <p>O executável estará em: <code>~/codeql-bundle/codeql/codeql</code></p>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 6: PATH -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">6</span> Configuração do PATH</summary>
+            <div class="e4-corpo">
+              <div class="e4-os-sel e4-path-os-sel" role="group" aria-label="Sistema operacional para configuração do PATH">
+                <button class="e4-os-btn" data-e4-path-os="windows" aria-pressed="true" type="button">Windows</button>
+                <button class="e4-os-btn" data-e4-path-os="macos" aria-pressed="false" type="button">macOS</button>
+                <button class="e4-os-btn" data-e4-path-os="linux" aria-pressed="false" type="button">Linux</button>
+              </div>
+
+              <div data-e4-path-os-block="windows">
+                <p><strong>Temporário</strong> (somente para a sessão atual):</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>$env:PATH = "$env:USERPROFILE\codeql-bundle\codeql;$env:PATH"</code></pre>
+                </div>
+                <p><strong>Permanente</strong> (usuário atual, sem privilégios de administrador):</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>[Environment]::SetEnvironmentVariable(
+  "PATH",
+  "$env:USERPROFILE\codeql-bundle\codeql;" + [Environment]::GetEnvironmentVariable("PATH","User"),
+  "User"
+)</code></pre>
+                </div>
+                <p>Após a configuração permanente, feche e reabra o terminal.</p>
+              </div>
+
+              <div data-e4-path-os-block="macos" hidden>
+                <p><strong>Temporário:</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>export PATH="$HOME/codeql-bundle/codeql:$PATH"</code></pre>
+                </div>
+                <p><strong>Permanente (zsh — padrão no macOS Catalina e posteriores):</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>echo 'export PATH="$HOME/codeql-bundle/codeql:$PATH"' &gt;&gt; ~/.zshrc
+source ~/.zshrc</code></pre>
+                </div>
+              </div>
+
+              <div data-e4-path-os-block="linux" hidden>
+                <p><strong>Temporário:</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>export PATH="$HOME/codeql-bundle/codeql:$PATH"</code></pre>
+                </div>
+                <p><strong>Permanente (bash):</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>echo 'export PATH="$HOME/codeql-bundle/codeql:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 7: VALIDAÇÃO -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">7</span> Validação da instalação</summary>
+            <div class="e4-corpo">
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql --version</code></pre>
+              </div>
+              <p>Resultado esperado: linha com a versão instalada, por exemplo <code>CodeQL CLI 2.x.x</code>.</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql resolve languages</code></pre>
+              </div>
+              <p>Deve listar <code>javascript</code> (que inclui TypeScript).</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql resolve qlpacks</code></pre>
+              </div>
+              <div class="e4-box">
+                <div class="e4-box-label">Se o comando não for reconhecido</div>
+                <p style="margin:0">Verifique se o PATH foi configurado corretamente. Em Windows, feche e reabra o terminal. Em macOS/Linux, recarregue o arquivo de inicialização com <code>source ~/.zshrc</code> ou equivalente.</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 8: VS CODE -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">8</span> Extensão CodeQL no VS Code</summary>
+            <div class="e4-corpo">
+              <ol>
+                <li>Abra o VS Code e acesse a aba <strong>Extensões</strong> (<kbd>Ctrl+Shift+X</kbd> / <kbd>Cmd+Shift+X</kbd>).</li>
+                <li>Busque <code>GitHub.vscode-codeql</code> e instale a extensão <strong>CodeQL</strong> publicada pela GitHub.</li>
+                <li>Busque <code>MS-SarifVSCode.sarif-viewer</code> e instale o <strong>SARIF Viewer</strong> (opcional, mas recomendado).</li>
+                <li>Abra as configurações (<kbd>Ctrl+,</kbd>) e busque por <strong>CodeQL CLI Executable Path</strong>.</li>
+                <li>Informe o caminho completo para o executável.</li>
+              </ol>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>Windows:    C:\Users\&lt;usuario&gt;\codeql-bundle\codeql\codeql.exe
+macOS/Linux: /home/&lt;usuario&gt;/codeql-bundle/codeql/codeql</code></pre>
+              </div>
+              <p>Após configurar o executável, adicione uma base clicando no ícone da extensão CodeQL e selecionando <strong>Add a CodeQL Database</strong>.</p>
+            </div>
+          </details>
+
+          <!-- PASSO 9: ESTRUTURA DE DIRETÓRIOS -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">9</span> Estrutura de diretórios recomendada</summary>
+            <div class="e4-corpo">
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql-etapa4/
+├── databases/
+│   └── demo-js/          ← CodeQL Database (não é o PostgreSQL da API)
+├── queries/
+│   ├── qlpack.yml
+│   ├── localizar-exec.ql
+│   └── localizar-child-process.ql
+├── results/
+│   ├── resultado.sarif
+│   └── resultado.csv
+└── codigo-fonte/         ← código a ser analisado</code></pre>
+              </div>
+              <div class="e4-box">
+                <div class="e4-box-label">Atenção importante</div>
+                <p style="margin:0">A <span class="tt" data-tip="Representação consultável gerada pelo CodeQL a partir do código-fonte">CodeQL Database</span> é gerada pelo CodeQL a partir do código. Ela <strong>não é</strong> o banco de dados PostgreSQL utilizado pela API do projeto.</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 10: CRIAR DATABASE -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">10</span> Criar a CodeQL Database</summary>
+            <div class="e4-corpo">
+              <p>Execute a partir do diretório <code>codeql-etapa4/</code>:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql database create ./databases/demo-js --language=javascript-typescript --source-root=./codigo-fonte --build-mode=none</code></pre>
+              </div>
+              <table class="e4-tbl">
+                <thead><tr><th>Parâmetro</th><th>Finalidade</th></tr></thead>
+                <tbody>
+                  <tr><td><code>./databases/demo-js</code></td><td>Diretório onde a database será criada (deve estar fora do código-fonte)</td></tr>
+                  <tr><td><code>--language=javascript-typescript</code></td><td>Seleciona o extrator para JavaScript e TypeScript</td></tr>
+                  <tr><td><code>--source-root=./codigo-fonte</code></td><td>Define o diretório raiz do código a ser analisado</td></tr>
+                  <tr><td><code>--build-mode=none</code></td><td>Não monitora um processo de build — adequado para JS/TS</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <!-- PASSO 11: ANÁLISE PADRÃO -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">11</span> Executar análise padrão e ampliada</summary>
+            <div class="e4-corpo">
+              <p>Suíte padrão de code scanning:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql database analyze ./databases/demo-js codeql/javascript-queries:codeql-suites/javascript-code-scanning.qls --format=sarif-latest --output=./results/resultado.sarif</code></pre>
+              </div>
+              <p>Suíte ampliada com mais regras de segurança:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql database analyze ./databases/demo-js codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=./results/resultado-extended.sarif</code></pre>
+              </div>
+              <table class="e4-tbl">
+                <thead><tr><th>Query Suite</th><th>Escopo</th></tr></thead>
+                <tbody>
+                  <tr><td><code>javascript-code-scanning.qls</code></td><td>Conjunto padrão utilizado pelo GitHub Code Scanning</td></tr>
+                  <tr><td><code>javascript-security-extended.qls</code></td><td>Conjunto ampliado com regras adicionais de segurança</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <!-- PASSO 12: CONSULTAS QL -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">12</span> Escrever e executar consultas QL</summary>
+            <div class="e4-corpo">
+              <h4>Arquivo qlpack.yml</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>name: treinamento/javascript-auditoria
+version: 0.0.1
+dependencies:
+  codeql/javascript-all: "*"</code></pre>
+              </div>
+
+              <h4>Consulta: localizar chamadas a exec</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>/**
+ * @name Localizar chamadas a exec ou execSync
+ * @kind problem
+ * @id treinamento/localizar-exec
+ */
+import javascript
+
+from CallExpr call
+where call.getCalleeName() = "exec"
+   or call.getCalleeName() = "execSync"
+select call, "Chamada a " + call.getCalleeName() + " encontrada."</code></pre>
+              </div>
+              <p>Esta consulta localiza ocorrências estruturais. Uma ocorrência estrutural não é automaticamente uma vulnerabilidade — é um ponto de interesse para investigação.</p>
+
+              <h4>Consulta: localizar importações de child_process</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>/**
+ * @name Localizar usos de child_process
+ * @kind problem
+ * @id treinamento/localizar-child-process
+ */
+import javascript
+
+from DataFlow::ModuleImportNode imp
+where imp.getPath() = "child_process"
+select imp, "Importação de child_process encontrada em " + imp.getFile().getBaseName()</code></pre>
+              </div>
+
+              <h4>Exemplo independente para teste (demo.ts)</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>// demo.ts — arquivo fictício para fins didáticos
+import { exec } from "child_process";
+
+function gerarRelatorio(tipo: string): void {
+  exec("report-tool --type=" + tipo, (err, stdout) =&gt; {
+    console.log(stdout);
+  });
+}
+
+gerarRelatorio("pdf");</code></pre>
+              </div>
+
+              <h4>Executar consulta e converter resultado</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql query run ./queries/localizar-exec.ql --database=./databases/demo-js --output=./results/exec.bqrs</code></pre>
+              </div>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql bqrs decode ./results/exec.bqrs --format=csv --output=./results/exec.csv</code></pre>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 13: INTERPRETAR RESULTADOS -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">13</span> Interpretar resultados</summary>
+            <div class="e4-corpo">
+              <table class="e4-tbl">
+                <thead><tr><th>Formato</th><th>Descrição</th><th>Uso</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tt" data-tip="Static Analysis Results Interchange Format: formato JSON padronizado para resultados de análise estática">SARIF</span></td><td>JSON padronizado com resultados e metadados</td><td>Integração com Code Scanning, SARIF Viewer</td></tr>
+                  <tr><td><span class="tt" data-tip="Formato binário de resultados utilizado internamente pelo CodeQL">BQRS</span></td><td>Formato binário do CodeQL</td><td>Consultas individuais</td></tr>
+                  <tr><td>CSV</td><td>Tabela de resultados convertida de BQRS</td><td>Análise em planilhas</td></tr>
+                </tbody>
+              </table>
+
+              <h4>Conceitos de fluxo de dados</h4>
+              <table class="e4-tbl">
+                <thead><tr><th>Conceito</th><th>Descrição</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="tt" data-tip="Ponto de entrada de dados externos na aplicação, como parâmetros de requisição HTTP">Source</span></td><td>Origem de dados externos (parâmetro de requisição, entrada do usuário)</td></tr>
+                  <tr><td><span class="tt" data-tip="Relações pelas quais a informação percorre funções, camadas e módulos">Propagação</span></td><td>Caminho percorrido pelos dados entre source e sink</td></tr>
+                  <tr><td><span class="tt" data-tip="Operação sensível onde dados externos podem causar impacto, como exec, query ou eval">Sink</span></td><td>Operação sensível onde os dados chegam (exec, query SQL, eval)</td></tr>
+                </tbody>
+              </table>
+              <p>Um dado atravessar várias funções não significa automaticamente vulnerabilidade. A conclusão depende da semântica da operação, do controle dos valores, das validações existentes e das barreiras entre source e sink.</p>
+              <p>A chamada <code>exec("report-tool --type=" + tipo)</code> no arquivo <code>demo.ts</code> é uma ocorrência estrutural de interesse. A classificação como vulnerabilidade de injeção de comandos depende de: a função ser acessível externamente, o argumento receber valores arbitrários de usuários não autorizados e a ausência de validações ou listas de permitidos.</p>
+            </div>
+          </details>
+
+          <!-- PASSO 14: IA -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">14</span> Percurso de revisão assistida por IA</summary>
+            <div class="e4-corpo">
+              <p>A IA é introduzida <strong>depois</strong> da revisão manual independente e da etapa de análise estática. Uma ferramenta generativa pode sugerir hipóteses e apoiar a interpretação, mas também pode omitir controles, atribuir comportamentos inexistentes ou afirmar exploração sem prova.</p>
+              <ol>
+                <li>Escolha trechos fictícios permitidos para análise. <strong>Não compartilhe</strong> <code>.env</code>, JWT, senhas, dados reais ou informações institucionais sensíveis.</li>
+                <li>Registre: nome da ferramenta, modelo, data, contexto e requisitos fornecidos.</li>
+                <li>Peça hipóteses com arquivo/função, requisito, condição de alcance e teste de confirmação ou refutação.</li>
+                <li>Preserve a resposta original e <strong>avalie cada afirmação</strong> lendo o código ou utilizando um teste real.</li>
+                <li>Classifique como confirmado, não confirmado ou inconclusivo, com evidência.</li>
+                <li>Compare as hipóteses com a revisão manual e as ferramentas de análise estática.</li>
+              </ol>
+              <h4>Prompt didático de partida</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>Você está revisando uma API fictícia usada para treinamento.
 Considere exclusivamente os arquivos e requisitos fornecidos.
 Proponha até cinco hipóteses de falhas de segurança.
 Para cada hipótese, indique: arquivo/função, requisito,
 condição de alcance, evidência necessária, teste negativo
 possível e limitações. Não invente resultados de execução.
 Não declare vulnerabilidade confirmada sem evidência.</code></pre>
-          </div>
+              </div>
+            </div>
+          </details>
 
-          <h3>O registro esperado</h3>
-          <p><code>entregas/04_fluxo_codeql.md</code> deve explicar a trajetória de dados e o que foi observado ou disponibilizado; <code>entregas/04_ia.md</code> deve guardar prompts, respostas originais, validações e limitações. Isso faz parte do percurso de auditoria, mas <strong>não é uma nova entrega formal independente</strong>.</p>
+          <!-- PASSO 15: DIAGNÓSTICO -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">15</span> Diagnóstico de problemas comuns</summary>
+            <div class="e4-corpo">
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Comando <code>codeql</code> não reconhecido</strong>
+                <p>Verifique se o PATH foi configurado. Execute <code>echo $PATH</code> (macOS/Linux) ou <code>$env:PATH</code> (Windows) para confirmar o diretório do executável.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag win">Windows</span>
+                <strong>Erro ao extrair o arquivo .tar.gz</strong>
+                <p>Utilize o 7-Zip ou o WSL para extrair o bundle em versões antigas do PowerShell.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Extrator JavaScript não encontrado</strong>
+                <p>Verifique se o bundle foi extraído completamente. Execute <code>codeql resolve languages</code> e confirme que <code>javascript</code> aparece na listagem.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Erro de memória durante a criação da database</strong>
+                <p>Reduza o escopo do <code>--source-root</code>. Feche outros programas para liberar memória.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Query pack não encontrado durante análise</strong>
+                <p>Execute <code>codeql resolve qlpacks</code> para listar os disponíveis e verifique o nome correto.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag mac">macOS</span>
+                <strong>Alerta de segurança ao executar o binário</strong>
+                <p>Acesse <strong>Ajustes do Sistema → Privacidade e Segurança</strong> e permita a execução. Ou remova o atributo de quarentena:</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>xattr -d com.apple.quarantine ~/codeql-bundle/codeql/codeql</code></pre>
+                </div>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag unix">Linux</span>
+                <strong>Permissão de execução negada</strong>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>chmod +x ~/codeql-bundle/codeql/codeql</code></pre>
+                </div>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Node.js não encontrado durante a criação da database</strong>
+                <p>Verifique se <code>node --version</code> responde. Não altere a versão do Node.js estabelecida para o projeto.</p>
+              </div>
+            </div>
+          </details>
 
-          <h3>Critérios de conclusão</h3>
-          <p>Você consegue explicar pelo menos um fluxo de dados, diferenciar source e sink, declarar as limitações do ambiente CodeQL e mostrar uma análise crítica de uma hipótese proposta por IA.</p>
+          <!-- PASSO 16: REGISTROS E CRITÉRIOS -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">16</span> Registros esperados e critérios de conclusão</summary>
+            <div class="e4-corpo">
+              <p>Modelo para <code>entregas/04_fluxo_codeql.md</code>:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code># Fluxo de dados — CodeQL
+
+## Ambiente de execução
+- Versão do CodeQL CLI:
+- Sistema operacional:
+- Como o resultado foi obtido: [ ] execução própria [ ] demonstração autorizada [ ] relatório disponibilizado
+
+## Fluxo investigado
+- Source (arquivo/linha):
+- Propagação (funções intermediárias):
+- Sink (operação sensível):
+
+## Resultado
+- Consulta executada:
+- Resultado: [ ] vulnerabilidade confirmada [ ] condição de interesse [ ] falso positivo [ ] inconclusivo
+
+## Análise
+(Explique por que o fluxo representa ou não uma vulnerabilidade, considerando os controles existentes.)
+
+## Limitações encontradas
+(Descreva qualquer limitação do ambiente ou da análise.)</code></pre>
+              </div>
+
+              <p>Modelo para <code>entregas/04_ia.md</code>:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code># Revisão assistida por IA
+
+## Ferramenta utilizada
+- Nome e modelo:
+- Data:
+
+## Contexto fornecido
+(Descreva o contexto e os requisitos apresentados à ferramenta.)
+
+## Prompt utilizado
+(Cole o prompt completo enviado à ferramenta.)
+
+## Resposta original
+(Cole a resposta na íntegra.)
+
+## Validação das hipóteses
+| Hipótese | Classificação | Evidência |
+|---|---|---|
+| | [ ] Confirmada [ ] Não confirmada [ ] Inconclusiva | |
+
+## Comparação com revisão manual e SAST
+(Como as hipóteses da IA se relacionam com os resultados anteriores?)
+
+## Limitações observadas
+(Quais afirmações não puderam ser verificadas?)</code></pre>
+              </div>
+
+              <div class="q cuidado">
+                <p class="rot">Atenção à infraestrutura</p>
+                <p>A integração de CodeQL/Code Scanning em repositórios privados pode exigir licenciamento não disponível. Se o ambiente privado não permitir a execução, utilize um repositório público demonstrativo ou resultados disponibilizados pelo professor. A ausência de licença não invalida o objetivo de interpretar o método. <strong>Não invente saídas de CodeQL para preencher o relatório.</strong></p>
+              </div>
+
+              <div class="e4-box">
+                <div class="e4-box-label">Critérios de conclusão</div>
+                <p style="margin:0">Você está pronto para avançar quando consegue: (1) explicar pelo menos um fluxo de dados identificando source, propagação e sink; (2) diferenciar ocorrência estrutural de vulnerabilidade confirmada; (3) declarar as limitações do ambiente CodeQL utilizado; (4) mostrar uma análise crítica de pelo menos uma hipótese proposta por IA, com classificação e evidência.</p>
+              </div>
+
+              <h4>Referências</h4>
+              <ul style="font-size:.9rem">
+                <li><a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli" target="_blank" rel="noopener">Documentação de instalação do CodeQL CLI</a></li>
+                <li><a href="https://github.com/github/codeql-action/releases" target="_blank" rel="noopener">Releases do CodeQL Bundle</a></li>
+                <li><a href="https://docs.github.com/en/code-security/reference/code-scanning/codeql/hardware-resources-for-codeql" target="_blank" rel="noopener">Recursos de hardware para CodeQL</a></li>
+                <li><a href="https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-cli-manual/database-create" target="_blank" rel="noopener">Referência: codeql database create</a></li>
+                <li><a href="https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-cli-manual/database-analyze" target="_blank" rel="noopener">Referência: codeql database analyze</a></li>
+                <li><a href="https://codeql.github.com/docs/codeql-language-guides/basic-query-for-javascript-code/" target="_blank" rel="noopener">Consultas básicas para JavaScript</a></li>
+                <li><a href="https://codeql.github.com/docs/codeql-language-guides/analyzing-data-flow-in-javascript-and-typescript/" target="_blank" rel="noopener">Análise de fluxo de dados em JS/TS</a></li>
+                <li><a href="https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-codeql" target="_blank" rel="noopener">Extensão CodeQL para VS Code</a></li>
+                <li><a href="https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md" target="_blank" rel="noopener">Licenciamento da CodeQL CLI</a></li>
+              </ul>
+            </div>
+          </details>
 
         </div>
       </article>
+
+      <script>
+      (function () {
+        var e4 = document.getElementById('etapa-4');
+        if (!e4) return;
+
+        // Seletor principal de OS (instalação)
+        var osBtns = e4.querySelectorAll('#e4-os-sel [data-e4-os]');
+        var osBlocks = e4.querySelectorAll('[data-e4-os-block]');
+
+        function setE4OS(os) {
+          osBtns.forEach(function (b) {
+            var sel = b.dataset.e4Os === os;
+            b.classList.toggle('ativo', sel);
+            b.setAttribute('aria-pressed', String(sel));
+          });
+          osBlocks.forEach(function (b) {
+            b.hidden = b.dataset.e4OsBlock !== os;
+          });
+        }
+
+        osBtns.forEach(function (b) {
+          b.addEventListener('click', function () { setE4OS(b.dataset.e4Os); });
+        });
+        setE4OS('windows');
+
+        // Seletor de OS para PATH
+        var pathBtns = e4.querySelectorAll('.e4-path-os-sel [data-e4-path-os]');
+        var pathBlocks = e4.querySelectorAll('[data-e4-path-os-block]');
+
+        function setPathOS(os) {
+          pathBtns.forEach(function (b) {
+            var sel = b.dataset.e4PathOs === os;
+            b.classList.toggle('ativo', sel);
+            b.setAttribute('aria-pressed', String(sel));
+          });
+          pathBlocks.forEach(function (b) {
+            b.hidden = b.dataset.e4PathOsBlock !== os;
+          });
+        }
+
+        pathBtns.forEach(function (b) {
+          b.addEventListener('click', function () { setPathOS(b.dataset.e4PathOs); });
+        });
+        setPathOS('windows');
+      })();
+      </script>
+
     </section>
 
     <!-- SEÇÃO 11: ETAPA 5 -->
