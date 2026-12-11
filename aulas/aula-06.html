@@ -12,6 +12,10 @@
   <link href="../assets/css/adaptacao.css" rel="stylesheet"/>
   <link href="../assets/css/pedagogia-visual.css" rel="stylesheet"/>
   <link href="../assets/css/melhorias.css" rel="stylesheet"/>
+  <style>
+  /* Cabeçalhos de tabela das seções transferidas da Aula 5 (mesmo padrão de contraste usado lá) */
+  #validacao-correcoes th,#testes-regressao th,#interacao-4 th{background:var(--orange-soft)!important;color:var(--orange-ink)!important;border-color:var(--orange)!important}
+  </style>
   <script defer src="../assets/js/config.js"></script>
   <script defer src="../assets/js/site.js"></script>
 </head>
@@ -283,12 +287,15 @@
     <p class="lede">Correção fundamentada, testes de regressão, reavaliação de riscos e comunicação executiva dos resultados.</p>
     <div class="obj-grid">
       <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><p>Delimitar o escopo de uma auditoria e comunicar conclusões sem extrapolações</p></div>
+      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg></div><p>Compreender o ciclo de tratamento de vulnerabilidades e investigar a causa técnica de cada achado antes de corrigi-lo</p></div>
       <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><p>Corrigir vulnerabilidades selecionadas preservando o contrato e os testes funcionais da API</p></div>
-      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><p>Escrever testes negativos que demonstrem a ausência do problema após a correção</p></div>
-      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><p>Estruturar o relatório técnico final com escopo, achados, correções e risco residual</p></div>
+      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg></div><p>Diferenciar uma correção implementada de uma correção validada, interpretando as evidências produzidas antes e depois da correção</p></div>
+      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><p>Aplicar testes positivos e negativos que demonstrem a ausência do problema e avaliar a possibilidade de regressões de segurança</p></div>
+      <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><p>Fundamentar o encerramento de achados com evidências e consolidar os resultados da auditoria no relatório técnico final</p></div>
       <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6"/><path d="M9 12h6"/><path d="M9 15h4"/></svg></div><p>Declarar risco residual e limitações da análise com honestidade técnica</p></div>
       <div class="obj-item"><div class="obj-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--orange-ink)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><p>Apresentar resultados de forma concisa para audiência técnica e não técnica</p></div>
     </div>
+    <div class="cartao barra" style="margin-top:14px"><h3>Retomada da Aula 5</h3><p>Na Aula 5, investigamos os resultados de diferentes técnicas de análise estática, classificamos achados e compreendemos como Security Gates podem contribuir para decisões sobre a integração de código.</p><p style="margin-top:8px">Agora, avançaremos para o tratamento das condições identificadas, avaliando se as alterações realizadas eliminam efetivamente as causas dos problemas de segurança.</p></div>
     <div class="cartao" style="margin-top:14px"><h3>Como participar</h3><p>Explore os exemplos, responda às questões e consulte as explicações. As entregas oficiais ficam no Moodle.</p></div>
   </div>
 </section>
@@ -322,9 +329,2026 @@
   </div>
 </section>
 
+<!-- ═══════════ Conteúdos transferidos da Aula 5: validação de correções, testes de segurança e oficina ═══════════ -->
+<section class="cena" data-nome="Validação de correções" id="validacao-correcoes">
+<style>
+#validacao-correcoes { --vc-gap: 1.5rem; }
+#validacao-correcoes .vc-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+#validacao-correcoes .vc-titulo { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; color: var(--ink); margin-bottom: 1rem; line-height: 1.2; }
+#validacao-correcoes .vc-lead { font-size: 1.05rem; color: var(--ink-2); margin-bottom: 2rem; }
+#validacao-correcoes .vc-pergunta { background: var(--orange-soft); border-left: 4px solid var(--orange); padding: 1rem 1.25rem; border-radius: 0 .5rem .5rem 0; margin: 1.5rem 0; }
+#validacao-correcoes .vc-pergunta p { color: var(--orange-ink); font-style: italic; margin: 0; }
+#validacao-correcoes .vc-def { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1.25rem; margin: 1.5rem 0; }
+#validacao-correcoes .vc-def-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .5rem; }
+#validacao-correcoes .vc-nota { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 1rem 1.25rem; border-radius: 0 .5rem .5rem 0; margin: 1rem 0; }
+#validacao-correcoes .vc-nota p { margin: .25rem 0 0; color: var(--ink-2); font-size: .95rem; }
+#validacao-correcoes .vc-h3 { font-size: 1.1rem; font-weight: 700; color: var(--ink); margin: 2rem 0 .75rem; }
+#validacao-correcoes .vc-h4 { font-size: .95rem; font-weight: 700; color: var(--ink); margin: 1.25rem 0 .5rem; }
+#validacao-correcoes .vc-tbl { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 1rem 0; }
+#validacao-correcoes .vc-tbl th { background: var(--sunk); color: var(--ink); font-weight: 600; padding: .6rem .75rem; text-align: left; border-bottom: 2px solid var(--line); }
+#validacao-correcoes .vc-tbl td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; white-space: normal; word-break: break-word; }
+#validacao-correcoes .vc-tbl tr:last-child td { border-bottom: none; }
+#validacao-correcoes .vc-stepper { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0 .5rem; }
+#validacao-correcoes .vc-step-btn { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer; font-size: .95rem; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+#validacao-correcoes .vc-step-btn:hover, #validacao-correcoes .vc-step-btn.ativa { background: var(--orange); border-color: var(--orange); color: #fff; }
+#validacao-correcoes .vc-step-panel { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1.25rem; margin-top: .75rem; display: none; }
+#validacao-correcoes .vc-step-panel.vis { display: block; }
+#validacao-correcoes .vc-step-panel h4 { margin: 0 0 .5rem; color: var(--ink); }
+#validacao-correcoes .vc-cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+#validacao-correcoes .vc-card3 { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; }
+#validacao-correcoes .vc-card3-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .4rem; }
+#validacao-correcoes .vc-card3 p { margin: 0; font-size: .9rem; color: var(--ink-2); }
+#validacao-correcoes .vc-sit-btns { display: flex; gap: .4rem; flex-wrap: wrap; margin: 1rem 0 .5rem; }
+#validacao-correcoes .vc-sit-btn { padding: .4rem .9rem; border: 1px solid var(--line); background: var(--surface); border-radius: 2rem; cursor: pointer; font-size: .85rem; color: var(--ink-2); transition: all .2s; }
+#validacao-correcoes .vc-sit-btn:hover, #validacao-correcoes .vc-sit-btn.ativa { background: var(--orange); border-color: var(--orange); color: #fff; }
+#validacao-correcoes .vc-sit-panel { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1.25rem; margin-top: .75rem; display: none; }
+#validacao-correcoes .vc-sit-panel.vis { display: block; }
+#validacao-correcoes .vc-sit-row { display: grid; grid-template-columns: auto 1fr; gap: .3rem .75rem; font-size: .9rem; margin: .4rem 0; }
+#validacao-correcoes .vc-sit-row strong { color: var(--ink); white-space: nowrap; }
+#validacao-correcoes .vc-ver-tabs { display: flex; gap: .25rem; margin: .75rem 0 0; }
+#validacao-correcoes .vc-ver-tab { padding: .35rem .8rem; border: 1px solid var(--line); background: var(--surface); border-radius: .4rem .4rem 0 0; cursor: pointer; font-size: .85rem; color: var(--ink-2); }
+#validacao-correcoes .vc-ver-tab.ativa { background: var(--paper); border-bottom-color: var(--paper); color: var(--ink); font-weight: 600; }
+#validacao-correcoes .vc-ver-sel { display: flex; gap: .4rem; flex-wrap: wrap; margin: 1rem 0 .25rem; }
+#validacao-correcoes .vc-ver-btn { padding: .4rem .9rem; border: 1px solid var(--line); background: var(--surface); border-radius: 2rem; cursor: pointer; font-size: .85rem; color: var(--ink-2); transition: all .2s; }
+#validacao-correcoes .vc-ver-btn:hover, #validacao-correcoes .vc-ver-btn.ativa { background: var(--orange); border-color: var(--orange); color: #fff; }
+#validacao-correcoes .vc-ver-panel { border: 1px solid var(--line); border-radius: 0 .5rem .5rem .5rem; }
+#validacao-correcoes .vc-ver-pane { padding: 1.25rem; display: none; }
+#validacao-correcoes .vc-ver-pane.vis { display: block; }
+#validacao-correcoes .vc-ver-panel pre { background: var(--sunk); border-radius: .4rem; padding: 1rem; overflow-x: auto; font-size: .82rem; margin: .75rem 0; }
+#validacao-correcoes .vc-assess { display: inline-block; padding: .2rem .6rem; border-radius: 2rem; font-size: .78rem; font-weight: 700; margin-bottom: .5rem; }
+#validacao-correcoes .vc-assess.unsafe { background: #fee2e2; color: #991b1b; }
+#validacao-correcoes .vc-assess.insufficient { background: var(--warn-soft); color: #92400e; }
+#validacao-correcoes .vc-assess.containment { background: #dbeafe; color: #1e40af; }
+#validacao-correcoes .vc-assess.partial { background: #fef9c3; color: #854d0e; }
+#validacao-correcoes .vc-assess.validation-candidate { background: var(--good-soft); color: #14532d; }
+#validacao-correcoes .vc-evid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin: 1rem 0; }
+#validacao-correcoes .vc-evid-card { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: .9rem; }
+#validacao-correcoes .vc-evid-card h5 { margin: 0 0 .4rem; font-size: .85rem; color: var(--orange-ink); }
+#validacao-correcoes .vc-evid-card p { margin: 0; font-size: .82rem; color: var(--ink-2); }
+#validacao-correcoes .vc-quiz { background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; padding: 1.25rem; margin: 1.5rem 0; }
+#validacao-correcoes .vc-quiz-p { font-weight: 600; color: var(--ink); margin-bottom: .75rem; }
+#validacao-correcoes .vc-quiz-opts { display: flex; flex-direction: column; gap: .4rem; }
+#validacao-correcoes .vc-opt { text-align: left; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); cursor: pointer; color: var(--ink-2); font-size: .9rem; transition: all .15s; }
+#validacao-correcoes .vc-opt:hover { border-color: var(--orange); }
+#validacao-correcoes .vc-opt.certa { background: var(--good-soft); border-color: var(--good); color: #14532d; }
+#validacao-correcoes .vc-opt.errada { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+#validacao-correcoes .vc-quiz-fb { margin-top: .75rem; padding: .75rem 1rem; border-radius: .4rem; font-size: .9rem; }
+#validacao-correcoes .vc-acc { margin: .5rem 0; border: 1px solid var(--line); border-radius: .4rem; overflow: hidden; }
+#validacao-correcoes .vc-acc-head { width: 100%; text-align: left; padding: .75rem 1rem; background: var(--surface); border: none; cursor: pointer; font-size: .9rem; color: var(--ink); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+#validacao-correcoes .vc-acc-body { display: none; padding: 1rem; background: var(--paper); font-size: .9rem; color: var(--ink-2); }
+#validacao-correcoes .vc-acc-body.aberto { display: block; }
+#validacao-correcoes .vc-separador { border: none; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+#validacao-correcoes .vc-label-hint { font-size: .78rem; color: var(--muted); font-style: italic; margin-top: .25rem; }
+</style>
+
+<div class="wrap pilha">
+  <p class="vc-eyebrow">FUNDAMENTAÇÃO TEÓRICA · 2 · VALIDAÇÃO DE SEGURANÇA</p>
+  <h2 class="vc-titulo">Da vulnerabilidade identificada à correção validada</h2>
+  <p class="vc-lead">Nos blocos anteriores, aprendemos a investigar vulnerabilidades e utilizar evidências para fundamentar decisões de segurança. Quando uma alteração não atende às condições estabelecidas, a equipe pode precisar implementar uma correção antes de sua integração. Entretanto, modificar o código não é suficiente para demonstrar que a condição identificada foi tratada.</p>
+
+  <div class="vc-pergunta">
+    <p>Uma ferramenta reportou uma vulnerabilidade. Após uma alteração, o alerta desapareceu e todos os testes existentes passaram. Essas informações são suficientes para considerar o problema resolvido?</p>
+  </div>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">O que é validação de uma correção de segurança?</h3>
+
+  <div class="vc-def">
+    <p class="vc-def-label">Definição</p>
+    <p>A validação de uma correção de segurança é o processo de obtenção e avaliação de evidências destinadas a demonstrar que um tratamento implementado atende às propriedades de segurança relacionadas à vulnerabilidade identificada. Esse processo pode envolver revisão do código modificado, investigação de fluxos e controles, execução de testes, repetição de análises automatizadas e avaliação de possíveis efeitos sobre outros comportamentos da aplicação.</p>
+    <p>A finalidade não consiste apenas em verificar se uma alteração foi realizada, mas em determinar se existem evidências suficientes de que o problema investigado foi adequadamente tratado dentro de um escopo definido.</p>
+  </div>
+
+  <table class="vc-tbl">
+    <thead>
+      <tr><th>Conceito</th><th>Significado</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Correção proposta</strong></td><td>Existe uma estratégia de tratamento, ainda não necessariamente implementada</td></tr>
+      <tr><td><strong>Correção implementada</strong></td><td>Uma alteração foi realizada para tratar a condição identificada</td></tr>
+      <tr><td><strong>Correção verificada</strong></td><td>A implementação foi examinada em relação ao tratamento proposto</td></tr>
+      <tr><td><strong>Correção validada</strong></td><td>Existem evidências suficientes de atendimento às propriedades de segurança investigadas</td></tr>
+      <tr><td><strong>Correção em produção</strong></td><td>A versão tratada foi disponibilizada no ambiente correspondente</td></tr>
+      <tr><td><strong>Encerramento do achado</strong></td><td>A investigação recebeu uma decisão registrada segundo a política aplicável</td></tr>
+    </tbody>
+  </table>
+
+  <div class="vc-nota">
+    <strong>Observação</strong>
+    <p>Essa classificação representa uma organização pedagógica. Não constitui um modelo universal de estados obrigatório para todas as ferramentas ou organizações. Uma correção validada em uma branch ainda pode não estar presente na versão implantada em produção.</p>
+  </div>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">O ciclo de tratamento de vulnerabilidades</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:1rem;">Selecione uma etapa para ver suas características e evidências necessárias. Esse ciclo se relaciona ao grupo RV (Respond to Vulnerabilities) do NIST Secure Software Development Framework.</p>
+
+  <div class="vc-stepper" id="vc-stepper" role="list">
+    <button class="vc-step-btn" data-step="0" aria-label="Etapa 1" role="listitem">1</button>
+    <button class="vc-step-btn" data-step="1" aria-label="Etapa 2" role="listitem">2</button>
+    <button class="vc-step-btn" data-step="2" aria-label="Etapa 3" role="listitem">3</button>
+    <button class="vc-step-btn" data-step="3" aria-label="Etapa 4" role="listitem">4</button>
+    <button class="vc-step-btn" data-step="4" aria-label="Etapa 5" role="listitem">5</button>
+    <button class="vc-step-btn" data-step="5" aria-label="Etapa 6" role="listitem">6</button>
+    <button class="vc-step-btn" data-step="6" aria-label="Etapa 7" role="listitem">7</button>
+  </div>
+  <div id="vc-step-panel" class="vc-step-panel" aria-live="polite"></div>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Sintoma, causa técnica e causa sistêmica</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:1rem;">A investigação pode ser conduzida em diferentes níveis. Corrigir apenas uma manifestação pode não impedir que condições semelhantes apareçam novamente.</p>
+
+  <div class="vc-cards3">
+    <div class="vc-card3">
+      <div class="vc-card3-label">Sintoma observado</div>
+      <p>Uma manifestação identificada durante a investigação. Corresponde ao que a ferramenta reportou ou ao que o revisor observou no código ou no comportamento da aplicação.</p>
+    </div>
+    <div class="vc-card3">
+      <div class="vc-card3-label">Causa técnica</div>
+      <p>A condição da implementação que permite o comportamento inseguro. Inclui a construção específica, o fluxo de dados ou a ausência de um controle que torna o problema possível.</p>
+    </div>
+    <div class="vc-card3">
+      <div class="vc-card3-label">Causa sistêmica (hipótese)</div>
+      <p>Fatores mais amplos que podem contribuir para a introdução ou recorrência do problema. Exigem informações adicionais sobre o processo de desenvolvimento para serem verificadas.</p>
+    </div>
+  </div>
+
+  <div class="vc-nota">
+    <strong>Cuidado</strong>
+    <p>Causas sistêmicas são hipóteses que exigem informações sobre o processo de desenvolvimento. Não as infira automaticamente a partir de um trecho de código isolado.</p>
+  </div>
+
+  <table class="vc-tbl">
+    <thead>
+      <tr><th>Nível</th><th>Exemplo (cenário de autorização)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Sintoma</strong></td><td>Um MANAGER consegue aprovar um pedido de outra organização</td></tr>
+      <tr><td><strong>Causa técnica</strong></td><td>A operação não aplica adequadamente o controle organizacional antes de atualizar o registro</td></tr>
+      <tr><td><strong>Possível causa sistêmica</strong></td><td>A política não foi representada nos critérios de revisão ou nos testes de autorização existentes</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Por que o alerta desapareceu?</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.5rem;">O desaparecimento de um alerta é uma evidência relevante. Entretanto, sua interpretação depende das condições da análise e das propriedades preservadas pelo código modificado. Selecione uma situação para explorar.</p>
+
+  <div class="vc-sit-btns" id="vc-sit-btns" role="list">
+    <button class="vc-sit-btn" data-sit="A" role="listitem">A: Causa eliminada</button>
+    <button class="vc-sit-btn" data-sit="B" role="listitem">B: Padrão modificado</button>
+    <button class="vc-sit-btn" data-sit="C" role="listitem">C: Operação transferida</button>
+    <button class="vc-sit-btn" data-sit="D" role="listitem">D: Regra modificada</button>
+    <button class="vc-sit-btn" data-sit="E" role="listitem">E: Escopo reduzido</button>
+    <button class="vc-sit-btn" data-sit="F" role="listitem">F: Resultado suprimido</button>
+    <button class="vc-sit-btn" data-sit="G" role="listitem">G: Execução inconcluída</button>
+  </div>
+  <div id="vc-sit-panel" class="vc-sit-panel" aria-live="polite"></div>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Critérios de validação antes de examinar a correção</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:1rem;">Antes de avaliar uma correção, precisamos estabelecer quais condições devem ser atendidas. Essas condições devem estar relacionadas à vulnerabilidade investigada e aos comportamentos legítimos da aplicação.</p>
+
+  <div class="vc-cards3">
+    <div class="vc-card3">
+      <div class="vc-card3-label">Exemplo: exportação de relatórios</div>
+      <p><strong>Propriedade de segurança:</strong> Somente formatos explicitamente autorizados podem ser utilizados. Dados externos não controlam arbitrariamente instruções executadas por um shell.</p>
+      <p style="margin-top:.5rem"><strong>Propriedade funcional:</strong> A aplicação continua permitindo exportação nos formatos <code>pdf</code> e <code>csv</code>.</p>
+    </div>
+    <div class="vc-card3">
+      <div class="vc-card3-label">Exemplo: aprovação de pedidos</div>
+      <p><strong>Propriedade de segurança:</strong> Somente usuários MANAGER podem aprovar pedidos pertencentes à sua própria organização.</p>
+      <p style="margin-top:.5rem"><strong>Propriedade funcional:</strong> Um MANAGER autorizado deve continuar conseguindo aprovar um pedido da própria organização quando os requisitos são atendidos.</p>
+    </div>
+  </div>
+
+  <table class="vc-tbl">
+    <thead>
+      <tr><th>Investigação</th><th>Comportamento permitido</th><th>Comportamento proibido</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Exportação</td><td>Exportar nos formatos autorizados (pdf, csv)</td><td>Encaminhar entrada arbitrária para o shell</td></tr>
+      <tr><td>Autorização</td><td>MANAGER aprova pedido da própria organização</td><td>MANAGER aprova pedido de outra organização</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Explorador de versões do serviço de exportação</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.5rem;">Selecione uma versão para ver o código, comparar com o original e avaliar sua relação com a vulnerabilidade identificada. Os exemplos são adaptações didáticas independentes.</p>
+
+  <div class="vc-ver-sel" id="vc-ver-sel" role="list">
+    <button class="vc-ver-btn" data-ver="0" role="listitem">Original</button>
+    <button class="vc-ver-btn" data-ver="1" role="listitem">Normalização</button>
+    <button class="vc-ver-btn" data-ver="2" role="listitem">Função auxiliar</button>
+    <button class="vc-ver-btn" data-ver="3" role="listitem">Bloquear todas</button>
+    <button class="vc-ver-btn" data-ver="4" role="listitem">Apenas execFile</button>
+    <button class="vc-ver-btn" data-ver="5" role="listitem">Allowlist + execFile</button>
+  </div>
+
+  <div id="vc-ver-tabs-wrapper" style="display:none">
+    <div class="vc-ver-tabs" id="vc-ver-tabs">
+      <button class="vc-ver-tab" data-pane="codigo">Código</button>
+      <button class="vc-ver-tab" data-pane="diff">Comparação</button>
+      <button class="vc-ver-tab" data-pane="avaliacao">Avaliação</button>
+    </div>
+    <div class="vc-ver-panel" id="vc-ver-panel">
+      <div class="vc-ver-pane" id="vc-vp-codigo"></div>
+      <div class="vc-ver-pane" id="vc-vp-diff"></div>
+      <div class="vc-ver-pane" id="vc-vp-avaliacao"></div>
+    </div>
+  </div>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Matriz comparativa das versões</h3>
+  <p class="vc-label-hint">Avaliação pedagógica baseada nas premissas do exemplo. Não representa execução real.</p>
+
+  <table class="vc-tbl">
+    <thead>
+      <tr><th>Versão</th><th>Restringe a pdf/csv</th><th>Evita shell (nesse caminho)</th><th>Preserva exportação legítima</th><th>Avaliação</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Original</td><td>Não</td><td>Não</td><td>Sim</td><td>Insegura</td></tr>
+      <tr><td>Normalização</td><td>Não</td><td>Não</td><td>Sim</td><td>Insuficiente</td></tr>
+      <tr><td>Função auxiliar</td><td>Não</td><td>Não</td><td>Sim</td><td>Insuficiente</td></tr>
+      <tr><td>Bloquear todas</td><td>Bloqueia tudo</td><td>Bloqueia tudo</td><td>Não</td><td>Contenção temporária</td></tr>
+      <tr><td>Apenas execFile</td><td>Não</td><td>Sim (no caminho direto)</td><td>Sim</td><td>Parcial</td></tr>
+      <tr><td>Allowlist + execFile</td><td>Sim</td><td>Sim</td><td>Prevista</td><td>Candidata a validação</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Considerações sobre análise automatizada</h3>
+
+  <div class="vc-acc">
+    <button class="vc-acc-head" aria-expanded="false">Semgrep: situações conceituais <span>▶</span></button>
+    <div class="vc-acc-body">
+      <p>Uma regra como <code>uso-de-exec</code> identifica chamadas a <code>exec()</code> com argumentos que podem incluir entrada externa. Situações conceituais (não resultados reais):</p>
+      <ul style="margin:.5rem 0;padding-left:1.25rem;font-size:.9rem;color:var(--ink-2)">
+        <li><strong>Situação A:</strong> O alerta desaparece quando a chamada é substituída por <code>execFile()</code>. A regra investiga especificamente <code>exec()</code> com interpolação.</li>
+        <li><strong>Situação B:</strong> O alerta persiste se a interpolação for mantida com outro mecanismo reconhecido pela regra.</li>
+        <li><strong>Situação C:</strong> Se a operação for movida para um arquivo não analisado, o resultado pode deixar de aparecer mesmo que o comportamento permaneça.</li>
+        <li><strong>Situação D:</strong> A versão com allowlist pode não produzir alerta dependendo do modelo da regra, pois a entrada passa por validação antes de chegar ao comando.</li>
+      </ul>
+      <p style="font-size:.82rem;color:var(--muted)">Hipóteses conceituais. Verificar o comportamento efetivo com as regras e versões em uso.</p>
+    </div>
+  </div>
+
+  <div class="vc-acc">
+    <button class="vc-acc-head" aria-expanded="false">CodeQL: situações conceituais <span>▶</span></button>
+    <div class="vc-acc-body">
+      <p>O CodeQL realiza análise de fluxo de dados. Uma consulta que rastreia entradas externas até chamadas de execução de processos pode apresentar comportamentos diferentes conforme a versão. Situações conceituais:</p>
+      <ul style="margin:.5rem 0;padding-left:1.25rem;font-size:.9rem;color:var(--ink-2)">
+        <li><strong>Situação A:</strong> A versão com allowlist pode ser reconhecida como sanitizadora de acordo com a modelagem da consulta, eliminando o fluxo identificado.</li>
+        <li><strong>Situação B:</strong> A transferência da operação para uma função auxiliar pode ser rastreada se a consulta modelar chamadas indiretas.</li>
+        <li><strong>Situação C:</strong> O uso de <code>execFile()</code> sem allowlist pode continuar identificado dependendo de como a consulta modela a passagem de argumentos.</li>
+        <li><strong>Situação D:</strong> A ausência de resultado não indica que nenhum problema existe: pode indicar que a condição não corresponde ao modelo da consulta.</li>
+      </ul>
+      <p style="font-size:.82rem;color:var(--muted)">Hipóteses conceituais. Verificar o comportamento efetivo com a versão do CodeQL e as consultas em uso.</p>
+    </div>
+  </div>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Investigação de variantes</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;">Identificar uma vulnerabilidade em um componente levanta a questão de se condições similares existem em outros locais que implementam funcionalidades relacionadas.</p>
+  <ul style="margin:.75rem 0;padding-left:1.25rem;font-size:.9rem;color:var(--ink-2)">
+    <li>No serviço de exportação: existem outras funções que utilizam <code>exec()</code> com entradas de origem externa?</li>
+    <li>No serviço de autorização: existem outras operações que modificam recursos sem verificar a organização do usuário?</li>
+    <li>Ferramentas automatizadas podem auxiliar nessa busca, mas não garantem cobertura de todas as variantes possíveis.</li>
+  </ul>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Dimensões de evidência necessárias</h3>
+
+  <div class="vc-evid-cards">
+    <div class="vc-evid-card">
+      <h5>Requisito</h5>
+      <p>A propriedade de segurança está claramente definida antes da avaliação da correção.</p>
+    </div>
+    <div class="vc-evid-card">
+      <h5>Código</h5>
+      <p>A alteração aborda a causa técnica da vulnerabilidade, não apenas sua manifestação sintática.</p>
+    </div>
+    <div class="vc-evid-card">
+      <h5>Comportamento</h5>
+      <p>O comportamento proibido foi investigado. O comportamento legítimo foi preservado.</p>
+    </div>
+    <div class="vc-evid-card">
+      <h5>Análise automatizada</h5>
+      <p>Os resultados da análise foram revisados com as mesmas condições de escopo e regras.</p>
+    </div>
+    <div class="vc-evid-card">
+      <h5>Alcance e limitações</h5>
+      <p>O escopo da validação está delimitado. O que não foi investigado está identificado.</p>
+    </div>
+  </div>
+
+  <hr class="vc-separador">
+
+  <h3 class="vc-h3">Questões de reflexão</h3>
+
+  <div class="vc-quiz" id="vc-q1">
+    <p class="vc-quiz-p">1. Uma equipe moveu a chamada a <code>exec()</code> para uma função auxiliar em arquivo separado. O alerta da ferramenta desapareceu. Com base apenas nessas informações, o tratamento pode ser considerado validado?</p>
+    <div class="vc-quiz-opts">
+      <button class="vc-opt" data-qid="1" data-opt="A" data-correct="false">A. Sim, porque o alerta foi eliminado.</button>
+      <button class="vc-opt" data-qid="1" data-opt="B" data-correct="true">B. Não, porque a causa técnica pode não ter sido tratada.</button>
+      <button class="vc-opt" data-qid="1" data-opt="C" data-correct="false">C. Sim, porque a refatoração elimina a vulnerabilidade.</button>
+    </div>
+    <div class="vc-quiz-fb" id="vc-q1-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="vc-quiz" id="vc-q2">
+    <p class="vc-quiz-p">2. Uma correção bloqueia totalmente a funcionalidade de exportação. Qual é a avaliação mais adequada?</p>
+    <div class="vc-quiz-opts">
+      <button class="vc-opt" data-qid="2" data-opt="A" data-correct="false">A. Correção validada, porque eliminou o risco.</button>
+      <button class="vc-opt" data-qid="2" data-opt="B" data-correct="false">B. Correção parcial, porque os testes passaram.</button>
+      <button class="vc-opt" data-qid="2" data-opt="C" data-correct="true">C. Contenção temporária: eliminou o risco e os comportamentos legítimos.</button>
+    </div>
+    <div class="vc-quiz-fb" id="vc-q2-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="vc-quiz" id="vc-q3">
+    <p class="vc-quiz-p">3. Após substituir <code>exec()</code> por <code>execFile()</code> sem outros controles, o CodeQL deixou de reportar o achado. O que essa informação indica?</p>
+    <div class="vc-quiz-opts">
+      <button class="vc-opt" data-qid="3" data-opt="A" data-correct="false">A. A vulnerabilidade foi corrigida: execFile é seguro.</button>
+      <button class="vc-opt" data-qid="3" data-opt="B" data-correct="true">B. A consulta não identificou o fluxo com execFile nessas condições: a avaliação deve considerar se a entrada externa ainda influencia os argumentos.</button>
+      <button class="vc-opt" data-qid="3" data-opt="C" data-correct="false">C. O CodeQL não é confiável para esse tipo de análise.</button>
+    </div>
+    <div class="vc-quiz-fb" id="vc-q3-fb" style="display:none" role="alert"></div>
+  </div>
+</div>
+
+<script>(function() {
+  var stepData = [
+    {
+      title: 'Etapa 1: Vulnerabilidade confirmada',
+      desc: 'A condição insegura foi identificada e as evidências que sustentam a confirmação foram preservadas. Esta etapa registra o estado inicial antes do tratamento.',
+      evidencias: 'Achado registrado com identificador, classificação, evidências (alerta, revisão, teste), escopo da investigação.',
+      prox: 'Investigar a causa técnica que permite o comportamento inseguro.'
+    },
+    {
+      title: 'Etapa 2: Investigação da causa',
+      desc: 'Compreender os fatores técnicos e contextuais que permitem a ocorrência da vulnerabilidade. Diferenciar o sintoma observado da causa técnica subjacente.',
+      evidencias: 'Descrição da causa técnica, fluxo relevante, componentes envolvidos, condições de ocorrência.',
+      prox: 'Definir um tratamento compatível com a causa identificada e com os requisitos da aplicação.'
+    },
+    {
+      title: 'Etapa 3: Definição do tratamento',
+      desc: 'Estabelecer uma alteração compatível com os requisitos e o comportamento esperado da aplicação. O tratamento deve abordar a causa técnica, não apenas sua manifestação.',
+      evidencias: 'Descrição da alteração proposta, propriedades de segurança a verificar, comportamentos legítimos a preservar.',
+      prox: 'Implementar a correção conforme a estratégia definida.'
+    },
+    {
+      title: 'Etapa 4: Implementação',
+      desc: 'Modificar código, configurações, controles ou outros elementos relevantes. Registrar a versão do código antes e depois da alteração.',
+      evidencias: 'Referência ao commit ou diff, descrição das alterações realizadas, comparação com a estratégia definida.',
+      prox: 'Validar se o tratamento atende às propriedades estabelecidas.'
+    },
+    {
+      title: 'Etapa 5: Validação',
+      desc: 'Investigar se o tratamento atende às propriedades de segurança e funcionais estabelecidas. A validação deve cobrir o comportamento proibido e o comportamento legítimo.',
+      evidencias: 'Resultados de testes (positivos e negativos), resultados de análises automatizadas, revisão de código, escopo coberto.',
+      prox: 'Registrar a decisão com base nas evidências obtidas.'
+    },
+    {
+      title: 'Etapa 6: Decisão',
+      desc: 'Registrar se a correção foi validada, se existem pendências ou se o tratamento precisa ser revisado. A decisão deve ser fundamentada nas evidências da etapa anterior.',
+      evidencias: 'Decisão registrada (validada, insuficiente, pendente), justificativa, escopo coberto, limitações reconhecidas.',
+      prox: 'Acompanhar a manutenção dos controles implementados em alterações futuras.'
+    },
+    {
+      title: 'Etapa 7: Acompanhamento',
+      desc: 'Preservar os testes, regras e conhecimentos necessários para evitar recorrências e identificar regressões. Relaciona-se ao grupo RV do SSDF: tratar uma vulnerabilidade inclui estabelecer mecanismos para reduzir a possibilidade de recorrência.',
+      evidencias: 'Testes de regressão disponíveis, regras de análise estática relevantes, documentação de causa e tratamento.',
+      prox: 'Monitorar recorrências e reabrir o achado caso novos indicadores sejam identificados.'
+    }
+  ];
+
+  var stepPanel = document.getElementById('vc-step-panel');
+  var stepBtns = document.querySelectorAll('#vc-stepper .vc-step-btn');
+
+  stepBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var idx = parseInt(this.getAttribute('data-step'));
+      stepBtns.forEach(function(b) { b.classList.remove('ativa'); });
+      this.classList.add('ativa');
+      var d = stepData[idx];
+      stepPanel.className = 'vc-step-panel vis';
+      stepPanel.innerHTML = '<h4>' + d.title + '</h4><p style="color:var(--ink-2);font-size:.9rem">' + d.desc + '</p><p style="font-size:.85rem;margin-top:.75rem"><strong>Evidências desta etapa:</strong> ' + d.evidencias + '</p><p style="font-size:.85rem;margin-top:.5rem"><strong>Encaminhamento:</strong> ' + d.prox + '</p>';
+    });
+  });
+
+  var sitData = {
+    A: {
+      label: 'Situação A: A causa foi eliminada',
+      alteracao: 'A alteração introduziu um controle adequado que trata a causa técnica da vulnerabilidade. O mecanismo de detecção não identificou a condição porque ela não está mais presente.',
+      evidencia: 'Existe evidência potencial de tratamento. A validação ainda deve verificar os comportamentos legítimos e a ausência de outros caminhos vulneráveis.',
+      info: 'Revisão do código modificado, testes positivos e negativos, análise de variantes.'
+    },
+    B: {
+      label: 'Situação B: O padrão sintático foi modificado',
+      alteracao: 'A construção reconhecida pela regra foi alterada (por exemplo: variável intermediária, concatenação diferente), mas o comportamento inseguro pode permanecer por outro caminho.',
+      evidencia: 'O alerta desapareceu, mas isso não indica necessariamente que a causa foi tratada.',
+      info: 'Revisão da lógica de entrada e do fluxo até a operação, independentemente do padrão sintático.'
+    },
+    C: {
+      label: 'Situação C: A operação foi transferida',
+      alteracao: 'A operação sensível foi movida para outro componente, arquivo ou serviço. A ferramenta pode não estar analisando o novo local com as mesmas condições.',
+      evidencia: 'O resultado da análise mudou, mas pode ter sido uma mudança no escopo da investigação, não na condição investigada.',
+      info: 'Verificar se o novo local é coberto pela mesma análise e se os mesmos controles estão presentes.'
+    },
+    D: {
+      label: 'Situação D: A regra foi modificada',
+      alteracao: 'A regra ou consulta responsável pela detecção foi alterada, desabilitada ou sua cobertura foi reduzida. A condição pode ainda estar presente no código.',
+      evidencia: 'O desaparecimento do resultado reflete uma mudança na investigação, não necessariamente no código.',
+      info: 'Comparar as versões das regras e consultas utilizadas em cada análise.'
+    },
+    E: {
+      label: 'Situação E: O escopo foi reduzido',
+      alteracao: 'O arquivo, diretório ou componente relevante foi excluído do escopo da análise, seja por configuração ou por outras razões.',
+      evidencia: 'O resultado desapareceu porque a análise deixou de considerar o componente, não porque o problema foi tratado.',
+      info: 'Verificar as configurações de escopo e confirmar que os componentes relevantes estão sendo analisados.'
+    },
+    F: {
+      label: 'Situação F: O resultado foi suprimido',
+      alteracao: 'Uma anotação, configuração de supressão ou filtro fez com que o resultado deixasse de ser apresentado, sem alterar o código ou o comportamento da aplicação.',
+      evidencia: 'O desaparecimento é artificial. A condição investigada pode continuar presente.',
+      info: 'Verificar supressões aplicadas e confirmar que estão devidamente justificadas segundo a política definida.'
+    },
+    G: {
+      label: 'Situação G: A execução não foi concluída',
+      alteracao: 'A análise não foi executada ou não foi concluída com sucesso. A ausência de resultados reflete um problema na execução, não na condição do código.',
+      evidencia: 'Não existem resultados válidos para comparação. A comparação de ausências não é possível neste cenário.',
+      info: 'Verificar os logs de execução, erros reportados e confirmar que a análise foi executada sob as mesmas condições.'
+    }
+  };
+
+  var sitBtns = document.querySelectorAll('#vc-sit-btns .vc-sit-btn');
+  var sitPanel = document.getElementById('vc-sit-panel');
+
+  sitBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var key = this.getAttribute('data-sit');
+      sitBtns.forEach(function(b) { b.classList.remove('ativa'); });
+      this.classList.add('ativa');
+      var d = sitData[key];
+      sitPanel.className = 'vc-sit-panel vis';
+      sitPanel.innerHTML = '<strong>' + d.label + '</strong><div class="vc-sit-row" style="margin-top:.75rem"><strong>Alteração:</strong><span>' + d.alteracao + '</span></div><div class="vc-sit-row"><strong>Evidência:</strong><span>' + d.evidencia + '</span></div><div class="vc-sit-row"><strong>Informações necessárias:</strong><span>' + d.info + '</span></div>';
+    });
+  });
+
+  var verData = [
+    {
+      label: 'Original',
+      assess: 'unsafe',
+      assessLabel: 'Insegura',
+      codigo: 'import { exec } from "node:child_process";\n\nexport function exportarRelatorio(\n  formato: string\n): void {\n  const normalizado = formato.trim();\n  const comando = `report-tool --format ${normalizado}`;\n  exec(comando);\n}',
+      diff: 'Versão de referência. Não há diferença.',
+      avaliacao: 'A entrada externa é incorporada diretamente em uma instrução de shell sem nenhuma restrição. Qualquer valor fornecido para <code>formato</code> é interpretado pelo shell. A causa técnica está completamente presente.'
+    },
+    {
+      label: 'Normalização',
+      assess: 'insufficient',
+      assessLabel: 'Insuficiente',
+      codigo: 'import { exec } from "node:child_process";\n\nexport function exportarRelatorio(\n  formato: string\n): void {\n  const normalizado = formato.trim().toLowerCase();\n  const comando = `report-tool --format ${normalizado}`;\n  exec(comando);\n}',
+      diff: '+ const normalizado = formato.trim().toLowerCase();\n- const normalizado = formato.trim();',
+      avaliacao: 'A normalização para letras minúsculas reduz variações superficiais, mas não impede que a entrada arbitrária seja incorporada ao comando. O mecanismo de interpolação e a chamada a <code>exec()</code> permanecem inalterados. A causa técnica não foi tratada.'
+    },
+    {
+      label: 'Função auxiliar',
+      assess: 'insufficient',
+      assessLabel: 'Insuficiente',
+      codigo: '// em executarComando.ts\nimport { exec } from "node:child_process";\nexport function executarComando(cmd: string): void {\n  exec(cmd);\n}\n\n// em relatorio-service.ts\nimport { executarComando } from "./executarComando";\n\nexport function exportarRelatorio(formato: string): void {\n  const normalizado = formato.trim();\n  const comando = `report-tool --format ${normalizado}`;\n  executarComando(comando);\n}',
+      diff: '+ import { executarComando } from "./executarComando";\n- import { exec } from "node:child_process";\n+ executarComando(comando);\n- exec(comando);',
+      avaliacao: 'A chamada foi movida para uma função auxiliar. A operação insegura continua presente: <code>exec()</code> ainda recebe um comando construído com entrada externa. A refatoração pode alterar o comportamento da análise estática sem tratar a causa.'
+    },
+    {
+      label: 'Bloquear todas',
+      assess: 'containment',
+      assessLabel: 'Contenção',
+      codigo: 'export function exportarRelatorio(\n  _formato: string\n): void {\n  throw new Error("Exportação indisponível");\n}',
+      diff: '+ throw new Error("Exportação indisponível");\n- const normalizado = formato.trim();\n- const comando = `report-tool --format ${normalizado}`;\n- exec(comando);',
+      avaliacao: 'A funcionalidade foi removida. A operação insegura não está mais presente. Entretanto, os comportamentos legítimos também foram eliminados. Essa abordagem pode ser útil como medida temporária, mas não representa uma correção definitiva que preserve a funcionalidade esperada.'
+    },
+    {
+      label: 'Apenas execFile',
+      assess: 'partial',
+      assessLabel: 'Parcial',
+      codigo: 'import { execFile } from "node:child_process";\n\nexport function exportarRelatorio(formato: string): void {\n  const normalizado = formato.trim();\n  execFile("report-tool", ["--format", normalizado]);\n}',
+      diff: '+ import { execFile } from "node:child_process";\n- import { exec } from "node:child_process";\n+ execFile("report-tool", ["--format", normalizado]);\n- exec(comando);',
+      avaliacao: 'O uso de <code>execFile()</code> evita a interpretação pelo shell, pois os argumentos são passados separadamente. Entretanto, a entrada externa ainda determina o valor do argumento <code>--format</code> sem restrição. Uma sequência como <code>../../../etc/passwd</code> não seria interpretada como comando shell, mas pode produzir comportamentos inesperados dependendo da ferramenta invocada. O resultado é uma melhora parcial.'
+    },
+    {
+      label: 'Allowlist + execFile',
+      assess: 'validation-candidate',
+      assessLabel: 'Candidata a validação',
+      codigo: 'import { execFile } from "node:child_process";\n\nexport function exportarRelatorio(formato: string): void {\n  const normalizado = formato.trim().toLowerCase();\n  if (normalizado !== "pdf" && normalizado !== "csv") {\n    throw new Error("Formato não permitido");\n  }\n  execFile("report-tool", ["--format", normalizado]);\n}',
+      diff: '+ const normalizado = formato.trim().toLowerCase();\n+ if (normalizado !== "pdf" && normalizado !== "csv") {\n+   throw new Error("Formato não permitido");\n+ }\n+ execFile("report-tool", ["--format", normalizado]);\n- const normalizado = formato.trim();\n- const comando = `report-tool --format ${normalizado}`;\n- exec(comando);',
+      avaliacao: 'A versão restringe os valores aceitos a uma lista explícita e utiliza <code>execFile()</code> para evitar interpretação pelo shell. A causa técnica foi abordada nesse caminho. Para completar a validação: verificar os comportamentos legítimos (pdf e csv funcionam como esperado), confirmar que nenhum outro caminho aceita entradas irrestrita e revisar o resultado da análise automatizada com as mesmas condições de escopo.'
+    }
+  ];
+
+  var verBtns = document.querySelectorAll('#vc-ver-sel .vc-ver-btn');
+  var verTabsWrapper = document.getElementById('vc-ver-tabs-wrapper');
+  var verTabs = document.querySelectorAll('#vc-ver-tabs .vc-ver-tab');
+  var panesCodigo = document.getElementById('vc-vp-codigo');
+  var panesDiff = document.getElementById('vc-vp-diff');
+  var panesAval = document.getElementById('vc-vp-avaliacao');
+  var currentVer = null;
+  var currentPane = 'codigo';
+
+  function renderVer() {
+    if (currentVer === null) return;
+    var d = verData[currentVer];
+    panesCodigo.innerHTML = '<span class="vc-assess ' + d.assess + '">' + d.assessLabel + '</span><pre><code class="language-typescript">' + escHtml(d.codigo) + '</code></pre>';
+    panesDiff.innerHTML = currentVer === 0
+      ? '<p style="color:var(--muted);font-size:.9rem;padding:1rem">Esta é a versão de referência.</p>'
+      : '<pre style="font-size:.82rem">' + escHtml(d.diff) + '</pre><p style="font-size:.82rem;color:var(--muted);margin-top:.5rem">Comparação simplificada com a versão original. As linhas com + indicam adições e as com - indicam remoções.</p>';
+    panesAval.innerHTML = '<p style="font-size:.9rem;color:var(--ink-2);padding:.25rem 0">' + d.avaliacao + '</p>';
+    showPane(currentPane);
+  }
+
+  function showPane(pane) {
+    currentPane = pane;
+    [panesCodigo, panesDiff, panesAval].forEach(function(p) { p.classList.remove('vis'); });
+    verTabs.forEach(function(t) { t.classList.remove('ativa'); });
+    var map = { codigo: panesCodigo, diff: panesDiff, avaliacao: panesAval };
+    if (map[pane]) map[pane].classList.add('vis');
+    verTabs.forEach(function(t) { if (t.getAttribute('data-pane') === pane) t.classList.add('ativa'); });
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  verBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      currentVer = parseInt(this.getAttribute('data-ver'));
+      verBtns.forEach(function(b) { b.classList.remove('ativa'); });
+      this.classList.add('ativa');
+      verTabsWrapper.style.display = '';
+      showPane('codigo');
+      renderVer();
+    });
+  });
+
+  verTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      showPane(this.getAttribute('data-pane'));
+      renderVer();
+    });
+  });
+
+  var quizFeedbacks = {
+    1: { A: 'O desaparecimento do alerta é uma evidência relevante, mas pode refletir uma mudança no padrão reconhecido pela regra, não necessariamente no comportamento inseguro.', B: 'Correto. A refatoração pode alterar o que a ferramenta detecta sem tratar a causa técnica. A validação deve verificar se a condição insegura foi efetivamente eliminada.', C: 'A refatoração organiza o código, mas não implica automaticamente a eliminação da condição insegura.' },
+    2: { A: 'Bloquear toda a funcionalidade elimina o risco, mas também elimina os comportamentos legítimos. Uma correção validada deve preservar o comportamento esperado.', B: 'Os testes passarem indica que as condições testadas foram atendidas, mas não que a funcionalidade legítima foi preservada.', C: 'Correto. A abordagem elimina o risco e os comportamentos legítimos. É uma medida de contenção, não uma correção definitiva que preserve a funcionalidade esperada.' },
+    3: { A: 'execFile() evita a interpretação por shell, mas não impede que a entrada arbitrária seja passada como argumento. A segurança depende do que a ferramenta invocada faz com esses argumentos.', B: 'Correto. A consulta pode não modelar o fluxo com execFile() da mesma forma que modela com exec(). A ausência de resultado indica que a condição não corresponde ao modelo da consulta nessas condições, não que a vulnerabilidade foi eliminada.', C: 'O CodeQL pode ser uma ferramenta útil nesse contexto. A ausência de resultado deve ser interpretada em função do modelo da consulta e das condições da análise.' }
+  };
+
+  document.querySelectorAll('#validacao-correcoes .vc-opt').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var qid = this.getAttribute('data-qid');
+      var opt = this.getAttribute('data-opt');
+      var correct = this.getAttribute('data-correct') === 'true';
+      var fb = document.getElementById('vc-q' + qid + '-fb');
+      var opts = document.querySelectorAll('#vc-q' + qid + ' .vc-opt');
+      opts.forEach(function(b) { b.disabled = true; b.classList.remove('certa','errada'); });
+      this.classList.add(correct ? 'certa' : 'errada');
+      fb.style.display = 'block';
+      fb.style.background = correct ? 'var(--good-soft)' : 'var(--warn-soft)';
+      fb.style.color = correct ? '#14532d' : '#92400e';
+      fb.textContent = quizFeedbacks[parseInt(qid)][opt];
+    });
+  });
+
+  document.querySelectorAll('#validacao-correcoes .vc-acc-head').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var body = this.nextElementSibling;
+      var open = body.classList.toggle('aberto');
+      this.setAttribute('aria-expanded', open);
+      var arrow = this.querySelector('span');
+      if (arrow) arrow.textContent = open ? '▼' : '▶';
+    });
+  });
+})();</script>
+</section>
+
+<section class="cena" data-nome="Testes de segurança e regressão" id="testes-regressao">
+<style>
+#testes-regressao .tr-eyebrow { font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem; }
+#testes-regressao .tr-titulo { font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;color:var(--ink);margin-bottom:1rem;line-height:1.2; }
+#testes-regressao .tr-lead { font-size:1.05rem;color:var(--ink-2);margin-bottom:2rem; }
+#testes-regressao .tr-def { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1.25rem;margin:1rem 0; }
+#testes-regressao .tr-def-label { font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem; }
+#testes-regressao .tr-nota { background:var(--warn-soft);border-left:4px solid var(--warn);padding:1rem 1.25rem;border-radius:0 .5rem .5rem 0;margin:1rem 0; }
+#testes-regressao .tr-nota p { margin:.25rem 0 0;color:var(--ink-2);font-size:.95rem; }
+#testes-regressao .tr-h3 { font-size:1.1rem;font-weight:700;color:var(--ink);margin:2rem 0 .75rem; }
+#testes-regressao .tr-h4 { font-size:.95rem;font-weight:700;color:var(--ink);margin:1.25rem 0 .5rem; }
+#testes-regressao .tr-tbl { width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0; }
+#testes-regressao .tr-tbl th { background:var(--sunk);color:var(--ink);font-weight:600;padding:.6rem .75rem;text-align:left;border-bottom:2px solid var(--line); }
+#testes-regressao .tr-tbl td { padding:.6rem .75rem;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;white-space:normal;word-break:break-word; }
+#testes-regressao .tr-tbl tr:last-child td { border-bottom:none; }
+#testes-regressao .tr-sep { border:none;border-top:1px solid var(--line);margin:2.5rem 0; }
+#testes-regressao .tr-pre { background:var(--sunk);border-radius:.4rem;padding:1rem;overflow-x:auto;font-size:.82rem;margin:.75rem 0;line-height:1.5; }
+#testes-regressao .tr-code-wrap { position:relative; }
+#testes-regressao .tr-hl { background:rgba(249,115,22,.15);border-radius:2px; }
+#testes-regressao .tr-aaa-btns { display:flex;gap:.5rem;margin-bottom:.75rem; }
+#testes-regressao .tr-aaa-btn { padding:.35rem .9rem;border:1px solid var(--line);border-radius:2rem;background:var(--surface);color:var(--ink-2);cursor:pointer;font-size:.85rem;transition:all .2s; }
+#testes-regressao .tr-aaa-btn.ativa,.tr-aaa-btn:hover { background:var(--orange);border-color:var(--orange);color:#fff; }
+#testes-regressao .tr-aaa-panel { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1rem;margin-top:.5rem;display:none; }
+#testes-regressao .tr-aaa-panel.vis { display:block; }
+#testes-regressao .tr-dec-sel { display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem; }
+#testes-regressao .tr-dec-grp { flex:1;min-width:140px; }
+#testes-regressao .tr-dec-grp label { display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.4rem; }
+#testes-regressao .tr-dec-opt { width:100%;text-align:left;padding:.4rem .8rem;border:1px solid var(--line);background:var(--surface);border-radius:.4rem;cursor:pointer;color:var(--ink-2);font-size:.85rem;margin-bottom:.3rem;transition:all .15s; }
+#testes-regressao .tr-dec-opt.sel,.tr-dec-opt:hover { background:var(--orange);border-color:var(--orange);color:#fff; }
+#testes-regressao .tr-dec-result { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-height:3rem; }
+#testes-regressao .tr-dec-result .ok { color:var(--good);font-weight:700; }
+#testes-regressao .tr-dec-result .nok { color:#dc2626;font-weight:700; }
+#testes-regressao .tr-impl-btns { display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem; }
+#testes-regressao .tr-impl-btn { padding:.4rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:2rem;cursor:pointer;font-size:.85rem;color:var(--ink-2);transition:all .2s; }
+#testes-regressao .tr-impl-btn.ativa,.tr-impl-btn:hover { background:var(--orange);border-color:var(--orange);color:#fff; }
+#testes-regressao .tr-impl-tbl { width:100%;border-collapse:collapse;font-size:.85rem;margin:.5rem 0; }
+#testes-regressao .tr-impl-tbl th { background:var(--sunk);padding:.5rem .6rem;text-align:left;border-bottom:2px solid var(--line); }
+#testes-regressao .tr-impl-tbl td { padding:.45rem .6rem;border-bottom:1px solid var(--line);white-space:normal;word-break:break-word; }
+#testes-regressao .tr-impl-tbl tr:last-child td { border-bottom:none; }
+#testes-regressao .pass { color:var(--good);font-weight:700; }
+#testes-regressao .fail { color:#dc2626;font-weight:700; }
+#testes-regressao .tr-mut-ctrl { display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem;align-items:center; }
+#testes-regressao .tr-mut-label { display:flex;align-items:center;gap:.4rem;cursor:pointer;font-size:.9rem;color:var(--ink-2); }
+#testes-regressao .tr-mut-label input { cursor:pointer; }
+#testes-regressao .tr-sem-btns { display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem; }
+#testes-regressao .tr-sem-btn { padding:.35rem .75rem;border:1px solid var(--line);background:var(--surface);border-radius:2rem;cursor:pointer;font-size:.82rem;color:var(--ink-2);transition:all .2s; }
+#testes-regressao .tr-sem-btn.ativa,.tr-sem-btn:hover { background:var(--orange);border-color:var(--orange);color:#fff; }
+#testes-regressao .tr-sem-panel { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1rem;margin-top:.5rem;display:none; }
+#testes-regressao .tr-sem-panel.vis { display:block; }
+#testes-regressao .tr-quiz { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1.25rem;margin:1.5rem 0; }
+#testes-regressao .tr-quiz-p { font-weight:600;color:var(--ink);margin-bottom:.75rem; }
+#testes-regressao .tr-quiz-opts { display:flex;flex-direction:column;gap:.4rem; }
+#testes-regressao .tr-opt { text-align:left;padding:.6rem 1rem;border:1px solid var(--line);border-radius:.4rem;background:var(--paper);cursor:pointer;color:var(--ink-2);font-size:.9rem;transition:all .15s; }
+#testes-regressao .tr-opt:hover { border-color:var(--orange); }
+#testes-regressao .tr-opt.certa { background:var(--good-soft);border-color:var(--good);color:#14532d; }
+#testes-regressao .tr-opt.errada { background:#fee2e2;border-color:#fca5a5;color:#991b1b; }
+#testes-regressao .tr-quiz-fb { margin-top:.75rem;padding:.75rem 1rem;border-radius:.4rem;font-size:.9rem; }
+#testes-regressao .tr-acc { margin:.5rem 0;border:1px solid var(--line);border-radius:.4rem;overflow:hidden; }
+#testes-regressao .tr-acc-head { width:100%;text-align:left;padding:.75rem 1rem;background:var(--surface);border:none;cursor:pointer;font-size:.9rem;color:var(--ink);font-weight:600;display:flex;justify-content:space-between;align-items:center; }
+#testes-regressao .tr-acc-body { display:none;padding:1rem;background:var(--paper);font-size:.9rem;color:var(--ink-2); }
+#testes-regressao .tr-acc-body.aberto { display:block; }
+#testes-regressao .tr-copy-row { display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0; }
+#testes-regressao .tr-copy-btn { padding:.5rem 1rem;border:1px solid var(--line);background:var(--surface);border-radius:.4rem;cursor:pointer;font-size:.85rem;color:var(--ink-2);transition:all .2s; }
+#testes-regressao .tr-copy-btn:hover { border-color:var(--orange);color:var(--orange-ink); }
+#testes-regressao .tr-copy-btn.ok { background:var(--good-soft);border-color:var(--good);color:#14532d; }
+#testes-regressao .tr-hint { font-size:.78rem;color:var(--muted);font-style:italic;margin-top:.25rem; }
+</style>
+
+<div class="wrap pilha">
+  <p class="tr-eyebrow">APLICAÇÃO TÉCNICA · TESTES DE SEGURANÇA</p>
+  <h2 class="tr-titulo">Testes de segurança e prevenção de regressões</h2>
+  <p class="tr-lead">Uma correção validada precisa ser preservada. Testes documentam as propriedades verificadas, permitem detectar recorrências e evidenciam o que foi investigado. Neste bloco, exploramos como formular, estruturar e interpretar testes de segurança para os cenários estudados.</p>
+
+  <div class="tr-def">
+    <p class="tr-def-label">Definição: Teste de segurança</p>
+    <p>Um teste de segurança é uma verificação estruturada destinada a avaliar se uma propriedade de segurança específica está sendo atendida sob condições definidas. Ele estabelece entradas, contexto, ação e resultado esperado, permitindo comparar o comportamento observado com o comportamento requerido.</p>
+  </div>
+
+  <div class="tr-def">
+    <p class="tr-def-label">Definição: Regressão de software</p>
+    <p>Uma regressão é a perda de um comportamento ou propriedade que estava anteriormente presente na aplicação. No contexto de segurança, uma regressão pode corresponder à reintrodução de uma vulnerabilidade corrigida ou ao comprometimento de um controle previamente estabelecido.</p>
+  </div>
+
+  <div class="tr-nota">
+    <strong>Distinção importante</strong>
+    <p>Uma vulnerabilidade descoberta recentemente não é automaticamente uma regressão. Para ser classificada como regressão, a propriedade afetada deve ter sido estabelecida anteriormente e perdida após uma alteração. Uma vulnerabilidade que nunca foi tratada é um achado novo.</p>
+  </div>
+
+  <table class="tr-tbl">
+    <thead><tr><th>Dimensão</th><th>Reteste</th><th>Teste de regressão</th></tr></thead>
+    <tbody>
+      <tr><td>Foco</td><td>Verificar se uma condição específica foi tratada</td><td>Verificar se propriedades anteriores continuam atendidas</td></tr>
+      <tr><td>Momento</td><td>Após uma correção específica</td><td>Em alterações futuras relacionadas ao componente</td></tr>
+      <tr><td>Exemplo</td><td>Testar se a allowlist bloqueia formatos não autorizados após a correção</td><td>Verificar que a allowlist permanece funcional após refatoração futura</td></tr>
+      <tr><td>Resultado esperado</td><td>A correção atende à propriedade investigada</td><td>A propriedade continua atendida; falha indica regressão</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Testes positivos e negativos</h3>
+
+  <div class="tr-nota">
+    <strong>Nomenclatura: o que "negativo" significa</strong>
+    <p>Um teste negativo verifica o comportamento da aplicação diante de entradas inválidas, condições proibidas ou tentativas não autorizadas. O adjetivo descreve a condição investigada, não o resultado esperado no framework de testes. Um teste negativo bem formulado pode resultar em aprovação quando a aplicação rejeita corretamente a condição.</p>
+  </div>
+
+  <table class="tr-tbl">
+    <thead><tr><th>Tipo</th><th>Operação</th><th>Comportamento esperado</th><th>Resultado no framework quando atendido</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Positivo</strong></td><td>Exportar relatório no formato pdf</td><td>Relatório produzido com sucesso</td><td>Aprovado</td></tr>
+      <tr><td><strong>Negativo</strong></td><td>Tentar exportar com formato não autorizado</td><td>Operação rejeitada com erro</td><td>Aprovado</td></tr>
+      <tr><td><strong>Positivo</strong></td><td>MANAGER aprova pedido da própria organização</td><td>Pedido aprovado</td><td>Aprovado</td></tr>
+      <tr><td><strong>Negativo</strong></td><td>MANAGER tenta aprovar pedido de outra organização</td><td>Operação rejeitada com erro</td><td>Aprovado</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Estrutura de um caso de teste</h3>
+
+  <div class="tr-acc">
+    <button class="tr-acc-head" aria-expanded="false">Elementos de um caso de teste <span>▶</span></button>
+    <div class="tr-acc-body">
+      <table class="tr-tbl" style="margin:0">
+        <thead><tr><th>Elemento</th><th>Descrição</th><th>Exemplo (T-AUTH-03)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Identificação</strong></td><td>Identificador único e título</td><td>T-AUTH-03: MEMBER tenta aprovar pedido da mesma organização</td></tr>
+          <tr><td><strong>Pré-condições</strong></td><td>Estado necessário antes da execução</td><td>Pedido com id=10 pertence à organização org-A; usuário tem papel MEMBER na org-A</td></tr>
+          <tr><td><strong>Entradas e contexto</strong></td><td>Dados fornecidos à operação</td><td>pedidoId=10, currentUser={role:"MEMBER", organizationId:"org-A"}</td></tr>
+          <tr><td><strong>Ação</strong></td><td>Operação executada</td><td>Chamar aprovarPedido(10, currentUser)</td></tr>
+          <tr><td><strong>Resultado esperado</strong></td><td>Comportamento que deve ser observado</td><td>Rejeição com ForbiddenError</td></tr>
+          <tr><td><strong>Efeitos colaterais</strong></td><td>Alterações no estado da aplicação</td><td>atualizarStatus não deve ter sido chamado</td></tr>
+          <tr><td><strong>Evidência</strong></td><td>O que o teste demonstra</td><td>MEMBER não pode aprovar pedidos mesmo pertencendo à mesma organização</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Padrão AAA: Arrange, Act, Assert</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.75rem">Selecione uma fase para ver sua definição, o que ela faz e suas limitações.</p>
+
+  <div class="tr-aaa-btns">
+    <button class="tr-aaa-btn" data-fase="arrange">Arrange</button>
+    <button class="tr-aaa-btn" data-fase="act">Act</button>
+    <button class="tr-aaa-btn" data-fase="assert">Assert</button>
+  </div>
+  <div class="tr-code-wrap">
+    <pre class="tr-pre" id="tr-aaa-pre" aria-label="Exemplo de estrutura AAA">it("rejeita operações não autorizadas", async () =&gt; {
+  <span id="tr-span-arrange">// Arrange
+  const repositorio = { atualizarStatus: vi.fn(async () =&gt; {}) };
+  const pedido = { id: 10, organizationId: "org-B" };
+  const currentUser = { role: "MANAGER", organizationId: "org-A" };</span>
+  <span id="tr-span-act">// Act
+  const operacao = service.aprovarPedido(10, currentUser);</span>
+  <span id="tr-span-assert">// Assert
+  await expect(operacao).rejects.toThrow(ForbiddenError);
+  expect(repositorio.atualizarStatus).not.toHaveBeenCalled();</span>
+});</pre>
+  </div>
+  <div id="tr-aaa-panel" class="tr-aaa-panel" aria-live="polite"></div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Tabela de decisão para autorização</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.75rem">Selecione o papel e a relação organizacional para ver o resultado esperado pela política.</p>
+
+  <div class="tr-dec-sel">
+    <div class="tr-dec-grp">
+      <label>Papel do usuário</label>
+      <button class="tr-dec-opt" data-grp="role" data-val="MANAGER">MANAGER</button>
+      <button class="tr-dec-opt" data-grp="role" data-val="MEMBER">MEMBER</button>
+    </div>
+    <div class="tr-dec-grp">
+      <label>Organização do pedido</label>
+      <button class="tr-dec-opt" data-grp="org" data-val="mesma">Mesma organização</button>
+      <button class="tr-dec-opt" data-grp="org" data-val="outra">Outra organização</button>
+    </div>
+  </div>
+  <div class="tr-dec-result" id="tr-dec-result">
+    <p style="color:var(--muted);font-size:.9rem">Selecione uma opção em cada grupo.</p>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Exemplo de implementação: serviço de pedidos</h3>
+
+  <div class="tr-acc">
+    <button class="tr-acc-head" aria-expanded="false">pedido-service.ts (versão com controles) <span>▶</span></button>
+    <div class="tr-acc-body">
+      <p class="tr-hint">Exemplo independente para demonstração de testes. Adaptação didática.</p>
+      <pre class="tr-pre"><code>// pedido-service.ts
+import type { Pedido, Usuario, Repositorio } from "./tipos";
+
+export class ForbiddenError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ForbiddenError";
+  }
+}
+
+export class PedidoService {
+  constructor(private readonly repositorio: Repositorio) {}
+
+  async aprovarPedido(
+    pedidoId: number,
+    currentUser: Usuario
+  ): Promise&lt;void&gt; {
+    if (currentUser.role !== "MANAGER") {
+      throw new ForbiddenError("Apenas MANAGERs podem aprovar pedidos");
+    }
+
+    const pedido = await this.repositorio.buscarPorId(pedidoId);
+
+    if (!pedido) {
+      throw new Error("Pedido não encontrado");
+    }
+
+    if (pedido.organizationId !== currentUser.organizationId) {
+      throw new ForbiddenError(
+        "Acesso negado: pedido pertence a outra organização"
+      );
+    }
+
+    await this.repositorio.atualizarStatus(pedidoId, "APPROVED");
+  }
+}</code></pre>
+    </div>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Mocks e verificação de interações</h3>
+
+  <div class="tr-def">
+    <p class="tr-def-label">Test double e mock</p>
+    <p>Um test double é uma substituição controlada de uma dependência durante os testes. Um mock é um tipo de test double que, além de substituir a dependência, permite verificar se determinadas interações ocorreram: quais métodos foram chamados, com quais argumentos e quantas vezes.</p>
+  </div>
+
+  <pre class="tr-pre"><code>// Criar mock com vi.fn()
+const atualizarStatus = vi.fn(async () =&gt; {});
+
+// Verificar que foi chamado com argumentos específicos
+expect(atualizarStatus).toHaveBeenCalledWith(10, "APPROVED");
+
+// Verificar que não foi chamado (efeito colateral ausente)
+expect(atualizarStatus).not.toHaveBeenCalled();</code></pre>
+
+  <div class="tr-nota">
+    <strong>Limitação dos mocks</strong>
+    <p>A ausência de chamada ao mock demonstra que o serviço não solicitou a atualização naquela execução. Não demonstra diretamente o estado do banco de dados, pois o mock não persiste dados. Testes que dependem da persistência real requerem outros mecanismos.</p>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Testes para o serviço de pedidos</h3>
+
+  <div class="tr-acc">
+    <button class="tr-acc-head" aria-expanded="false">pedido-service.test.ts <span>▶</span></button>
+    <div class="tr-acc-body">
+      <p class="tr-hint">Exemplo didático. Verificar compatibilidade com a versão do Vitest instalada no projeto.</p>
+      <pre class="tr-pre"><code>// pedido-service.test.ts
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { PedidoService, ForbiddenError } from "./pedido-service";
+
+describe("PedidoService.aprovarPedido", () =&gt; {
+  let repositorio: { buscarPorId: ReturnType&lt;typeof vi.fn&gt;; atualizarStatus: ReturnType&lt;typeof vi.fn&gt; };
+  let service: PedidoService;
+
+  beforeEach(() =&gt; {
+    repositorio = {
+      buscarPorId: vi.fn(),
+      atualizarStatus: vi.fn(async () =&gt; {})
+    };
+    service = new PedidoService(repositorio as any);
+  });
+
+  // T-AUTH-01: Positivo
+  it("permite que MANAGER aprove pedido da própria organização", async () =&gt; {
+    // Arrange
+    repositorio.buscarPorId.mockResolvedValue({
+      id: 10,
+      organizationId: "org-A"
+    });
+    const currentUser = { role: "MANAGER", organizationId: "org-A" };
+
+    // Act
+    await service.aprovarPedido(10, currentUser);
+
+    // Assert
+    expect(repositorio.atualizarStatus).toHaveBeenCalledWith(10, "APPROVED");
+    expect(repositorio.atualizarStatus).toHaveBeenCalledTimes(1);
+  });
+
+  // T-AUTH-02: Negativo (organização diferente)
+  it("rejeita MANAGER tentando aprovar pedido de outra organização", async () =&gt; {
+    // Arrange
+    repositorio.buscarPorId.mockResolvedValue({
+      id: 10,
+      organizationId: "org-B"
+    });
+    const currentUser = { role: "MANAGER", organizationId: "org-A" };
+
+    // Act
+    const operacao = service.aprovarPedido(10, currentUser);
+
+    // Assert
+    await expect(operacao).rejects.toThrow(ForbiddenError);
+    expect(repositorio.atualizarStatus).not.toHaveBeenCalled();
+  });
+
+  // T-AUTH-03: Negativo (papel insuficiente)
+  it("rejeita MEMBER tentando aprovar pedido da mesma organização", async () =&gt; {
+    // Arrange
+    repositorio.buscarPorId.mockResolvedValue({
+      id: 10,
+      organizationId: "org-A"
+    });
+    const currentUser = { role: "MEMBER", organizationId: "org-A" };
+
+    // Act
+    const operacao = service.aprovarPedido(10, currentUser);
+
+    // Assert
+    await expect(operacao).rejects.toThrow(ForbiddenError);
+    expect(repositorio.atualizarStatus).not.toHaveBeenCalled();
+  });
+
+  // T-AUTH-04: Negativo (papel insuficiente e organização diferente)
+  it("rejeita MEMBER de outra organização", async () =&gt; {
+    repositorio.buscarPorId.mockResolvedValue({
+      id: 10,
+      organizationId: "org-B"
+    });
+    const currentUser = { role: "MEMBER", organizationId: "org-A" };
+
+    const operacao = service.aprovarPedido(10, currentUser);
+    await expect(operacao).rejects.toThrow(ForbiddenError);
+    expect(repositorio.atualizarStatus).not.toHaveBeenCalled();
+  });
+
+  // T-AUTH-05: Complementar (pedido inexistente)
+  it("lança erro quando o pedido não é encontrado", async () =&gt; {
+    repositorio.buscarPorId.mockResolvedValue(null);
+    const currentUser = { role: "MANAGER", organizationId: "org-A" };
+
+    await expect(
+      service.aprovarPedido(99, currentUser)
+    ).rejects.toThrow("Pedido não encontrado");
+  });
+});</code></pre>
+    </div>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Explorador semântico dos testes</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.75rem">Selecione um elemento para ver sua definição, finalidade e limitações no contexto dos testes.</p>
+
+  <div class="tr-sem-btns" id="tr-sem-btns">
+    <button class="tr-sem-btn" data-el="vifn">vi.fn()</button>
+    <button class="tr-sem-btn" data-el="describe">describe</button>
+    <button class="tr-sem-btn" data-el="it">it</button>
+    <button class="tr-sem-btn" data-el="expect">expect</button>
+    <button class="tr-sem-btn" data-el="rejects">rejects</button>
+    <button class="tr-sem-btn" data-el="toThrow">toThrow</button>
+    <button class="tr-sem-btn" data-el="calledWith">toHaveBeenCalledWith</button>
+    <button class="tr-sem-btn" data-el="notCalled">not.toHaveBeenCalled</button>
+    <button class="tr-sem-btn" data-el="calledTimes">toHaveBeenCalledTimes</button>
+    <button class="tr-sem-btn" data-el="aaa">Arrange / Act / Assert</button>
+  </div>
+  <div id="tr-sem-panel" class="tr-sem-panel" aria-live="polite"></div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Testes para o serviço de exportação</h3>
+
+  <div class="tr-acc">
+    <button class="tr-acc-head" aria-expanded="false">relatorio-service.ts e testes <span>▶</span></button>
+    <div class="tr-acc-body">
+      <p class="tr-hint">Exemplo didático com allowlist + execFile. Adaptação independente do laboratório.</p>
+      <pre class="tr-pre"><code>// relatorio-service.ts
+import { execFile } from "node:child_process";
+
+const FORMATOS_PERMITIDOS = ["pdf", "csv"] as const;
+type Formato = typeof FORMATOS_PERMITIDOS[number];
+
+export function exportarRelatorio(formato: string): void {
+  const normalizado = formato.trim().toLowerCase();
+  if (!FORMATOS_PERMITIDOS.includes(normalizado as Formato)) {
+    throw new Error(`Formato não permitido: ${normalizado}`);
+  }
+  execFile("report-tool", ["--format", normalizado]);
+}</code></pre>
+      <pre class="tr-pre"><code>// relatorio-service.test.ts
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
+vi.mock("node:child_process", () =&gt; ({
+  execFile: vi.fn()
+}));
+
+import { exportarRelatorio } from "./relatorio-service";
+import { execFile } from "node:child_process";
+
+describe("exportarRelatorio", () =&gt; {
+  beforeEach(() =&gt; {
+    vi.clearAllMocks();
+  });
+
+  // Testes positivos: formatos permitidos
+  it.each(["pdf", "csv", "PDF", "CSV", " csv "])(
+    "aceita formato permitido: %s",
+    (fmt) =&gt; {
+      expect(() =&gt; exportarRelatorio(fmt)).not.toThrow();
+      expect(execFile).toHaveBeenCalledWith(
+        "report-tool",
+        ["--format", fmt.trim().toLowerCase()]
+      );
+    }
+  );
+
+  // Testes negativos: formatos não autorizados
+  it.each(["xls", "docx", "", "pdf;rm -rf /", "../etc/passwd"])(
+    "rejeita formato não autorizado: %s",
+    (fmt) =&gt; {
+      expect(() =&gt; exportarRelatorio(fmt)).toThrow("Formato não permitido");
+      expect(execFile).not.toHaveBeenCalled();
+    }
+  );
+});</code></pre>
+    </div>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Comparador de implementações e casos de teste</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.5rem">Selecione uma implementação para ver os resultados esperados em cada caso de teste. Resultados são derivados da lógica da implementação.</p>
+  <p class="tr-hint">Resultados didáticos esperados, não execução real. A porcentagem de aprovação não é uma métrica de segurança.</p>
+
+  <div class="tr-impl-btns" id="tr-impl-btns">
+    <button class="tr-impl-btn" data-impl="A">A: Sem controles</button>
+    <button class="tr-impl-btn" data-impl="B">B: Só papel</button>
+    <button class="tr-impl-btn" data-impl="C">C: Só organização</button>
+    <button class="tr-impl-btn" data-impl="D">D: Papel + organização</button>
+    <button class="tr-impl-btn" data-impl="E">E: Rejeita tudo</button>
+  </div>
+  <div id="tr-impl-result" style="display:none">
+    <table class="tr-impl-tbl">
+      <thead>
+        <tr>
+          <th>Caso</th><th>Descrição</th><th>Esperado</th><th>Resultado</th>
+        </tr>
+      </thead>
+      <tbody id="tr-impl-tbody"></tbody>
+    </table>
+    <p id="tr-impl-nota" style="font-size:.85rem;color:var(--muted);margin-top:.5rem"></p>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Simulador de mutação</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.5rem">Desabilite controles para observar quais testes identificariam a mutação. Estado inicial: implementação com papel e organização verificados.</p>
+  <p class="tr-hint">Resultados didáticos esperados, não execução real.</p>
+
+  <div class="tr-mut-ctrl">
+    <label class="tr-mut-label">
+      <input type="checkbox" id="tr-mut-papel" checked> Verificar papel do usuário
+    </label>
+    <label class="tr-mut-label">
+      <input type="checkbox" id="tr-mut-org" checked> Verificar organização
+    </label>
+    <button class="tr-impl-btn" id="tr-mut-restore" style="margin:0">Restaurar controles</button>
+  </div>
+  <div id="tr-mut-result">
+    <table class="tr-impl-tbl">
+      <thead>
+        <tr><th>Caso</th><th>Esperado (correto)</th><th>Com mutação</th><th>Teste identifica?</th></tr>
+      </thead>
+      <tbody id="tr-mut-tbody"></tbody>
+    </table>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">SAST versus testes da aplicação</h3>
+
+  <table class="tr-tbl">
+    <thead><tr><th>Dimensão</th><th>Teste da regra (SAST)</th><th>Teste da aplicação</th></tr></thead>
+    <tbody>
+      <tr><td>O que verifica</td><td>Se a regra identifica a construção investigada</td><td>Se a aplicação se comporta conforme a propriedade</td></tr>
+      <tr><td>Escopo</td><td>O padrão de código reconhecido pela regra</td><td>O comportamento observável da operação</td></tr>
+      <tr><td>Exemplo</td><td><code># ruleid: uso-de-exec</code> antes do trecho esperado</td><td><code>expect(operacao).rejects.toThrow(ForbiddenError)</code></td></tr>
+      <tr><td>Limitação</td><td>Não verifica se o comportamento é seguro, apenas se a regra detecta o padrão</td><td>Não verifica se outros caminhos no código apresentam condições semelhantes</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tr-acc">
+    <button class="tr-acc-head" aria-expanded="false">Integração de testes ao pipeline <span>▶</span></button>
+    <div class="tr-acc-body">
+      <p>Testes automatizados podem ser integrados ao pipeline de CI como um job ou step. Pré-requisitos: ambiente com as dependências instaladas, banco de dados ou mocks disponíveis conforme a estratégia adotada.</p>
+      <pre class="tr-pre"><code>- name: Executar testes
+  run: npm test</code></pre>
+      <p>O exit code do comando determina se o step é bem-sucedido. Configurações adicionais podem ser necessárias conforme o ambiente de execução.</p>
+    </div>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Copiar exemplos</h3>
+  <p class="tr-hint">Os botões copiam o código completo de cada arquivo para a área de transferência.</p>
+
+  <div class="tr-copy-row">
+    <button class="tr-copy-btn" data-file="pedido-service">pedido-service.ts</button>
+    <button class="tr-copy-btn" data-file="pedido-test">pedido-service.test.ts</button>
+    <button class="tr-copy-btn" data-file="relatorio-service">relatorio-service.ts</button>
+    <button class="tr-copy-btn" data-file="relatorio-test">relatorio-service.test.ts</button>
+  </div>
+
+  <hr class="tr-sep">
+
+  <h3 class="tr-h3">Questões de reflexão</h3>
+
+  <div class="tr-quiz" id="tr-q1">
+    <p class="tr-quiz-p">1. Um teste negativo verifica que a aplicação rejeita um formato não autorizado. O Vitest exibe "passed". O que isso indica?</p>
+    <div class="tr-quiz-opts">
+      <button class="tr-opt" data-qid="1" data-opt="A" data-correct="true">A. A aplicação rejeitou a operação como esperado.</button>
+      <button class="tr-opt" data-qid="1" data-opt="B" data-correct="false">B. O teste falhou porque era negativo.</button>
+      <button class="tr-opt" data-qid="1" data-opt="C" data-correct="false">C. O resultado é inconclusivo porque testes negativos não podem passar.</button>
+    </div>
+    <div class="tr-quiz-fb" id="tr-q1-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="tr-quiz" id="tr-q2">
+    <p class="tr-quiz-p">2. Uma suite de 100 testes aprovados, todos utilizando mocks, demonstra que a aplicação está segura em produção?</p>
+    <div class="tr-quiz-opts">
+      <button class="tr-opt" data-qid="2" data-opt="A" data-correct="false">A. Sim, 100 testes aprovados garantem segurança.</button>
+      <button class="tr-opt" data-qid="2" data-opt="B" data-correct="false">B. Sim, desde que os mocks sejam bem configurados.</button>
+      <button class="tr-opt" data-qid="2" data-opt="C" data-correct="true">C. Não: os testes demonstram as propriedades verificadas sob as condições dos mocks, dentro do escopo coberto.</button>
+    </div>
+    <div class="tr-quiz-fb" id="tr-q2-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="tr-quiz" id="tr-q3">
+    <p class="tr-quiz-p">3. Uma equipe substituiu <code>exec()</code> por outra função que também aceita entrada externa sem restrições. Os testes de regressão identificaram isso?</p>
+    <div class="tr-quiz-opts">
+      <button class="tr-opt" data-qid="3" data-opt="A" data-correct="false">A. Sim, os testes automaticamente cobrem toda alteração de comportamento.</button>
+      <button class="tr-opt" data-qid="3" data-opt="B" data-correct="true">B. Depende: apenas se os testes verificam a propriedade de segurança, não apenas a construção específica substituída.</button>
+      <button class="tr-opt" data-qid="3" data-opt="C" data-correct="false">C. Não: testes de regressão nunca identificam novos problemas.</button>
+    </div>
+    <div class="tr-quiz-fb" id="tr-q3-fb" style="display:none" role="alert"></div>
+  </div>
+</div>
+
+<script>(function() {
+  var aaaData = {
+    arrange: {
+      title: 'Arrange: preparar as condições',
+      desc: 'Configura o estado necessário antes da execução: cria objetos, inicializa mocks, define dados de entrada e pré-condições.',
+      limitacao: 'O Arrange define as premissas do teste. Se as pré-condições não corresponderem ao ambiente real, os resultados são válidos apenas para as condições simuladas.'
+    },
+    act: {
+      title: 'Act: executar a operação',
+      desc: 'Chama o código que está sendo testado com as entradas e contexto preparados no Arrange. Deve ser a ação mínima necessária.',
+      limitacao: 'O Act deve corresponder a uma única operação. Múltiplas operações em sequência podem tornar o teste ambíguo.'
+    },
+    assert: {
+      title: 'Assert: verificar as expectativas',
+      desc: 'Confirma que o resultado observado corresponde ao esperado. Pode incluir o resultado retornado, erros lançados, chamadas ao mock e estado após a operação.',
+      limitacao: 'Assert verifica as condições especificadas. Não verifica automaticamente condições não expressas nas asserções.'
+    }
+  };
+  var aaaBtns = document.querySelectorAll('#testes-regressao .tr-aaa-btn');
+  var aaaPanel = document.getElementById('tr-aaa-panel');
+  var spans = { arrange: document.getElementById('tr-span-arrange'), act: document.getElementById('tr-span-act'), assert: document.getElementById('tr-span-assert') };
+
+  aaaBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var fase = this.getAttribute('data-fase');
+      aaaBtns.forEach(function(b) { b.classList.remove('ativa'); });
+      this.classList.add('ativa');
+      Object.values(spans).forEach(function(s) { if(s) s.style.background=''; });
+      if (spans[fase]) spans[fase].style.background = 'rgba(249,115,22,.18)';
+      var d = aaaData[fase];
+      aaaPanel.className = 'tr-aaa-panel vis';
+      aaaPanel.innerHTML = '<strong>' + d.title + '</strong><p style="font-size:.9rem;color:var(--ink-2);margin:.5rem 0">' + d.desc + '</p><p style="font-size:.85rem;color:var(--muted)"><strong>Limitação:</strong> ' + d.limitacao + '</p>';
+    });
+  });
+
+  var decState = { role: null, org: null };
+  var decBtns = document.querySelectorAll('#testes-regressao .tr-dec-opt');
+  var decResult = document.getElementById('tr-dec-result');
+
+  function decisionExpected(role, org) {
+    if (role === 'MANAGER' && org === 'mesma') return { result: 'APROVADO', cond: ['Papel MANAGER', 'Mesma organização'], viol: [] };
+    if (role === 'MANAGER' && org === 'outra') return { result: 'REJEITADO', cond: [], viol: ['Organização diferente'] };
+    if (role === 'MEMBER' && org === 'mesma') return { result: 'REJEITADO', cond: [], viol: ['Papel insuficiente (MEMBER)'] };
+    return { result: 'REJEITADO', cond: [], viol: ['Papel insuficiente (MEMBER)', 'Organização diferente'] };
+  }
+
+  function renderDec() {
+    if (!decState.role || !decState.org) {
+      decResult.innerHTML = '<p style="color:var(--muted);font-size:.9rem">Selecione uma opção em cada grupo.</p>';
+      return;
+    }
+    var r = decisionExpected(decState.role, decState.org);
+    var ok = r.result === 'APROVADO';
+    var html = '<p style="font-size:.9rem;margin:0"><span class="' + (ok?'ok':'nok') + '">' + r.result + '</span></p>';
+    if (r.cond.length) html += '<p style="font-size:.85rem;color:var(--ink-2);margin:.4rem 0">Condições satisfeitas: ' + r.cond.join(', ') + '</p>';
+    if (r.viol.length) html += '<p style="font-size:.85rem;color:#dc2626;margin:.4rem 0">Condições violadas: ' + r.viol.join(', ') + '</p>';
+    decResult.innerHTML = html;
+  }
+
+  decBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var grp = this.getAttribute('data-grp');
+      var val = this.getAttribute('data-val');
+      document.querySelectorAll('[data-grp="' + grp + '"]').forEach(function(b) { b.classList.remove('sel'); });
+      this.classList.add('sel');
+      decState[grp] = val;
+      renderDec();
+    });
+  });
+
+  var semData = {
+    vifn: { title: 'vi.fn()', desc: 'Cria uma função simulada (mock function). Registra chamadas, argumentos e retornos. Pode ser configurada para retornar valores ou lançar erros.', limitacao: 'Não possui lógica real. Verificar que os mocks estão configurados com os retornos adequados para cada cenário de teste.' },
+    describe: { title: 'describe', desc: 'Agrupa casos de teste relacionados. Facilita a leitura e organização das suites. Pode ser aninhado.', limitacao: 'Apenas organizacional. Não afeta o comportamento dos testes.' },
+    it: { title: 'it / test', desc: 'Define um caso de teste individual. Recebe descrição e função de execução. Deve ser independente dos demais casos.', limitacao: 'Cada caso deve ser independente. Dependências entre cases podem mascarar falhas.' },
+    expect: { title: 'expect', desc: 'Recebe o valor a ser verificado e permite encadear matchers como toThrow, toHaveBeenCalledWith etc.', limitacao: 'Verifica apenas as condições expressas nas asserções. Condições não verificadas podem estar incorretas sem causar falha.' },
+    rejects: { title: '.rejects', desc: 'Modifica o comportamento do matcher para aguardar uma Promise rejeitada. Necessário para verificar erros assíncronos.', limitacao: 'Não diferencia o tipo do erro automaticamente. Combinar com toThrow(ClassName) para verificar o tipo específico.' },
+    toThrow: { title: 'toThrow', desc: 'Verifica que a operação lançou um erro. Pode receber uma classe de erro, uma mensagem ou uma expressão regular.', limitacao: 'Verificar o tipo específico do erro quando a distinção é relevante para a política de segurança.' },
+    calledWith: { title: 'toHaveBeenCalledWith', desc: 'Verifica que o mock foi chamado com os argumentos exatos especificados. Useful para confirmar que a operação solicitada foi a correta.', limitacao: 'Verifica os argumentos, não os efeitos no sistema real. O mock não persiste dados.' },
+    notCalled: { title: 'not.toHaveBeenCalled', desc: 'Verifica que o mock não foi chamado em nenhum momento durante a execução. Útil para confirmar ausência de efeitos colaterais.', limitacao: 'Demonstra que o serviço não solicitou a operação. Não demonstra o estado do banco de dados ou de outros sistemas externos.' },
+    calledTimes: { title: 'toHaveBeenCalledTimes', desc: 'Verifica o número exato de vezes que o mock foi chamado. Permite confirmar que operações não foram duplicadas.', limitacao: 'Verificar também os argumentos de cada chamada quando a ordem ou o conteúdo são relevantes.' },
+    aaa: { title: 'Arrange / Act / Assert', desc: 'Padrão de organização de testes em três fases: preparação das condições, execução da operação e verificação dos resultados. Melhora a legibilidade e facilita a identificação do que está sendo testado.', limitacao: 'Algumas situações podem não seguir exatamente o padrão (configuração de múltiplos mocks, múltiplas asserções). O padrão é uma orientação, não uma regra rígida.' }
+  };
+
+  document.querySelectorAll('#tr-sem-btns .tr-sem-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var key = this.getAttribute('data-el');
+      document.querySelectorAll('#tr-sem-btns .tr-sem-btn').forEach(function(b) { b.classList.remove('ativa'); });
+      this.classList.add('ativa');
+      var d = semData[key];
+      var panel = document.getElementById('tr-sem-panel');
+      panel.className = 'tr-sem-panel vis';
+      panel.innerHTML = '<strong>' + d.title + '</strong><p style="font-size:.9rem;color:var(--ink-2);margin:.5rem 0">' + d.desc + '</p><p style="font-size:.85rem;color:var(--muted)"><strong>Limitação:</strong> ' + d.limitacao + '</p>';
+    });
+  });
+
+  var cases = [
+    { id: 'T-AUTH-01', desc: 'MANAGER, mesma org', esperado: 'APROVADO', aAprova: true,  bAprova: true,  cAprova: true,  dAprova: true,  eAprova: false },
+    { id: 'T-AUTH-02', desc: 'MANAGER, outra org', esperado: 'REJEITADO', aAprova: false, bAprova: false, cAprova: false, dAprova: false, eAprova: false },
+    { id: 'T-AUTH-03', desc: 'MEMBER, mesma org',  esperado: 'REJEITADO', aAprova: false, bAprova: false, cAprova: false, dAprova: false, eAprova: false },
+    { id: 'T-AUTH-04', desc: 'MEMBER, outra org',  esperado: 'REJEITADO', aAprova: false, bAprova: false, cAprova: false, dAprova: false, eAprova: false },
+    { id: 'T-AUTH-05', desc: 'Pedido inexistente', esperado: 'ERRO',      aAprova: false, bAprova: false, cAprova: false, dAprova: false, eAprova: false }
+  ];
+
+  var implResultados = {
+    A: { label: 'A: Sem controles', key: 'aAprova', desc: 'Aprova todas as operações sem verificar papel ou organização.' },
+    B: { label: 'B: Só papel', key: 'bAprova', desc: 'Verifica papel (MANAGER), mas não a organização.' },
+    C: { label: 'C: Só organização', key: 'cAprova', desc: 'Verifica organização, mas não o papel.' },
+    D: { label: 'D: Papel + organização', key: 'dAprova', desc: 'Implementação completa dos controles.' },
+    E: { label: 'E: Rejeita tudo', key: 'eAprova', desc: 'Rejeita todas as operações, incluindo as legítimas.' }
+  };
+
+  var implSimulados = {
+    A: function(c) { return c.id==='T-AUTH-05' ? 'ERRO' : 'APROVADO'; },
+    B: function(c) { if(c.id==='T-AUTH-05') return 'ERRO'; return (c.desc.includes('MANAGER')) ? 'APROVADO' : 'REJEITADO'; },
+    C: function(c) { if(c.id==='T-AUTH-05') return 'ERRO'; return (c.desc.includes('mesma org')) ? 'APROVADO' : 'REJEITADO'; },
+    D: function(c) { return c.esperado; },
+    E: function(c) { return c.id==='T-AUTH-05' ? 'ERRO' : 'REJEITADO'; }
+  };
+
+  document.querySelectorAll('#tr-impl-btns .tr-impl-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var impl = this.getAttribute('data-impl');
+      document.querySelectorAll('#tr-impl-btns .tr-impl-btn').forEach(function(b) { b.classList.remove('ativa'); });
+      this.classList.add('ativa');
+      var tbody = document.getElementById('tr-impl-tbody');
+      var rows = '';
+      var pass = 0;
+      cases.forEach(function(c) {
+        var sim = implSimulados[impl](c);
+        var ok = sim === c.esperado;
+        if (ok) pass++;
+        rows += '<tr><td>' + c.id + '</td><td>' + c.desc + '</td><td>' + c.esperado + '</td><td class="' + (ok?'pass':'fail') + '">' + (ok?'Passa':'Falha') + '</td></tr>';
+      });
+      tbody.innerHTML = rows;
+      var info = implResultados[impl];
+      document.getElementById('tr-impl-nota').textContent = info.desc + ' ' + pass + ' de ' + cases.length + ' casos com resultado esperado. Porcentagem de aprovação não é métrica de segurança.';
+      document.getElementById('tr-impl-result').style.display = '';
+    });
+  });
+
+  function renderMut() {
+    var papel = document.getElementById('tr-mut-papel').checked;
+    var org = document.getElementById('tr-mut-org').checked;
+    var tbody = document.getElementById('tr-mut-tbody');
+    var rows = '';
+    cases.forEach(function(c) {
+      var esperado = c.esperado;
+      var mutado;
+      if (!papel && !org) {
+        mutado = c.id==='T-AUTH-05' ? 'ERRO' : 'APROVADO';
+      } else if (!papel) {
+        if(c.id==='T-AUTH-05') mutado='ERRO';
+        else mutado = c.desc.includes('mesma org') ? 'APROVADO' : 'REJEITADO';
+      } else if (!org) {
+        if(c.id==='T-AUTH-05') mutado='ERRO';
+        else mutado = c.desc.includes('MANAGER') ? 'APROVADO' : 'REJEITADO';
+      } else {
+        mutado = esperado;
+      }
+      var identifica = mutado !== esperado ? '<span class="pass">Sim</span>' : '<span style="color:var(--muted)">Não</span>';
+      rows += '<tr><td>' + c.id + '</td><td>' + esperado + '</td><td class="' + (mutado===esperado?'':'fail') + '">' + mutado + '</td><td>' + identifica + '</td></tr>';
+    });
+    tbody.innerHTML = rows;
+  }
+
+  document.getElementById('tr-mut-papel').addEventListener('change', renderMut);
+  document.getElementById('tr-mut-org').addEventListener('change', renderMut);
+  document.getElementById('tr-mut-restore').addEventListener('click', function() {
+    document.getElementById('tr-mut-papel').checked = true;
+    document.getElementById('tr-mut-org').checked = true;
+    renderMut();
+  });
+  renderMut();
+
+  var fileContents = {
+    'pedido-service': '// pedido-service.ts\nimport type { Pedido, Usuario, Repositorio } from "./tipos";\n\nexport class ForbiddenError extends Error {\n  constructor(message: string) {\n    super(message);\n    this.name = "ForbiddenError";\n  }\n}\n\nexport class PedidoService {\n  constructor(private readonly repositorio: Repositorio) {}\n\n  async aprovarPedido(\n    pedidoId: number,\n    currentUser: Usuario\n  ): Promise<void> {\n    if (currentUser.role !== "MANAGER") {\n      throw new ForbiddenError("Apenas MANAGERs podem aprovar pedidos");\n    }\n\n    const pedido = await this.repositorio.buscarPorId(pedidoId);\n\n    if (!pedido) {\n      throw new Error("Pedido não encontrado");\n    }\n\n    if (pedido.organizationId !== currentUser.organizationId) {\n      throw new ForbiddenError(\n        "Acesso negado: pedido pertence a outra organização"\n      );\n    }\n\n    await this.repositorio.atualizarStatus(pedidoId, "APPROVED");\n  }\n}',
+    'pedido-test': '// pedido-service.test.ts\nimport { describe, it, expect, vi, beforeEach } from "vitest";\nimport { PedidoService, ForbiddenError } from "./pedido-service";\n\ndescribe("PedidoService.aprovarPedido", () => {\n  let repositorio: { buscarPorId: ReturnType<typeof vi.fn>; atualizarStatus: ReturnType<typeof vi.fn> };\n  let service: PedidoService;\n\n  beforeEach(() => {\n    repositorio = {\n      buscarPorId: vi.fn(),\n      atualizarStatus: vi.fn(async () => {})\n    };\n    service = new PedidoService(repositorio as any);\n  });\n\n  it("permite que MANAGER aprove pedido da própria organização", async () => {\n    repositorio.buscarPorId.mockResolvedValue({ id: 10, organizationId: "org-A" });\n    const currentUser = { role: "MANAGER", organizationId: "org-A" };\n    await service.aprovarPedido(10, currentUser);\n    expect(repositorio.atualizarStatus).toHaveBeenCalledWith(10, "APPROVED");\n    expect(repositorio.atualizarStatus).toHaveBeenCalledTimes(1);\n  });\n\n  it("rejeita MANAGER tentando aprovar pedido de outra organização", async () => {\n    repositorio.buscarPorId.mockResolvedValue({ id: 10, organizationId: "org-B" });\n    const currentUser = { role: "MANAGER", organizationId: "org-A" };\n    await expect(service.aprovarPedido(10, currentUser)).rejects.toThrow(ForbiddenError);\n    expect(repositorio.atualizarStatus).not.toHaveBeenCalled();\n  });\n\n  it("rejeita MEMBER tentando aprovar pedido da mesma organização", async () => {\n    repositorio.buscarPorId.mockResolvedValue({ id: 10, organizationId: "org-A" });\n    const currentUser = { role: "MEMBER", organizationId: "org-A" };\n    await expect(service.aprovarPedido(10, currentUser)).rejects.toThrow(ForbiddenError);\n    expect(repositorio.atualizarStatus).not.toHaveBeenCalled();\n  });\n\n  it("rejeita MEMBER de outra organização", async () => {\n    repositorio.buscarPorId.mockResolvedValue({ id: 10, organizationId: "org-B" });\n    const currentUser = { role: "MEMBER", organizationId: "org-A" };\n    await expect(service.aprovarPedido(10, currentUser)).rejects.toThrow(ForbiddenError);\n    expect(repositorio.atualizarStatus).not.toHaveBeenCalled();\n  });\n\n  it("lança erro quando o pedido não é encontrado", async () => {\n    repositorio.buscarPorId.mockResolvedValue(null);\n    const currentUser = { role: "MANAGER", organizationId: "org-A" };\n    await expect(service.aprovarPedido(99, currentUser)).rejects.toThrow("Pedido não encontrado");\n  });\n});',
+    'relatorio-service': '// relatorio-service.ts\nimport { execFile } from "node:child_process";\n\nconst FORMATOS_PERMITIDOS = ["pdf", "csv"] as const;\ntype Formato = typeof FORMATOS_PERMITIDOS[number];\n\nexport function exportarRelatorio(formato: string): void {\n  const normalizado = formato.trim().toLowerCase();\n  if (!FORMATOS_PERMITIDOS.includes(normalizado as Formato)) {\n    throw new Error(`Formato não permitido: ${normalizado}`);\n  }\n  execFile("report-tool", ["--format", normalizado]);\n}',
+    'relatorio-test': '// relatorio-service.test.ts\nimport { describe, it, expect, vi, beforeEach } from "vitest";\n\nvi.mock("node:child_process", () => ({\n  execFile: vi.fn()\n}));\n\nimport { exportarRelatorio } from "./relatorio-service";\nimport { execFile } from "node:child_process";\n\ndescribe("exportarRelatorio", () => {\n  beforeEach(() => {\n    vi.clearAllMocks();\n  });\n\n  it.each(["pdf", "csv", "PDF", "CSV", " csv "])(\n    "aceita formato permitido: %s",\n    (fmt) => {\n      expect(() => exportarRelatorio(fmt)).not.toThrow();\n      expect(execFile).toHaveBeenCalledWith(\n        "report-tool",\n        ["--format", fmt.trim().toLowerCase()]\n      );\n    }\n  );\n\n  it.each(["xls", "docx", "", "pdf;rm -rf /", "../etc/passwd"])(\n    "rejeita formato não autorizado: %s",\n    (fmt) => {\n      expect(() => exportarRelatorio(fmt)).toThrow("Formato não permitido");\n      expect(execFile).not.toHaveBeenCalled();\n    }\n  );\n});'
+  };
+
+  document.querySelectorAll('#testes-regressao .tr-copy-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var key = this.getAttribute('data-file');
+      var content = fileContents[key] || '';
+      var self = this;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(content).then(function() {
+          self.classList.add('ok');
+          self.textContent = 'Copiado!';
+          setTimeout(function() { self.classList.remove('ok'); self.textContent = self.getAttribute('data-file').replace('-service','').replace('-test','') + '.ts'; }, 2000);
+        }).catch(function() { fallbackCopy(content, self); });
+      } else { fallbackCopy(content, self); }
+    });
+  });
+
+  function fallbackCopy(text, btn) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); btn.classList.add('ok'); btn.textContent = 'Copiado!'; setTimeout(function(){ btn.classList.remove('ok'); }, 2000); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+
+  var trFeedbacks = {
+    1: { A: 'Correto. Um teste negativo verifica que a aplicação se comporta adequadamente diante de uma condição inválida. O "passed" indica que a asserção foi atendida: a operação rejeitou a entrada como esperado.', B: 'O adjetivo "negativo" descreve a condição investigada, não o resultado esperado no framework. Um teste negativo bem formulado deve passar quando a aplicação se comporta corretamente.', C: 'Testes negativos podem e devem passar. Um teste negativo que passa confirma que a aplicação rejeita adequadamente a condição inválida.' },
+    2: { A: 'A quantidade de testes aprovados não garante segurança. Os testes demonstram as propriedades verificadas sob as condições especificadas. Condições não cobertas pelos testes permanecem não verificadas.', B: 'Mocks bem configurados ajudam, mas os testes ainda verificam apenas as condições especificadas. O comportamento com dependências reais pode ser diferente.', C: 'Correto. Os testes demonstram o que foi verificado sob as condições dos mocks, dentro do escopo coberto. Não extrapolam para condições não investigadas.' },
+    3: { A: 'Testes de regressão verificam propriedades, não construções específicas. Se o teste estava vinculado à chamada exec() e não à propriedade de segurança, pode não identificar a nova implementação insegura.', B: 'Correto. Se os testes verificam a propriedade (entrada externa não pode determinar arbitrariamente a operação), podem identificar que a nova função também viola essa propriedade. Se verificam apenas a presença de exec(), podem não identificar.', C: 'Testes de regressão verificam se propriedades existentes continuam atendidas. Podem identificar novos problemas quando esses problemas afetam as propriedades verificadas.' }
+  };
+
+  document.querySelectorAll('#testes-regressao .tr-opt').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var qid = this.getAttribute('data-qid');
+      var opt = this.getAttribute('data-opt');
+      var correct = this.getAttribute('data-correct') === 'true';
+      var fb = document.getElementById('tr-q' + qid + '-fb');
+      document.querySelectorAll('#tr-q' + qid + ' .tr-opt').forEach(function(b) { b.disabled = true; b.classList.remove('certa','errada'); });
+      this.classList.add(correct ? 'certa' : 'errada');
+      fb.style.display = 'block';
+      fb.style.background = correct ? 'var(--good-soft)' : 'var(--warn-soft)';
+      fb.style.color = correct ? '#14532d' : '#92400e';
+      fb.textContent = trFeedbacks[parseInt(qid)][opt];
+    });
+  });
+
+  document.querySelectorAll('#testes-regressao .tr-acc-head').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var body = this.nextElementSibling;
+      var open = body.classList.toggle('aberto');
+      this.setAttribute('aria-expanded', open);
+      var arrow = this.querySelector('span');
+      if (arrow) arrow.textContent = open ? '▼' : '▶';
+    });
+  });
+})();</script>
+</section>
+
+<section class="cena" data-nome="Oficina de validação" id="interacao-4">
+<style>
+#interacao-4 .i4-eyebrow { font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem; }
+#interacao-4 .i4-titulo { font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;color:var(--ink);margin-bottom:1rem;line-height:1.2; }
+#interacao-4 .i4-lead { font-size:1.05rem;color:var(--ink-2);margin-bottom:2rem; }
+#interacao-4 .i4-sep { border:none;border-top:1px solid var(--line);margin:2.5rem 0; }
+#interacao-4 .i4-h3 { font-size:1.1rem;font-weight:700;color:var(--ink);margin:2rem 0 .75rem; }
+#interacao-4 .i4-nota { background:var(--warn-soft);border-left:4px solid var(--warn);padding:1rem 1.25rem;border-radius:0 .5rem .5rem 0;margin:1rem 0; }
+#interacao-4 .i4-nota p { margin:.25rem 0 0;color:var(--ink-2);font-size:.95rem; }
+#interacao-4 .i4-tbl { width:100%;border-collapse:collapse;font-size:.9rem;margin:1rem 0; }
+#interacao-4 .i4-tbl th { background:var(--sunk);color:var(--ink);font-weight:600;padding:.6rem .75rem;text-align:left;border-bottom:2px solid var(--line); }
+#interacao-4 .i4-tbl td { padding:.6rem .75rem;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;white-space:normal;word-break:break-word; }
+#interacao-4 .i4-tbl tr:last-child td { border-bottom:none; }
+#interacao-4 .i4-cards3 { display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1rem 0; }
+#interacao-4 .i4-card3 { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1rem; }
+#interacao-4 .i4-card3-label { font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem; }
+#interacao-4 .i4-card3 p { margin:0;font-size:.88rem;color:var(--ink-2); }
+#interacao-4 .i4-ciclo { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1.25rem;font-family:monospace;font-size:.88rem;white-space:pre;overflow-x:auto;margin:1rem 0;line-height:1.6; }
+#interacao-4 .i4-scen-nav { display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem; }
+#interacao-4 .i4-scen-dot { width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--line);background:var(--surface);cursor:pointer;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--ink-2);transition:all .2s; }
+#interacao-4 .i4-scen-dot.respondido { background:var(--sunk);border-color:var(--muted); }
+#interacao-4 .i4-scen-dot.atual { background:var(--orange);border-color:var(--orange);color:#fff; }
+#interacao-4 .i4-scen-box { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1.25rem; }
+#interacao-4 .i4-badge { display:inline-block;padding:.15rem .5rem;border-radius:2rem;font-size:.75rem;font-weight:700;margin-bottom:.5rem; }
+#interacao-4 .i4-badge.sec005 { background:#fee2e2;color:#991b1b; }
+#interacao-4 .i4-badge.sec002 { background:#dbeafe;color:#1e40af; }
+#interacao-4 .i4-scen-titulo { font-weight:700;color:var(--ink);margin:.4rem 0 .75rem; }
+#interacao-4 .i4-evid { background:var(--sunk);border-radius:.4rem;padding:.75rem 1rem;margin:.75rem 0;font-size:.88rem;color:var(--ink-2); }
+#interacao-4 .i4-evid ul { margin:.4rem 0 0;padding-left:1.25rem; }
+#interacao-4 .i4-scen-code { background:var(--sunk);border-radius:.4rem;padding:.75rem 1rem;overflow-x:auto;font-size:.8rem;margin:.75rem 0; }
+#interacao-4 .i4-pergunta { font-weight:600;color:var(--ink);margin:.75rem 0 .5rem; }
+#interacao-4 .i4-opts { display:flex;flex-direction:column;gap:.35rem; }
+#interacao-4 .i4-opt { text-align:left;padding:.55rem 1rem;border:1px solid var(--line);border-radius:.4rem;background:var(--paper);cursor:pointer;color:var(--ink-2);font-size:.9rem;transition:all .15s; }
+#interacao-4 .i4-opt:hover:not(:disabled) { border-color:var(--orange); }
+#interacao-4 .i4-opt.certa { background:var(--good-soft);border-color:var(--good);color:#14532d; }
+#interacao-4 .i4-opt.errada { background:#fee2e2;border-color:#fca5a5;color:#991b1b; }
+#interacao-4 .i4-fb { margin-top:.75rem;padding:.75rem 1rem;border-radius:.4rem;font-size:.88rem;display:none; }
+#interacao-4 .i4-ref { margin-top:.75rem;padding:.75rem 1rem;border-radius:.4rem;border:1px solid var(--line);font-size:.85rem;display:none; }
+#interacao-4 .i4-ref strong { color:var(--ink); }
+#interacao-4 .i4-scen-nav-ctrl { display:flex;gap:.5rem;margin-top:1rem; }
+#interacao-4 .i4-nav-btn { padding:.4rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:.4rem;cursor:pointer;color:var(--ink-2);font-size:.85rem;transition:all .15s; }
+#interacao-4 .i4-nav-btn:hover { border-color:var(--orange);color:var(--orange-ink); }
+#interacao-4 .i4-nav-btn:disabled { opacity:.4;cursor:default; }
+#interacao-4 .i4-efeito-btns { display:flex;gap:.5rem;margin-bottom:.75rem; }
+#interacao-4 .i4-efeito-btn { padding:.4rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:2rem;cursor:pointer;font-size:.85rem;color:var(--ink-2);transition:all .2s; }
+#interacao-4 .i4-efeito-btn.ativa { background:var(--orange);border-color:var(--orange);color:#fff; }
+#interacao-4 .i4-efeito-panel { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1rem;min-height:4rem; }
+#interacao-4 .i4-hint { font-size:.78rem;color:var(--muted);font-style:italic;margin-top:.25rem; }
+#interacao-4 .i4-copy-btn { padding:.5rem 1rem;border:1px solid var(--line);background:var(--surface);border-radius:.4rem;cursor:pointer;font-size:.85rem;color:var(--ink-2);transition:all .2s; }
+#interacao-4 .i4-copy-btn:hover { border-color:var(--orange);color:var(--orange-ink); }
+#interacao-4 .i4-copy-btn.ok { background:var(--good-soft);border-color:var(--good);color:#14532d; }
+#interacao-4 .i4-quiz { background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1.25rem;margin:1rem 0; }
+#interacao-4 .i4-quiz-p { font-weight:600;color:var(--ink);margin-bottom:.75rem; }
+#interacao-4 .i4-qopts { display:flex;flex-direction:column;gap:.35rem; }
+#interacao-4 .i4-qopt { text-align:left;padding:.55rem 1rem;border:1px solid var(--line);border-radius:.4rem;background:var(--paper);cursor:pointer;color:var(--ink-2);font-size:.9rem;transition:all .15s; }
+#interacao-4 .i4-qopt:hover:not(:disabled) { border-color:var(--orange); }
+#interacao-4 .i4-qopt.certa { background:var(--good-soft);border-color:var(--good);color:#14532d; }
+#interacao-4 .i4-qopt.errada { background:#fee2e2;border-color:#fca5a5;color:#991b1b; }
+#interacao-4 .i4-qfb { margin-top:.75rem;padding:.75rem 1rem;border-radius:.4rem;font-size:.88rem;display:none; }
+#interacao-4 .i4-acc { margin:.5rem 0;border:1px solid var(--line);border-radius:.4rem;overflow:hidden; }
+#interacao-4 .i4-acc-head { width:100%;text-align:left;padding:.75rem 1rem;background:var(--surface);border:none;cursor:pointer;font-size:.9rem;color:var(--ink);font-weight:600;display:flex;justify-content:space-between;align-items:center; }
+#interacao-4 .i4-acc-body { display:none;padding:1rem;background:var(--paper);font-size:.88rem;color:var(--ink-2); }
+#interacao-4 .i4-acc-body.aberto { display:block; }
+#interacao-4 .i4-reset-btn { padding:.5rem 1.25rem;border:1px solid var(--line);background:var(--surface);border-radius:.4rem;cursor:pointer;font-size:.9rem;color:var(--ink-2);transition:all .2s; }
+#interacao-4 .i4-reset-btn:hover { border-color:var(--orange);color:var(--orange-ink); }
+#interacao-4 .i4-pre { background:var(--sunk);border-radius:.4rem;padding:1rem;overflow-x:auto;font-size:.8rem;margin:.75rem 0;white-space:pre; }
+</style>
+
+<div class="wrap pilha">
+  <p class="i4-eyebrow">APLICAÇÃO ORIENTADA · INTERAÇÃO 1</p>
+  <h2 class="i4-titulo">Oficina de validação: investigando correções completas e incompletas</h2>
+  <p class="i4-lead">Nesta oficina, você investigará oito cenários de tratamento de vulnerabilidades. Para cada cenário, as evidências disponíveis estão descritas. Sua tarefa é determinar se a correção pode ser considerada validada, insuficiente, parcial ou pendente, com base nas informações apresentadas.</p>
+
+  <div class="i4-ciclo">CONFIRMADO
+     ↓
+EM TRATAMENTO
+     ↓
+CORREÇÃO IMPLEMENTADA
+     ↓
+EM VALIDAÇÃO
+     ↓
+  ┌──────────────┬────────────────┐
+INSUFICIENTE  VALIDADA       REGRESSÃO
+  ↓              ↓               ↓
+RETORNAR    ENCERRADO      INVESTIGAR
+  ↑              │               │
+  └──────────────┴───── REABERTURA ←─ (nova evidência)</div>
+
+  <div class="i4-cards3">
+    <div class="i4-card3">
+      <div class="i4-card3-label">Classificação técnica</div>
+      <p>Verdadeiro positivo, falso positivo etc. Estabelecida durante a investigação. Não muda ao encerrar o achado.</p>
+    </div>
+    <div class="i4-card3">
+      <div class="i4-card3-label">Estado do tratamento</div>
+      <p>Registra em qual etapa do ciclo de tratamento o achado se encontra. Atualizado conforme o progresso.</p>
+    </div>
+    <div class="i4-card3">
+      <div class="i4-card3-label">Estado do acompanhamento</div>
+      <p>Aberto, encerrado, reaberto. Uma vulnerabilidade encerrada pode ser reaberta diante de novas evidências.</p>
+    </div>
+  </div>
+
+  <hr class="i4-sep">
+
+  <h3 class="i4-h3">Central de validação</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.75rem">Navegue pelos oito cenários. Selecione uma decisão antes de conferir a referência. Suas respostas são preservadas durante a navegação.</p>
+
+  <div class="i4-scen-nav" id="i4-scen-nav" role="list" aria-label="Cenários"></div>
+  <div class="i4-scen-box" id="i4-scen-box" aria-live="polite"></div>
+  <div class="i4-scen-nav-ctrl">
+    <button class="i4-nav-btn" id="i4-prev">← Anterior</button>
+    <button class="i4-nav-btn" id="i4-next">Próximo →</button>
+  </div>
+
+  <hr class="i4-sep">
+
+  <h3 class="i4-h3">Explorador de efeitos colaterais</h3>
+  <p style="color:var(--ink-2);font-size:.95rem;margin-bottom:.75rem">Selecione uma abordagem para ver como o controle antes ou depois da operação afeta o que os testes conseguem verificar.</p>
+
+  <div class="i4-efeito-btns">
+    <button class="i4-efeito-btn" data-efeito="antes">Controle antes da operação</button>
+    <button class="i4-efeito-btn" data-efeito="depois">Controle depois da operação</button>
+  </div>
+  <div class="i4-efeito-panel" id="i4-efeito-panel">
+    <p style="color:var(--muted);font-size:.9rem">Selecione uma abordagem acima.</p>
+  </div>
+
+  <hr class="i4-sep">
+
+  <h3 class="i4-h3">Matriz de evidências: antes e depois da correção (SEC-002)</h3>
+  <p class="i4-hint">Tabela preenchida com premissas hipotéticas do exercício, não resultados de execução real.</p>
+
+  <table class="i4-tbl">
+    <thead><tr><th>Dimensão</th><th>Antes da correção</th><th>Depois (hipótese)</th><th>Interpretação</th></tr></thead>
+    <tbody>
+      <tr><td>Comportamento proibido verificado</td><td>Sim: MANAGER aprova pedido de outra org</td><td>Sim: rejeição confirmada em teste</td><td>Condição investigada foi testada</td></tr>
+      <tr><td>Comportamento legítimo verificado</td><td>Não verificado explicitamente</td><td>Sim: MANAGER aprova pedido da própria org</td><td>Funcionalidade legítima não foi comprometida</td></tr>
+      <tr><td>Efeito colateral investigado</td><td>Não: ausência de chamada não verificada</td><td>Sim: mock confirma ausência de chamada antes da rejeição</td><td>Distinção entre rejeição e efeito antes da rejeição</td></tr>
+      <tr><td>Análise estática</td><td>Alerta reportado pela consulta de autorização</td><td>Resultado revisado com mesmas condições de escopo</td><td>Comparação sob condições equivalentes</td></tr>
+      <tr><td>Revisão do código</td><td>Controle ausente antes da operação</td><td>Controle presente e verificado antes da operação</td><td>A causa técnica foi abordada nesse caminho</td></tr>
+      <tr><td>Escopo declarado</td><td>Não declarado</td><td>Declarado: serviço de aprovação, mock de repositório</td><td>Limitações conhecidas e identificadas</td></tr>
+      <tr><td>Variantes investigadas</td><td>Não</td><td>Hipotético: outras operações de aprovação revisadas</td><td>Cobertura da investigação ampliada</td></tr>
+      <tr><td>Decisão registrada</td><td>Vulnerabilidade confirmada</td><td>Correção validada no escopo investigado</td><td>Estado atualizado com base nas evidências</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="i4-sep">
+
+  <h3 class="i4-h3">Critérios de encerramento</h3>
+  <p class="i4-hint">Orientação pedagógica. Os critérios aplicáveis dependem do contexto, da política da organização e do escopo definido para a investigação.</p>
+  <ul style="font-size:.9rem;color:var(--ink-2);padding-left:1.25rem;margin:.75rem 0">
+    <li>A propriedade de segurança está claramente definida</li>
+    <li>O comportamento proibido foi investigado e não foi observado</li>
+    <li>O comportamento legítimo foi preservado</li>
+    <li>A causa técnica foi abordada (não apenas a manifestação sintática)</li>
+    <li>Efeitos colaterais relevantes foram verificados</li>
+    <li>A análise automatizada foi executada sob condições equivalentes</li>
+    <li>O escopo da validação está delimitado</li>
+    <li>O que não foi investigado está identificado</li>
+    <li>Variantes relevantes foram consideradas</li>
+    <li>A decisão está registrada com justificativa</li>
+    <li>Mecanismos de acompanhamento foram estabelecidos (testes, regras)</li>
+    <li>Limitações reconhecidas estão documentadas</li>
+    <li>Uma vulnerabilidade validada em uma branch ainda pode não estar presente na versão implantada</li>
+  </ul>
+
+  <hr class="i4-sep">
+
+  <h3 class="i4-h3">Como registrar evidências insuficientes</h3>
+
+  <table class="i4-tbl">
+    <thead><tr><th>Estado</th><th>Significado</th><th>Exemplo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Atendido</strong></td><td>A condição foi verificada e está satisfeita</td><td>Teste negativo confirmou rejeição da operação proibida</td></tr>
+      <tr><td><strong>Não atendido</strong></td><td>A condição foi verificada e não está satisfeita</td><td>O controle de organização não foi aplicado antes da operação</td></tr>
+      <tr><td><strong>Não verificado</strong></td><td>A informação necessária não foi obtida</td><td>O CodeQL não estava disponível neste ciclo de validação</td></tr>
+      <tr><td><strong>Não aplicável</strong></td><td>A condição não se aplica a este cenário</td><td>Verificação de banco de dados real não é possível com mocks</td></tr>
+    </tbody>
+  </table>
+
+  <div class="i4-nota">
+    <strong>CodeQL não disponível</strong>
+    <p>Registrar como "Não verificado" com justificativa. Não interpretar a ausência da análise como ausência de problemas. Identificar como limitação do escopo da validação.</p>
+  </div>
+
+  <hr class="i4-sep">
+
+  <h3 class="i4-h3">Modelo de registro de validação</h3>
+
+  <pre class="i4-pre" id="i4-modelo-pre">## Registro de Validação
+
+**Achado:** [ID]
+**Título:** [título do achado]
+**Classificação original:** [VP, FP, FN, VN]
+**Data da validação:** [data]
+**Responsável:** [identificação]
+
+### Propriedades investigadas
+
+**Propriedade de segurança:**
+[descrição]
+
+**Propriedades funcionais:**
+[descrição]
+
+### Evidências
+
+| Dimensão | Estado | Observação |
+|---|---|---|
+| Comportamento proibido | [Atendido / Não atendido / Não verificado / N/A] | [detalhe] |
+| Comportamento legítimo | [Atendido / Não atendido / Não verificado / N/A] | [detalhe] |
+| Efeito colateral | [Atendido / Não atendido / Não verificado / N/A] | [detalhe] |
+| Análise estática | [Atendido / Não atendido / Não verificado / N/A] | [detalhe] |
+| Revisão do código | [Atendido / Não atendido / Não verificado / N/A] | [detalhe] |
+
+### Decisão
+
+[Correção validada no escopo / Tratamento insuficiente / Validação pendente / Tratamento parcial]
+
+**Justificativa:**
+[fundamentação com referência às evidências]
+
+**Escopo:**
+[o que foi coberto pela validação]
+
+**Limitações:**
+[o que não foi investigado]
+
+**Acompanhamento:**
+[testes de regressão disponíveis, regras aplicadas, próximos passos]</pre>
+
+  <button class="i4-copy-btn" id="i4-copy-modelo">Copiar modelo de validação</button>
+
+  <hr class="i4-sep">
+
+  <h3 class="i4-h3">Questões finais de compreensão</h3>
+
+  <div class="i4-quiz" id="i4-fq1">
+    <p class="i4-quiz-p">1. Um teste negativo no Vitest exibe "passed". O que isso indica sobre o comportamento da aplicação?</p>
+    <div class="i4-qopts">
+      <button class="i4-qopt" data-qid="f1" data-opt="A" data-correct="true">A. A aplicação rejeitou ou lançou o erro esperado pela asserção.</button>
+      <button class="i4-qopt" data-qid="f1" data-opt="B" data-correct="false">B. O teste falhou porque era negativo.</button>
+      <button class="i4-qopt" data-qid="f1" data-opt="C" data-correct="false">C. O resultado é inconclusivo para testes negativos.</button>
+    </div>
+    <div class="i4-qfb" id="i4-fq1-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="i4-quiz" id="i4-fq2">
+    <p class="i4-quiz-p">2. Uma suite de 100 testes aprovados, todos utilizando mocks sem banco de dados real, demonstra que a aplicação está segura em produção?</p>
+    <div class="i4-qopts">
+      <button class="i4-qopt" data-qid="f2" data-opt="A" data-correct="false">A. Sim, cobertura alta garante segurança.</button>
+      <button class="i4-qopt" data-qid="f2" data-opt="B" data-correct="false">B. Sim, mocks bem configurados são suficientes.</button>
+      <button class="i4-qopt" data-qid="f2" data-opt="C" data-correct="true">C. Não: os testes demonstram as propriedades verificadas sob as condições dos mocks, dentro do escopo coberto.</button>
+    </div>
+    <div class="i4-qfb" id="i4-fq2-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="i4-quiz" id="i4-fq3">
+    <p class="i4-quiz-p">3. Uma equipe substituiu <code>exec()</code> por uma função auxiliar que também aceita entrada sem restrições. Os testes de regressão identificaram isso?</p>
+    <div class="i4-qopts">
+      <button class="i4-qopt" data-qid="f3" data-opt="A" data-correct="false">A. Sim, testes de regressão cobrem automaticamente toda alteração de comportamento.</button>
+      <button class="i4-qopt" data-qid="f3" data-opt="B" data-correct="true">B. Depende: apenas se os testes verificam a propriedade de segurança, não apenas a construção específica.</button>
+      <button class="i4-qopt" data-qid="f3" data-opt="C" data-correct="false">C. Não: testes de regressão nunca identificam novos problemas.</button>
+    </div>
+    <div class="i4-qfb" id="i4-fq3-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="i4-quiz" id="i4-fq4">
+    <p class="i4-quiz-p">4. Uma correção rejeita a operação proibida, mas o controle é aplicado depois que a atualização já foi solicitada. O que é necessário investigar?</p>
+    <div class="i4-qopts">
+      <button class="i4-qopt" data-qid="f4" data-opt="A" data-correct="false">A. Nada: a rejeição foi demonstrada.</button>
+      <button class="i4-qopt" data-qid="f4" data-opt="B" data-correct="false">B. Se a mensagem de rejeição está adequada.</button>
+      <button class="i4-qopt" data-qid="f4" data-opt="C" data-correct="true">C. Se a atualização foi revertida ou se o efeito colateral persiste mesmo com a rejeição.</button>
+    </div>
+    <div class="i4-qfb" id="i4-fq4-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="i4-quiz" id="i4-fq5">
+    <p class="i4-quiz-p">5. Qual é a diferença essencial entre um teste de regra Semgrep e um teste da aplicação?</p>
+    <div class="i4-qopts">
+      <button class="i4-qopt" data-qid="f5" data-opt="A" data-correct="true">A. O teste da regra verifica se o padrão é detectado. O teste da aplicação verifica se o comportamento é seguro.</button>
+      <button class="i4-qopt" data-qid="f5" data-opt="B" data-correct="false">B. São equivalentes: ambos verificam a segurança do código.</button>
+      <button class="i4-qopt" data-qid="f5" data-opt="C" data-correct="false">C. Testes de regra são mais completos porque analisam o código estático.</button>
+    </div>
+    <div class="i4-qfb" id="i4-fq5-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <div class="i4-quiz" id="i4-fq6">
+    <p class="i4-quiz-p">6. Uma vulnerabilidade previamente validada como corrigida reaparece após uma nova alteração. Como isso deve ser classificado?</p>
+    <div class="i4-qopts">
+      <button class="i4-qopt" data-qid="f6" data-opt="A" data-correct="false">A. Falso positivo: a ferramenta errou.</button>
+      <button class="i4-qopt" data-qid="f6" data-opt="B" data-correct="true">B. Regressão: uma propriedade anteriormente estabelecida foi comprometida.</button>
+      <button class="i4-qopt" data-qid="f6" data-opt="C" data-correct="false">C. Novo achado: vulnerabilidades não se repetem.</button>
+    </div>
+    <div class="i4-qfb" id="i4-fq6-fb" style="display:none" role="alert"></div>
+  </div>
+
+  <hr class="i4-sep">
+
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+    <p id="i4-progresso" style="color:var(--muted);font-size:.9rem"></p>
+    <button class="i4-reset-btn" id="i4-reset">Refazer oficina</button>
+  </div>
+</div>
+
+<script>(function() {
+  var scenData = [
+    {
+      id: 'SEC-005', badgeClass: 'sec005',
+      titulo: 'Cenário 1: normalização da entrada',
+      descricao: 'Após identificar SEC-005, a equipe adicionou <code>.toLowerCase()</code> ao formato recebido. A ferramenta deixou de reportar o alerta na nova versão.',
+      evidencias: ['Entrada normalizada para letras minúsculas', 'Chamada a exec() mantida com interpolação', 'Alerta Semgrep ausente na nova versão'],
+      pergunta: 'A normalização adicionada trata adequadamente a causa técnica da vulnerabilidade?',
+      opts: ['A. Sim: a normalização remove variações que poderiam causar problemas.', 'B. Não: a entrada externa ainda pode influenciar arbitrariamente o comando executado.', 'C. Sim: letras minúsculas tornam a entrada previsível.'],
+      correto: 'B',
+      feedbacks: {
+        A: 'A normalização reduz variações superficiais, mas não impede que o valor arbitrário seja incorporado ao comando shell. A causa técnica (interpolação sem restrição) permanece.',
+        B: 'Correto. A normalização não impede que a entrada arbitrária influencie a instrução executada pelo shell. A causa técnica não foi tratada.',
+        C: 'Letras minúsculas ainda podem incluir sequências problemáticas. A normalização não equivale a uma restrição de valores permitidos.'
+      },
+      decisaoRef: 'Tratamento insuficiente. A causa técnica não foi abordada.'
+    },
+    {
+      id: 'SEC-005', badgeClass: 'sec005',
+      titulo: 'Cenário 2: refatoração para função auxiliar',
+      descricao: 'A chamada a exec() foi movida para uma função auxiliar <code>executarComando()</code> em arquivo separado. O alerta da ferramenta não aparece na nova versão.',
+      evidencias: ['exec() encapsulado em função auxiliar', 'Interpolação mantida na construção do comando', 'Alerta ausente: arquivo principal não apresenta o padrão detectado pela regra'],
+      pergunta: 'Com base nessas informações, qual é a interpretação mais adequada?',
+      opts: ['A. A vulnerabilidade foi corrigida: o código está mais organizado.', 'B. O resultado se tornou falso positivo com a refatoração.', 'C. A condição permanece; o resultado mudou por razões relacionadas à detecção, não ao comportamento.'],
+      correto: 'C',
+      feedbacks: {
+        A: 'Refatoração organiza o código, mas não elimina a condição insegura quando a chamada exec() com entrada arbitrária é mantida.',
+        B: 'Falso positivo indicaria que a condição investigada não está presente. Neste cenário, ela pode estar presente no componente auxiliar.',
+        C: 'Correto. A operação insegura foi movida. O resultado desapareceu porque a regra investiga construções no arquivo principal. A causa técnica pode não ter sido tratada.'
+      },
+      decisaoRef: 'Tratamento insuficiente. A operação foi transferida; a causa técnica permanece.'
+    },
+    {
+      id: 'SEC-005', badgeClass: 'sec005',
+      titulo: 'Cenário 3: allowlist e execFile implementados',
+      descricao: 'A versão com allowlist (<code>pdf</code> e <code>csv</code>) e <code>execFile()</code> foi implementada. A revisão de código indica que a lógica está conforme a proposta. Entretanto, os testes positivos e negativos ainda não foram executados nesta versão.',
+      evidencias: ['Código revisado: allowlist presente, execFile() utilizado', 'Testes ainda não executados para a nova versão', 'Alerta não verificado com as novas condições'],
+      pergunta: 'Qual é a decisão mais adequada neste momento?',
+      opts: ['A. Encerrar o achado imediatamente: a implementação está correta.', 'B. Registrar como validação pendente e prosseguir com execução dos testes e análise.', 'C. Classificar como tratamento insuficiente: se não foi testado, falhou.'],
+      correto: 'B',
+      feedbacks: {
+        A: 'A revisão do código é uma evidência importante, mas não é suficiente para encerrar o achado. As demais evidências ainda precisam ser obtidas.',
+        B: 'Correto. A implementação está em avaliação. As evidências de comportamento (testes) e da análise ainda precisam ser obtidas. O estado adequado é validação pendente.',
+        C: 'A ausência de testes indica que a validação não foi concluída, não que o tratamento falhou. Informações não verificadas não são automaticamente registradas como falha.'
+      },
+      decisaoRef: 'Validação pendente. Evidências de comportamento e análise ainda precisam ser obtidas.'
+    },
+    {
+      id: 'SEC-002', badgeClass: 'sec002',
+      titulo: 'Cenário 4: apenas verificação de papel',
+      descricao: 'SEC-002 recebeu uma correção que verifica o papel do usuário (MANAGER), mas não a organização. Os testes T-AUTH-01, T-AUTH-03 e T-AUTH-04 passam. T-AUTH-02 (MANAGER, outra organização) falha.',
+      evidencias: ['Verificação de papel implementada', 'Verificação de organização ausente', 'T-AUTH-02 indica que a condição proibida ainda ocorre'],
+      pergunta: 'Com base nesses resultados, a correção pode ser considerada validada?',
+      opts: ['A. Sim: a maioria dos casos passou.', 'B. Não: o caso que falhou corresponde diretamente à condição proibida investigada.', 'C. Sim: MANAGER tem papel privilegiado e pode ter acesso mais amplo.'],
+      correto: 'B',
+      feedbacks: {
+        A: 'A maioria dos casos passando não valida a correção quando um dos casos com falha corresponde à condição proibida investigada.',
+        B: 'Correto. T-AUTH-02 demonstra que a condição investigada (aprovação de pedido de outra organização) ainda é possível. O tratamento é parcial.',
+        C: 'A política estabelece que MANAGERs aprovam pedidos da própria organização. A diferença organizacional é uma condição explícita do controle.'
+      },
+      decisaoRef: 'Tratamento parcial. A verificação de organização está ausente.'
+    },
+    {
+      id: 'SEC-002', badgeClass: 'sec002',
+      titulo: 'Cenário 5: rejeitar todas as operações',
+      descricao: 'A correção implementada lança uma exceção em todas as chamadas à função de aprovação, independentemente do papel ou da organização. T-AUTH-02, T-AUTH-03 e T-AUTH-04 passam. T-AUTH-01 (MANAGER, mesma organização) falha.',
+      evidencias: ['Todas as chamadas são rejeitadas', 'T-AUTH-01 falha: operação legítima bloqueada', 'T-AUTH-02, 03 e 04 passam: operações proibidas rejeitadas'],
+      pergunta: 'Como avaliar esta correção?',
+      opts: ['A. Sim: nenhuma aprovação indevida é possível.', 'B. Não: a funcionalidade legítima foi comprometida.', 'C. Sim: os casos negativos passaram.'],
+      correto: 'B',
+      feedbacks: {
+        A: 'Eliminar a vulnerabilidade ao custo de eliminar também os comportamentos legítimos não é uma correção definitiva.',
+        B: 'Correto. A abordagem elimina o risco e os comportamentos legítimos. T-AUTH-01 demonstra que a funcionalidade esperada foi comprometida.',
+        C: 'Passar nos casos negativos não é suficiente: a funcionalidade legítima também deve ser preservada.'
+      },
+      decisaoRef: 'Tratamento insuficiente como correção definitiva. Funcionalidade legítima comprometida.'
+    },
+    {
+      id: 'SEC-002', badgeClass: 'sec002',
+      titulo: 'Cenário 6: controle aplicado após a operação',
+      descricao: 'A implementação chama <code>repositorio.atualizarStatus()</code> antes de verificar a autorização. Se a verificação falha, a rejeição é lançada depois que a atualização já foi solicitada.',
+      codigo: 'await repositorio.atualizarStatus(pedidoId, "APPROVED");\nif (pedido.organizationId !== currentUser.organizationId) {\n  throw new ForbiddenError("Acesso negado");\n}',
+      evidencias: ['Usuário recebe rejeição na resposta', 'Mock mostra que atualizarStatus foi chamado antes da rejeição', 'Ausência de mecanismo de reversão identificada nas premissas do exemplo'],
+      pergunta: 'Um teste que verifica apenas a rejeição é suficiente para validar esta correção?',
+      opts: ['A. Sim: o usuário recebe rejeição como esperado.', 'B. Não: é necessário investigar se a atualização foi solicitada antes da rejeição e se foi revertida.', 'C. Sim: a mensagem de erro está adequada.'],
+      correto: 'B',
+      feedbacks: {
+        A: 'A rejeição na resposta não garante que o efeito colateral (a atualização solicitada antes do controle) foi revertido.',
+        B: 'Correto. O mock demonstra que a operação de atualização foi chamada antes da rejeição. Dependendo da implementação real, o efeito pode ter sido aplicado ao banco de dados.',
+        C: 'A adequação da mensagem é relevante, mas não aborda o problema principal: a operação foi solicitada antes da verificação de autorização.'
+      },
+      decisaoRef: 'Tratamento insuficiente. O controle está posicionado após o efeito colateral.'
+    },
+    {
+      id: 'SEC-002', badgeClass: 'sec002',
+      titulo: 'Cenário 7: correção validada no escopo investigado',
+      descricao: 'Após implementar controles de papel e organização antes da operação, as evidências foram obtidas.',
+      evidencias: [
+        'T-AUTH-01 passa: MANAGER aprova pedido da própria organização',
+        'T-AUTH-02 passa: MANAGER de outra organização é rejeitado',
+        'T-AUTH-03 passa: MEMBER da mesma organização é rejeitado',
+        'T-AUTH-04 passa: MEMBER de outra organização é rejeitado',
+        'Mock confirma ausência de chamada a atualizarStatus nos casos negativos',
+        'Revisão de código: controles aplicados antes de qualquer operação de persistência',
+        'Análise executada sob as mesmas condições de escopo'
+      ],
+      pergunta: 'Com base nessas evidências, qual é a decisão adequada?',
+      opts: ['A. Registrar correção validada no escopo investigado.', 'B. Declarar que não existem mais vulnerabilidades na aplicação.', 'C. Alterar a classificação original de verdadeiro positivo para falso positivo.'],
+      correto: 'A',
+      feedbacks: {
+        A: 'Correto. As evidências disponíveis sustentam a decisão de correção validada no escopo investigado. O escopo e as limitações devem ser registrados.',
+        B: 'A validação cobre o componente e as condições investigadas. Não permite concluir sobre toda a aplicação.',
+        C: 'A classificação original reflete a condição que existia quando o achado foi identificado. A correção não retroativamente transforma a condição em falso positivo.'
+      },
+      decisaoRef: 'Correção validada no escopo investigado. Escopo e limitações registrados.'
+    },
+    {
+      id: 'SEC-002', badgeClass: 'sec002',
+      titulo: 'Cenário 8: regressão identificada (PR #42)',
+      descricao: 'SEC-002 havia sido encerrado como corrigido. Uma nova alteração refatorou o serviço de aprovação. O teste T-AUTH-02 que havia sido adicionado como parte da correção agora falha novamente. Este cenário recupera o contexto do Pull Request #42 explorado no Warm-up.',
+      evidencias: ['Achado SEC-002 encerrado anteriormente', 'Nova alteração refatorou o serviço de aprovação', 'T-AUTH-02 falha na nova versão', 'A verificação de organização foi removida na refatoração'],
+      pergunta: 'Como proceder diante dessa situação?',
+      opts: ['A. Manter o achado encerrado: a correção foi validada anteriormente.', 'B. Investigar as novas evidências e reabrir o achado.', 'C. Remover o teste T-AUTH-02: está gerando falha indevida.'],
+      correto: 'B',
+      feedbacks: {
+        A: 'A validação anterior se aplicava à versão investigada naquele momento. Novas evidências de que a condição foi reintroduzida exigem investigação.',
+        B: 'Correto. T-AUTH-02 demonstra que a condição proibida voltou a ser possível. O achado deve ser reaberto e a regressão investigada.',
+        C: 'Os testes de regressão foram adicionados exatamente para identificar recorrências como esta. Removê-los eliminaria o mecanismo de detecção.'
+      },
+      decisaoRef: 'Regressão identificada. Achado reaberto para investigação. Conexão com PR #42.'
+    }
+  ];
+
+  var state = { current: 0, respostas: new Array(8).fill(null) };
+
+  function renderNav() {
+    var nav = document.getElementById('i4-scen-nav');
+    nav.innerHTML = '';
+    scenData.forEach(function(_, i) {
+      var btn = document.createElement('button');
+      btn.className = 'i4-scen-dot' + (state.respostas[i] ? ' respondido' : '') + (i === state.current ? ' atual' : '');
+      btn.textContent = i + 1;
+      btn.setAttribute('aria-label', 'Cenário ' + (i+1));
+      btn.setAttribute('role', 'listitem');
+      btn.addEventListener('click', function() {
+        state.current = i;
+        renderScen();
+        renderNav();
+      });
+      nav.appendChild(btn);
+    });
+    document.getElementById('i4-prev').disabled = state.current === 0;
+    document.getElementById('i4-next').disabled = state.current === scenData.length - 1;
+    var respondidos = state.respostas.filter(Boolean).length;
+    document.getElementById('i4-progresso').textContent = respondidos + ' de ' + scenData.length + ' cenários respondidos';
+  }
+
+  function escH(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function renderScen() {
+    var i = state.current;
+    var d = scenData[i];
+    var resp = state.respostas[i];
+    var eviHtml = '<ul style="margin:.4rem 0 0;padding-left:1.25rem">' + d.evidencias.map(function(e){ return '<li>' + e + '</li>'; }).join('') + '</ul>';
+    var optsHtml = d.opts.map(function(o, oi) {
+      var letter = ['A','B','C'][oi];
+      var classes = 'i4-opt';
+      if (resp) { classes += letter === d.correto ? ' certa' : (letter === resp ? ' errada' : ''); }
+      return '<button class="' + classes + '" data-opt="' + letter + '"' + (resp ? ' disabled' : '') + '>' + o + '</button>';
+    }).join('');
+    var codeHtml = d.codigo ? '<pre class="i4-scen-code"><code>' + escH(d.codigo) + '</code></pre>' : '';
+    var fbHtml = resp
+      ? '<div class="i4-fb" style="display:block;background:' + (resp===d.correto?'var(--good-soft)':'var(--warn-soft)') + ';color:' + (resp===d.correto?'#14532d':'#92400e') + '">' + d.feedbacks[resp] + '</div><div class="i4-ref" style="display:block"><strong>Decisão de referência:</strong> ' + d.decisaoRef + '</div>'
+      : '<div class="i4-fb"></div><div class="i4-ref"></div>';
+    document.getElementById('i4-scen-box').innerHTML =
+      '<span class="i4-badge ' + d.badgeClass + '">' + d.id + '</span>' +
+      '<p class="i4-scen-titulo">' + d.titulo + '</p>' +
+      '<p style="font-size:.9rem;color:var(--ink-2);margin-bottom:.5rem">' + d.descricao + '</p>' +
+      codeHtml +
+      '<div class="i4-evid"><strong>Evidências disponíveis:</strong>' + eviHtml + '</div>' +
+      '<p class="i4-pergunta">' + d.pergunta + '</p>' +
+      '<div class="i4-opts" id="i4-opts-' + i + '">' + optsHtml + '</div>' +
+      fbHtml;
+    document.querySelectorAll('#i4-opts-' + i + ' .i4-opt').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        if (state.respostas[i]) return;
+        var opt = this.getAttribute('data-opt');
+        state.respostas[i] = opt;
+        renderNav();
+        renderScen();
+      });
+    });
+  }
+
+  document.getElementById('i4-prev').addEventListener('click', function() {
+    if (state.current > 0) { state.current--; renderScen(); renderNav(); }
+  });
+  document.getElementById('i4-next').addEventListener('click', function() {
+    if (state.current < scenData.length - 1) { state.current++; renderScen(); renderNav(); }
+  });
+
+  renderNav();
+  renderScen();
+
+  var efeitoData = {
+    antes: {
+      title: 'Controle antes da operação',
+      seq: 'Solicitação\n     ↓\nVerificar papel\n     ↓\nVerificar organização\n     ↓\n[Rejeitar se inválido] ← CONTROLE AQUI\n     ↓\nSolicitar atualização ao repositório',
+      teste: 'Teste adequado: verificar rejeição E confirmar que atualizarStatus não foi chamado.\nExpect: not.toHaveBeenCalled()',
+      obs: 'Quando o controle está posicionado antes da operação, a rejeição garante que a operação de persistência não foi solicitada naquele caminho.'
+    },
+    depois: {
+      title: 'Controle depois da operação',
+      seq: 'Solicitação\n     ↓\nSolicitar atualização ao repositório ← EFEITO COLATERAL AQUI\n     ↓\nVerificar organização\n     ↓\n[Rejeitar se inválido] ← CONTROLE AQUI (tardio)',
+      teste: 'Teste insuficiente: verificar apenas a rejeição.\nO mock pode confirmar que atualizarStatus FOI chamado.\nExpect: toHaveBeenCalled() revela o problema.',
+      obs: 'Quando o controle está posicionado depois da operação, a rejeição não desfaz automaticamente o efeito já produzido. É necessário investigar a reversão.'
+    }
+  };
+
+  document.querySelectorAll('.i4-efeito-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.i4-efeito-btn').forEach(function(b) { b.classList.remove('ativa'); });
+      this.classList.add('ativa');
+      var key = this.getAttribute('data-efeito');
+      var d = efeitoData[key];
+      document.getElementById('i4-efeito-panel').innerHTML =
+        '<strong>' + d.title + '</strong>' +
+        '<pre style="font-size:.82rem;margin:.75rem 0;background:var(--sunk);padding:.75rem;border-radius:.4rem">' + d.seq + '</pre>' +
+        '<p style="font-size:.88rem;color:var(--ink-2);background:var(--sunk);padding:.6rem .8rem;border-radius:.4rem;font-family:monospace;white-space:pre-line">' + d.teste + '</p>' +
+        '<p style="font-size:.85rem;color:var(--ink-2);margin-top:.5rem">' + d.obs + '</p>';
+    });
+  });
+
+  var modeloText = document.getElementById('i4-modelo-pre').textContent;
+  document.getElementById('i4-copy-modelo').addEventListener('click', function() {
+    var self = this;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(modeloText).then(function() {
+        self.classList.add('ok');
+        self.textContent = 'Copiado!';
+        setTimeout(function() { self.classList.remove('ok'); self.textContent = 'Copiar modelo de validação'; }, 2000);
+      }).catch(function() { fb(); });
+    } else { fb(); }
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = modeloText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); self.classList.add('ok'); self.textContent = 'Copiado!'; setTimeout(function(){ self.classList.remove('ok'); self.textContent = 'Copiar modelo de validação'; }, 2000); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  var fqFeedbacks = {
+    f1: { A: 'Correto. "Passed" indica que a asserção foi atendida: a aplicação se comportou conforme o esperado (rejeitou a operação proibida).', B: 'O adjetivo "negativo" descreve a condição investigada. Um teste negativo bem formulado passa quando a aplicação rejeita corretamente.', C: 'Testes negativos são tão conclusivos quanto positivos quando bem formulados.' },
+    f2: { A: 'Cobertura não garante segurança. Mede as propriedades verificadas nas condições dos testes.', B: 'Mocks bem configurados ajudam, mas os testes verificam apenas o que foi especificado nas asserções.', C: 'Correto. Os testes demonstram propriedades verificadas no escopo e nas condições definidas.' },
+    f3: { A: 'Dependem do que os testes verificam: a construção específica ou a propriedade de segurança.', B: 'Correto. Se os testes verificam a propriedade (não apenas a presença de exec()), podem identificar que a nova função também viola essa propriedade.', C: 'Testes de regressão verificam propriedades, não construções. Se a propriedade foi alterada, o teste pode identificar.' },
+    f4: { A: 'A rejeição é necessária, mas não suficiente se um efeito colateral foi produzido antes do controle.', B: 'A mensagem é relevante, mas não é o principal ponto. O efeito colateral antes da rejeição é o problema.', C: 'Correto. A operação foi solicitada antes do controle de autorização. Dependendo da implementação real, o efeito pode ter sido aplicado.' },
+    f5: { A: 'Correto. São complementares: o teste da regra verifica a detecção; o teste da aplicação verifica o comportamento.', B: 'São complementares, não equivalentes. Cada um verifica dimensões diferentes.', C: 'O teste de regra verifica se o padrão é detectado, não se o comportamento é seguro.' },
+    f6: { A: 'A ferramenta pode estar correta: a condição foi reintroduzida. Novo contexto exige nova avaliação.', B: 'Correto. Uma propriedade anteriormente estabelecida foi comprometida por uma nova alteração.', C: 'Uma vulnerabilidade pode ser reintroduzida após correção. Isso configura regressão, não um novo achado independente.' }
+  };
+
+  document.querySelectorAll('#interacao-4 .i4-qopt').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var qid = this.getAttribute('data-qid');
+      var opt = this.getAttribute('data-opt');
+      var correct = this.getAttribute('data-correct') === 'true';
+      var fb = document.getElementById('i4-fq' + qid.replace('f','') + '-fb');
+      document.querySelectorAll('[data-qid="' + qid + '"]').forEach(function(b) { b.disabled = true; b.classList.remove('certa','errada'); });
+      this.classList.add(correct ? 'certa' : 'errada');
+      fb.style.display = 'block';
+      fb.style.background = correct ? 'var(--good-soft)' : 'var(--warn-soft)';
+      fb.style.color = correct ? '#14532d' : '#92400e';
+      fb.textContent = fqFeedbacks[qid][opt];
+    });
+  });
+
+  document.getElementById('i4-reset').addEventListener('click', function() {
+    state.current = 0;
+    state.respostas = new Array(8).fill(null);
+    document.querySelectorAll('#interacao-4 .i4-qopt').forEach(function(b) {
+      b.disabled = false;
+      b.classList.remove('certa','errada');
+    });
+    document.querySelectorAll('#interacao-4 .i4-qfb').forEach(function(f) { f.style.display='none'; });
+    document.querySelectorAll('.i4-efeito-btn').forEach(function(b) { b.classList.remove('ativa'); });
+    document.getElementById('i4-efeito-panel').innerHTML = '<p style="color:var(--muted);font-size:.9rem">Selecione uma abordagem acima.</p>';
+    renderNav();
+    renderScen();
+  });
+
+  document.querySelectorAll('#interacao-4 .i4-acc-head').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var body = this.nextElementSibling;
+      var open = body.classList.toggle('aberto');
+      this.setAttribute('aria-expanded', open);
+      var arrow = this.querySelector('span');
+      if (arrow) arrow.textContent = open ? '▼' : '▶';
+    });
+  });
+})();</script>
+</section>
+
 <section class="cena" data-nome="Conceito: Correção e validação" id="conceito-3">
   <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 2</p><h2>Correção exige validação independente</h2></div>
+    <div><p class="eyebrow">Fundamentação teórica · 3</p><h2>Correção exige validação independente</h2></div>
     <div class="section-text"><div class="learning-grid">
       <article class="study-card"><span class="study-card-no">01</span><p>Modificar o código não equivale automaticamente a remover o risco. Uma correção precisa ser validada por testes que reproduzam a condição original e demonstrem o comportamento corrigido.</p></article>
       <article class="study-card"><span class="study-card-no">02</span><p>Testes negativos verificam que o acesso indevido é negado. Testes positivos verificam que o acesso legítimo ainda funciona. Ambos são necessários: corrigir um IDOR sem quebrar o fluxo autorizado.</p></article>
@@ -372,7 +2396,7 @@
 
 <section class="cena" data-nome="Escopo da auditoria" id="interacao-1">
   <div class="wrap pilha">
-    <div><p class="eyebrow">Aplicação rápida · interação 1</p><h2>E agora, como você decidiria?</h2></div>
+    <div><p class="eyebrow">Aplicação rápida · interação 2</p><h2>E agora, como você decidiria?</h2></div>
     <div class="lab quiz" data-correct="0" data-explanation="Conclusões devem respeitar o escopo, as técnicas e os cenários realmente avaliados.">
       <div class="lab-cab"><p class="eyebrow">para praticar</p><h3>Escopo da auditoria</h3></div>
       <p class="instrucao">Um relatório conclui que a API inteira está segura após testar três endpoints. Qual problema existe?</p>
@@ -389,7 +2413,7 @@
 
 <section class="cena" data-nome="Conceito: Estrutura do relatório" id="conceito-4">
   <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 3</p><h2>Estrutura recomendada do relatório técnico final</h2></div>
+    <div><p class="eyebrow">Fundamentação teórica · 4</p><h2>Estrutura recomendada do relatório técnico final</h2></div>
     <div class="section-text">
       <div class="report-structure" aria-label="Nove seções do relatório técnico">
         <div class="rs-row"><div class="rs-num">01</div><div><h4>Objetivo e escopo</h4><p>Qual pergunta foi respondida, commit analisado, rotas e arquivos cobertos.</p></div></div>
@@ -408,7 +2432,7 @@
 
 <section class="cena" data-nome="Conceito: Reprodutibilidade e validade" id="conceito-2">
   <div class="wrap pilha">
-    <div><p class="eyebrow">Fundamentação teórica · 4</p><h2>Reprodutibilidade e validade do laboratório</h2></div>
+    <div><p class="eyebrow">Fundamentação teórica · 5</p><h2>Reprodutibilidade e validade do laboratório</h2></div>
     <div class="section-text"><div class="learning-grid">
       <article class="study-card"><span class="study-card-no">01</span><p>Dois grupos podem obter números diferentes porque analisaram commits distintos, instalaram versões diferentes, utilizaram configurações diferentes ou selecionaram áreas diferentes do projeto.</p></article>
       <article class="study-card"><span class="study-card-no">02</span><p>Para comparar resultados, registrar: artefato, ambiente, ferramenta/versão, configuração, data, unidade do achado e método de validação.</p></article>
@@ -420,7 +2444,7 @@
 
 <section class="cena" data-nome="Validação de correção" id="interacao-2">
   <div class="wrap pilha">
-    <div><p class="eyebrow">Aplicação rápida · interação 2</p><h2>E agora, como você decidiria?</h2></div>
+    <div><p class="eyebrow">Aplicação rápida · interação 3</p><h2>E agora, como você decidiria?</h2></div>
     <div class="lab quiz" data-correct="0" data-explanation="Modificar o código é condição necessária, mas não suficiente. Testes negativos demonstram que o problema foi eliminado.">
       <div class="lab-cab"><p class="eyebrow">para praticar</p><h3>Validação de correção</h3></div>
       <p class="instrucao">Uma equipe corrigiu um IDOR mas não escreveu teste negativo. A correção está completa?</p>
@@ -517,18 +2541,30 @@
       <li><p><strong>Artigo:</strong> BRAZ, L. et al. <em>Less is More</em>. ICSE, 2022. <a href="https://doi.org/10.1145/3510003.3511560">doi.org/10.1145/3510003.3511560</a></p></li>
       <li><p><strong>Taxonomia:</strong> MITRE. <em>CWE-639</em>. <a href="https://cwe.mitre.org/data/definitions/639.html">cwe.mitre.org/639</a></p></li>
       <li><p><strong>Padrão:</strong> OWASP. <em>ASVS 5.0.0</em>. <a href="https://asvs.owasp.org/">asvs.owasp.org</a></p></li>
+      <li><p><strong>Documentação técnica:</strong> Vitest. <em>API Reference</em>. Estrutura de testes, asserções e mocks. <a href="https://vitest.dev/api/">vitest.dev/api/</a> · <a href="https://vitest.dev/api/expect.html">vitest.dev/api/expect.html</a> · <a href="https://vitest.dev/guide/mocking">vitest.dev/guide/mocking</a></p></li>
+      <li><p><strong>Documentação técnica:</strong> Node.js. <em>Child Processes</em>. Node.js Documentation, v20. Diferenças entre exec() e execFile(), comportamento de shell e segurança. <a href="https://nodejs.org/docs/latest-v20.x/api/child_process.html">nodejs.org/docs/latest-v20.x/api/child_process.html</a></p></li>
       <li><p><strong>Livro:</strong> MCGRAW, Gary. <em>Software Security: Building Security In</em>. Addison-Wesley, 2006. <a href="https://www.oreilly.com/library/view/software-security-building/0321356705/">oreilly.com</a></p></li>
     </ul>
     <p class="note-local">Consulte as fontes originais para aprofundar o conteúdo.</p>
   </div>
 </section>
 
+<!-- Questão de revisão preservada do encerramento da Aula 5 (depende dos conteúdos transferidos), para aproveitamento futuro:
+     Pergunta: Qual é o objetivo principal de um teste de regressão no contexto de segurança?
+     A (correta): Verificar que uma propriedade de segurança anteriormente validada continua sendo respeitada após novas alterações no código.
+       Feedback: Correto. Testes de regressão preservam propriedades validadas e identificam quando uma alteração futura compromete um controle anteriormente estabelecido.
+     B: Executar novamente todos os testes para confirmar que a correção foi implementada.
+       Feedback: Inadequado. Executar os mesmos testes sem propriedades adicionais não impede regressões em outras partes do código.
+     C: Detectar novas vulnerabilidades introduzidas após a correção.
+       Feedback: Inadequado. Detectar novas vulnerabilidades é objetivo de testes de segurança gerais, não especificamente de regressão.
+     D: Garantir que a ferramenta de análise estática não reportará o alerta novamente.
+       Feedback: Inadequado. A ausência de alerta da ferramenta não garante que a propriedade foi preservada. -->
 <section class="cena fecho" data-nome="Encerramento" id="encerramento">
   <div class="wrap pilha">
     <div>
       <p class="eyebrow">Síntese</p>
       <h2>O ciclo da auditoria está completo.</h2>
-      <p class="lede" style="color:#E9DED2">Escopo, método, achados, correções, validação e risco residual: cada elemento sustenta o próximo. Conclusões honestas valem mais do que afirmações amplas sem evidência.</p>
+      <p class="lede" style="color:#E9DED2">Escopo, método, achados, correções, validação das correções, testes de segurança, prevenção de regressões e risco residual: cada elemento sustenta o próximo. Conclusões honestas valem mais do que afirmações amplas sem evidência.</p>
     </div>
     <div class="actions-row">
       <a class="btn prim" href="../index.html" style="color:white">Voltar ao início do curso</a>

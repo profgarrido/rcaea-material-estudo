@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <title>Laboratório de Auditoria — Revisão de Código e Análise Estática</title>
+  <title>Laboratório de Auditoria: Revisão de Código e Análise Estática</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;1,700&family=Barlow:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/laura-guia.css">
@@ -65,11 +65,38 @@
     .e3-corpo table { width: 100%; border-collapse: collapse; font-size: .86rem; min-width: 480px; }
     .e3-corpo th { background: var(--sunk); font-weight: 700; padding: .45rem .65rem; text-align: left; border: 1px solid var(--line); }
     .e3-corpo td { padding: .4rem .65rem; border: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+    /* ── código com botão de cópia ── */
+    .pre-wrap { position: relative; margin: .4rem 0; }
+    /* estilo base de TODOS os .copy-btn (sem posicionamento) */
+    .copy-btn {
+      padding: 3px 10px;
+      font-family: var(--f-body); font-size: .72rem; font-weight: 700; line-height: 1.4;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 6px;
+      background: rgba(255,255,255,.1); color: var(--code-ink, #F3EADF);
+      cursor: pointer; opacity: .9; transition: opacity .15s, background .15s;
+    }
+    .copy-btn:hover { opacity: 1; background: rgba(255,255,255,.2); }
+    .copy-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    /* botões DENTRO de .pre-wrap: sobrepõem o bloco de código no canto sup. direito */
+    .pre-wrap > .copy-btn { position: absolute; top: 8px; right: 8px; z-index: 2; }
+    /* link de download do zip: fundo laranja, texto branco */
+    #e4-dl-all {
+      background: var(--orange, #FF6002) !important; color: #fff !important;
+      border-color: transparent; opacity: 1; display: inline-block;
+      padding: 6px 16px; font-size: .82rem; border-radius: 8px; text-decoration: none;
+    }
+    #e4-dl-all:hover { background: var(--orange-ink, #B84300) !important; }
+    /* wrapper para pares de botões (Copiar + Baixar) dentro de .pre-wrap */
+    .pre-wrap-btns {
+      position: absolute; top: 8px; right: 8px; z-index: 2;
+      display: flex; gap: .3rem;
+    }
+    .pre-wrap-btns .copy-btn { position: static; top: auto; right: auto; }
     /* OS selector */
     .os-sel { display: flex; gap: .4rem; margin: .75rem 0 .5rem; flex-wrap: wrap; }
     .os-btn { background: var(--sunk); border: 1.5px solid var(--line); border-radius: .35rem; padding: .35rem .75rem; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; color: var(--ink-2); transition: border-color .15s, background .15s; }
     .os-btn.ativo { background: var(--orange-soft); border-color: var(--orange); color: var(--orange-ink); }
-    .e3-corpo .pre-wrap { margin: .4rem 0; }
+
     /* criteria list */
     .e3-criterios { list-style: none; padding: 0; margin: .75rem 0; counter-reset: crit; }
     .e3-criterios li { counter-increment: crit; padding: .5rem 0 .5rem 2.2rem; position: relative; border-bottom: 1px solid var(--line); font-size: .9rem; }
@@ -152,7 +179,7 @@
     .prob-corpo p { margin: 0 0 .5rem; }
     .prob-corpo p:last-child { margin-bottom: 0; }
     .prob-corpo code { font-family: var(--f-mono); font-size: .85em; background: var(--sunk); padding: .1rem .3rem; border-radius: .2rem; color: var(--orange-ink); }
-    .prob-corpo .pre-wrap { margin: .35rem 0; }
+    .prob-corpo .pre-wrap { margin: .35rem 0; } /* herda position:relative do global */
   </style>
   <script>
   window.CIBERSAST_CONFIG = window.CIBERSAST_CONFIG || {};
@@ -818,7 +845,7 @@ Authorization: Bearer &lt;TOKEN_RETORNADO_PELO_LOGIN&gt;</code></pre>
       <article class="cap">
         <div class="pagina">
 
-          <p>Até aqui, nossa investigação foi conduzida manualmente. Agora utilizaremos o <strong>Semgrep</strong> para analisar o código automaticamente e identificar padrões que merecem investigação. A ferramenta é executada por meio do <strong>Docker</strong> — sem instalação local do Semgrep.</p>
+          <p>Até aqui, nossa investigação foi conduzida manualmente. Agora utilizaremos o <strong>Semgrep</strong> para analisar o código automaticamente e identificar padrões que merecem investigação. A ferramenta é executada por meio do <strong>Docker</strong>, sem instalação local do Semgrep.</p>
 
           <div class="e3-fluxo" aria-label="Fluxo de trabalho">
             <span class="e3-fluxo-no">1 · Preparar</span><span class="e3-fluxo-seta">›</span>
@@ -922,19 +949,19 @@ Authorization: Bearer &lt;TOKEN_RETORNADO_PELO_LOGIN&gt;</code></pre>
 import express from 'express';
 const app = express();
 
-// Rota de ping — console.log deve ser sinalizado
+// Rota de ping: console.log deve ser sinalizado
 app.get('/ping', (req, res) =&gt; {
   const name = req.query.name as string;
   console.log('Requisicao recebida de:', name);  // deve ser sinalizado
   res.json({ message: 'pong', user: name });     // deve ser sinalizado
 });
 
-// Rota de saude — res.json deve ser sinalizado
+// Rota de saude: res.json deve ser sinalizado
 app.get('/health', (req, res) =&gt; {
   res.json({ status: 'ok' });  // deve ser sinalizado
 });
 
-// Funcao auxiliar sem chamadas mapeadas pelas regras — nao deve ser sinalizada
+// Funcao auxiliar sem chamadas mapeadas pelas regras: nao deve ser sinalizada
 function calcular(a: number, b: number): number {
   return a + b;
 }
@@ -1250,7 +1277,7 @@ docker run --rm \
             <details class="e3-step">
               <summary><span class="e3-num">4</span> Preservar a revisão manual</summary>
               <div class="e3-corpo">
-                <p>Antes de prosseguir, confirme que <code>entregas/02_revisao_manual.md</code> está atualizado e commitado. Essa etapa precisa estar registrada de forma independente — não altere o documento depois de executar o Semgrep.</p>
+                <p>Antes de prosseguir, confirme que <code>entregas/02_revisao_manual.md</code> está atualizado e commitado. Essa etapa precisa estar registrada de forma independente; não altere o documento depois de executar o Semgrep.</p>
                 <div class="pre-wrap">
                   <button class="copy-btn" type="button">Copiar</button>
                   <pre><code>git add entregas/02_revisao_manual.md
@@ -1384,11 +1411,11 @@ git push</code></pre>
 
                 <h4>Validar com dois casos</h4>
                 <ul>
-                  <li><strong>Caso positivo:</strong> trecho que deve corresponder ao padrão — a regra deve sinalizar.</li>
-                  <li><strong>Caso negativo:</strong> trecho que não deve corresponder — a regra não deve sinalizar.</li>
+                  <li><strong>Caso positivo:</strong> trecho que deve corresponder ao padrão: a regra deve sinalizar.</li>
+                  <li><strong>Caso negativo:</strong> trecho que não deve corresponder: a regra não deve sinalizar.</li>
                 </ul>
                 <p>Crie arquivos de teste em <code>src/</code> (ex.: <code>src/teste-positivo.ts</code> e <code>src/teste-negativo.ts</code>) e execute a regra sobre eles. Os exemplos devem ser independentes das vulnerabilidades reservadas ao projeto avaliativo.</p>
-                <p>Não basta demonstrar que a regra sinaliza algo — é preciso também entender quando ela não deveria sinalizar e quais são suas limitações.</p>
+                <p>Não basta demonstrar que a regra sinaliza algo: é preciso também entender quando ela não deveria sinalizar e quais são suas limitações.</p>
 
                 <h4>Gerar relatório SARIF da regra personalizada</h4>
                 <p>Execute direcionando apenas para os arquivos de teste, não para <code>src/</code> inteiro. Isso garante que o relatório reflita exclusivamente os casos positivo e negativo criados por você.</p>
@@ -1655,7 +1682,7 @@ git push</code></pre>
               <div class="prob-corpo">
                 <p>Erro: <code>Invalid rule schema</code> ou <code>YAML parse error</code>. Problemas comuns:</p>
                 <ul>
-                  <li>Indentação com tabs em vez de espaços — YAML usa apenas espaços.</li>
+                  <li>Indentação com tabs em vez de espaços; YAML usa apenas espaços.</li>
                   <li>Falta de espaço após o <code>:</code> nas chaves.</li>
                   <li>Aspas desbalanceadas nos valores de <code>message</code>.</li>
                 </ul>
@@ -1697,7 +1724,7 @@ git push</code></pre>
             <li><details class="prob-item">
               <summary><span class="prob-tag win">PowerShell</span> Backtick não funciona para continuação de linha</summary>
               <div class="prob-corpo">
-                <p>No PowerShell, o caractere de continuação de linha é o backtick (<code>`</code>), não a barra invertida. Certifique-se de que não há nenhum espaço ou caractere após o backtick na linha — qualquer caractere invisível quebra a continuação.</p>
+                <p>No PowerShell, o caractere de continuação de linha é o backtick (<code>`</code>), não a barra invertida. Certifique-se de que não há nenhum espaço ou caractere após o backtick na linha; qualquer caractere invisível quebra a continuação.</p>
                 <p>Alternativa: cole o comando inteiro em uma só linha.</p>
               </div>
             </details></li>
@@ -1803,7 +1830,7 @@ git push</code></pre>
                   <h5>O que é</h5>
                   <p>A aplicação constrói um comando de sistema operacional usando dados controlados pelo usuário sem validação ou sanitização adequada. Um atacante pode inserir argumentos extras ou separadores de comando para executar instruções arbitrárias no servidor.</p>
                   <h5>Exemplo de risco</h5>
-                  <p><code>exec("ping " + req.query.host)</code> — se <code>host</code> for <code>; rm -rf /</code>, o comando de limpeza será executado no servidor.</p>
+                  <p><code>exec("ping " + req.query.host)</code>; se <code>host</code> for <code>; rm -rf /</code>, o comando de limpeza será executado no servidor.</p>
                   <h5>O que investigar</h5>
                   <p>Rastreie a origem do argumento passado a funções como <code>exec</code>, <code>spawn</code>, <code>execSync</code>. Verifique se existe validação antes da chamada.</p>
                   <a href="https://cwe.mitre.org/data/definitions/78.html" target="_blank" rel="noopener">MITRE CWE-78</a>
@@ -1818,7 +1845,7 @@ git push</code></pre>
                   <h5>O que é</h5>
                   <p>Dados do usuário são inseridos diretamente em consultas SQL sem parametrização, permitindo manipulação da lógica da consulta.</p>
                   <h5>Exemplo de risco</h5>
-                  <p><code>"SELECT * FROM users WHERE id = " + req.params.id</code> — com <code>id = 1 OR 1=1</code>, retorna todos os registros.</p>
+                  <p><code>"SELECT * FROM users WHERE id = " + req.params.id</code>; com <code>id = 1 OR 1=1</code>, retorna todos os registros.</p>
                   <h5>O que investigar</h5>
                   <p>Verifique se as consultas usam prepared statements ou ORM com parâmetros vinculados. Concatenação de strings em queries é um sinal de alerta.</p>
                   <a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank" rel="noopener">MITRE CWE-89</a>
@@ -1833,7 +1860,7 @@ git push</code></pre>
                   <h5>O que é</h5>
                   <p>O sistema usa um identificador controlado pelo usuário (como um ID na URL) para acessar diretamente um recurso sem verificar se o usuário autenticado tem permissão para aquele ID específico.</p>
                   <h5>Exemplo de risco</h5>
-                  <p><code>GET /api/pedidos/1234</code> — se o backend busca o pedido pelo ID sem verificar se pertence ao usuário da sessão, qualquer usuário pode acessar qualquer pedido.</p>
+                  <p><code>GET /api/pedidos/1234</code>: se o backend busca o pedido pelo ID sem verificar se pertence ao usuário da sessão, qualquer usuário pode acessar qualquer pedido.</p>
                   <h5>O que investigar</h5>
                   <p>Após buscar o recurso pelo ID da URL, o código verifica se <code>recurso.userId === req.user.id</code> (ou equivalente)?</p>
                   <a href="https://cwe.mitre.org/data/definitions/639.html" target="_blank" rel="noopener">MITRE CWE-639</a>
@@ -1861,7 +1888,7 @@ git push</code></pre>
                 <summary><span class="cwe-id">CWE-863</span> Autorização Incorreta</summary>
                 <div class="cwe-corpo">
                   <h5>O que é</h5>
-                  <p>O sistema verifica autorização, mas com lógica ou dados incorretos — por exemplo, usando um campo que o usuário pode manipular para elevar seus privilégios.</p>
+                  <p>O sistema verifica autorização, mas com lógica ou dados incorretos, por exemplo, usando um campo que o usuário pode manipular para elevar seus privilégios.</p>
                   <h5>Exemplo de risco</h5>
                   <p>Verificar o papel do usuário a partir do próprio payload do JWT sem validar a assinatura, permitindo que qualquer pessoa crie um token com <code>"role": "admin"</code>.</p>
                   <h5>O que investigar</h5>
@@ -1878,7 +1905,7 @@ git push</code></pre>
                   <h5>O que é</h5>
                   <p>O sistema copia automaticamente campos do corpo da requisição para um objeto sem filtrar quais campos são permitidos. Um atacante pode enviar campos extras (como <code>role</code> ou <code>isAdmin</code>) que não deveriam ser modificáveis.</p>
                   <h5>Exemplo de risco</h5>
-                  <p><code>Object.assign(usuario, req.body)</code> — se <code>req.body</code> incluir <code>"isAdmin": true</code>, o campo será atualizado sem validação.</p>
+                  <p><code>Object.assign(usuario, req.body)</code>; se <code>req.body</code> incluir <code>"isAdmin": true</code>, o campo será atualizado sem validação.</p>
                   <h5>O que investigar</h5>
                   <p>O código usa allowlist (lista de campos permitidos) ao atualizar objetos com dados da requisição?</p>
                   <a href="https://cwe.mitre.org/data/definitions/915.html" target="_blank" rel="noopener">MITRE CWE-915</a>
@@ -1921,7 +1948,7 @@ git push</code></pre>
                 <summary><span class="cwe-id">CWE-200</span> Exposição de Informação Sensível</summary>
                 <div class="cwe-corpo">
                   <h5>O que é</h5>
-                  <p>O sistema revela dados que não deveriam ser acessíveis — stack traces em respostas de erro, campos de senha em respostas JSON, logs com dados pessoais ou credenciais.</p>
+                  <p>O sistema revela dados que não deveriam ser acessíveis: stack traces em respostas de erro, campos de senha em respostas JSON, logs com dados pessoais ou credenciais.</p>
                   <h5>Exemplo de risco</h5>
                   <p>Resposta de erro que inclui o stack trace completo com caminhos internos do servidor e versões de bibliotecas.</p>
                   <h5>O que investigar</h5>
@@ -1953,7 +1980,7 @@ git push</code></pre>
                   <h5>O que é</h5>
                   <p>Senhas, tokens, chaves de API ou segredos são embutidos diretamente no código-fonte em vez de serem lidos de variáveis de ambiente ou sistemas de gestão de segredos.</p>
                   <h5>Exemplo de risco</h5>
-                  <p><code>const JWT_SECRET = "minha-senha-secreta-123"</code> no código — qualquer pessoa com acesso ao repositório obtém o segredo.</p>
+                  <p><code>const JWT_SECRET = "minha-senha-secreta-123"</code> no código; qualquer pessoa com acesso ao repositório obtém o segredo.</p>
                   <h5>O que investigar</h5>
                   <p>Existe alguma string que parece uma senha, token ou chave definida como constante no código? Os segredos são lidos de <code>process.env</code>?</p>
                   <a href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">MITRE CWE-798</a>
@@ -2072,7 +2099,40 @@ git push</code></pre>
         }
         #etapa-4 .e4-step .e4-corpo { padding:.75rem 1rem 1rem 1rem; }
 
+        /* ── momentos da atividade ── */
+        #etapa-4 .e4-moments { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1rem 0; }
+        #etapa-4 .e4-moment { background:var(--surface); border:1.5px solid var(--line); border-radius:.6rem; padding:1rem; }
+        #etapa-4 .e4-moment-num { display:inline-flex; align-items:center; justify-content:center; width:1.8rem; height:1.8rem; border-radius:50%; background:var(--orange); color:#fff; font-weight:700; font-size:.8rem; margin-bottom:.4rem; }
+        #etapa-4 .e4-moment-title { font-weight:700; color:var(--ink); margin:.25rem 0; }
+        #etapa-4 .e4-cta { display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1.2rem; border-radius:.5rem; background:var(--orange); color:#fff; font-weight:700; font-size:.9rem; border:none; cursor:pointer; text-decoration:none; margin:1rem 0; }
+        #etapa-4 .e4-cta:hover { opacity:.88; }
+        #etapa-4 .e4-cta:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
+        /* ── inner query accordions ── */
+        #etapa-4 .e4-qstep { border:1px solid var(--line); border-radius:.5rem; margin:.4rem 0; }
+        #etapa-4 .e4-qstep > summary { list-style:none; display:flex; align-items:center; gap:.6rem; padding:.5rem .75rem; cursor:pointer; font-weight:600; color:var(--ink); user-select:none; }
+        #etapa-4 .e4-qstep > summary::-webkit-details-marker { display:none; }
+        #etapa-4 .e4-qstep > summary::before { content:'▶'; font-size:.65rem; color:var(--muted); flex-shrink:0; transition:transform .2s; }
+        #etapa-4 .e4-qstep[open] > summary::before { transform:rotate(90deg); }
+        #etapa-4 .e4-qstep .e4-corpo { padding:.5rem .75rem .75rem; }
+        #etapa-4 .e4-q-badge { display:inline-flex; align-items:center; justify-content:center; padding:.15rem .55rem; border-radius:.3rem; background:var(--orange); color:#fff; font-size:.75rem; font-weight:700; flex-shrink:0; }
+        /* ── desafio blocks ── */
+        #etapa-4 .e4-desafio { border:2px solid var(--orange); border-radius:.7rem; padding:1rem; margin:1rem 0; background:var(--surface); }
+        #etapa-4 .e4-desafio-label { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--orange-ink, var(--orange)); margin-bottom:.4rem; }
+        #etapa-4 .e4-desafio-flow { display:flex; flex-direction:column; align-items:center; gap:.25rem; margin:1rem auto .5rem; }
+        #etapa-4 .e4-desafio-no { background:var(--sunk); border:1px solid var(--line); border-radius:.4rem; padding:.3rem .9rem; font-size:.82rem; text-align:center; }
+        #etapa-4 .e4-desafio-arr { color:var(--muted); font-size:.9rem; text-align:center; }
+        /* ── checklist ── */
+        #etapa-4 .e4-checklist { list-style:none; padding:0; margin:.5rem 0; }
+        #etapa-4 .e4-checklist li { display:flex; align-items:flex-start; gap:.6rem; padding:.4rem 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+        #etapa-4 .e4-checklist li:last-child { border-bottom:none; }
+        #etapa-4 .e4-checklist label { display:flex; align-items:flex-start; gap:.6rem; cursor:pointer; }
+        #etapa-4 .e4-checklist input[type="checkbox"] { flex-shrink:0; margin-top:.15rem; accent-color:var(--orange); width:1rem; height:1rem; cursor:pointer; }
+        /* ── prompt highlight ── */
+        #etapa-4 .e4-prompt-label { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:.25rem; }
+
         @media(max-width:640px){
+          #etapa-4 .e4-moments { grid-template-columns:1fr; }
+          #etapa-4 .e4-desafio-flow { align-items:center; }
           #etapa-4 .e4-os-sel { flex-direction:column; }
           #etapa-4 .e4-fluxo { flex-direction:column; align-items:flex-start; }
         }
@@ -2092,13 +2152,13 @@ git push</code></pre>
           <p>Também utilizaremos a inteligência artificial como recurso complementar para formular hipóteses e apoiar a interpretação de evidências. O objetivo não é apenas executar ferramentas, mas compreender o significado dos resultados e relacioná-los aos requisitos de segurança.</p>
 
           <div class="e4-fluxo" aria-label="Fluxo da etapa">
-            <div class="e4-fluxo-no">Preparar ambiente</div><div class="e4-fluxo-seta">→</div>
-            <div class="e4-fluxo-no">Instalar CodeQL</div><div class="e4-fluxo-seta">→</div>
-            <div class="e4-fluxo-no">Validar</div><div class="e4-fluxo-seta">→</div>
-            <div class="e4-fluxo-no">Criar database</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Instalar e validar</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Preparar projeto</div><div class="e4-fluxo-seta">→</div>
             <div class="e4-fluxo-no">Executar consultas</div><div class="e4-fluxo-seta">→</div>
-            <div class="e4-fluxo-no">Interpretar resultados</div><div class="e4-fluxo-seta">→</div>
-            <div class="e4-fluxo-no">Registrar conclusões</div>
+            <div class="e4-fluxo-no">Investigar</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Ampliar com IA</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Validar</div><div class="e4-fluxo-seta">→</div>
+            <div class="e4-fluxo-no">Registrar evidências</div>
           </div>
 
           <!-- PASSO 1: COMPONENTES -->
@@ -2120,7 +2180,7 @@ git push</code></pre>
               </table>
               <div class="e4-box">
                 <div class="e4-box-label">Atenção</div>
-                <p style="margin:0">Utilizaremos o <strong>bundle oficial</strong> em vez de instalar componentes separadamente. <strong>Não execute</strong> <code>npm install codeql</code> — esse comando não corresponde ao procedimento oficial.</p>
+                <p style="margin:0">Utilizaremos o <strong>bundle oficial</strong> em vez de instalar componentes separadamente. <strong>Não execute</strong> <code>npm install codeql</code>: esse comando não corresponde ao procedimento oficial.</p>
               </div>
             </div>
           </details>
@@ -2160,14 +2220,14 @@ git push</code></pre>
           <details class="e4-step">
             <summary><span class="e4-step-num">3</span> Licenciamento e disponibilidade</summary>
             <div class="e4-corpo">
-              <p><strong>Situação A — CodeQL CLI local:</strong> A CLI pode ser instalada e utilizada nas condições previstas pelos termos de licenciamento. Os termos públicos contemplam pesquisa acadêmica, demonstração e análise de código aberto. A possibilidade técnica não representa autorização irrestrita para analisar qualquer código privado.</p>
-              <p><strong>Situação B — GitHub Code Scanning:</strong> A integração em repositórios privados possui condições próprias. A presença do GitHub Actions não garante acesso ao Code Scanning em repositórios privados.</p>
-              <p><strong>Situação C — Demonstração acadêmica autorizada:</strong> A equipe pode utilizar um exemplo independente, um repositório público autorizado ou resultados disponibilizados pelo professor.</p>
+              <p><strong>Situação A, CodeQL CLI local:</strong> A CLI pode ser instalada e utilizada nas condições previstas pelos termos de licenciamento. Os termos públicos contemplam pesquisa acadêmica, demonstração e análise de código aberto. A possibilidade técnica não representa autorização irrestrita para analisar qualquer código privado.</p>
+              <p><strong>Situação B, GitHub Code Scanning:</strong> A integração em repositórios privados possui condições próprias. A presença do GitHub Actions não garante acesso ao Code Scanning em repositórios privados.</p>
+              <p><strong>Situação C, demonstração acadêmica autorizada:</strong> A equipe pode utilizar um exemplo independente, um repositório público autorizado ou resultados disponibilizados pelo professor.</p>
               <div class="e4-box">
                 <div class="e4-box-label">Links oficiais</div>
                 <p style="margin:0">
-                  Termos: <a href="https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md" target="_blank" rel="noopener">github.com/github/codeql-cli-binaries — LICENSE.md</a><br>
-                  Documentação: <a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli" target="_blank" rel="noopener">docs.github.com — set-up-codeql-cli</a>
+                  Termos: <a href="https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md" target="_blank" rel="noopener">github.com/github/codeql-cli-binaries: LICENSE.md</a><br>
+                  Documentação: <a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli" target="_blank" rel="noopener">docs.github.com: set-up-codeql-cli</a>
                 </p>
               </div>
             </div>
@@ -2200,13 +2260,13 @@ git push</code></pre>
                   <tr><td>Linux ARM64</td><td><code>codeql-bundle-linux-arm64.tar.gz</code></td></tr>
                 </tbody>
               </table>
-              <p>Os arquivos <code>.tar.gz</code> e <code>.tar.zst</code> contêm os mesmos componentes para a mesma plataforma e versão. Este guia utiliza <code>.tar.gz</code> para simplificar a descompressão. Não baixe o bundle que reúne todas as plataformas — essa modalidade está sendo descontinuada.</p>
+              <p>Os arquivos <code>.tar.gz</code> e <code>.tar.zst</code> contêm os mesmos componentes para a mesma plataforma e versão. Este guia utiliza <code>.tar.gz</code> para simplificar a descompressão. Não baixe o bundle que reúne todas as plataformas; essa modalidade está sendo descontinuada.</p>
             </div>
           </details>
 
           <!-- PASSO 5: INSTALAÇÃO POR SO -->
           <details class="e4-step" open>
-            <summary><span class="e4-step-num">5</span> Instalação — selecione o sistema operacional</summary>
+            <summary><span class="e4-step-num">5</span> Instalação: selecione o sistema operacional</summary>
             <div class="e4-corpo">
               <div class="e4-os-sel" id="e4-os-sel" role="group" aria-label="Sistema operacional">
                 <button class="e4-os-btn" data-e4-os="windows" aria-pressed="true" type="button">Windows</button>
@@ -2215,7 +2275,7 @@ git push</code></pre>
               </div>
 
               <div data-e4-os-block="windows">
-                <h4>Windows — descompressão e posicionamento</h4>
+                <h4>Windows: descompressão e posicionamento</h4>
                 <p>Recomendamos <span class="tt" data-tip="Terminal moderno da Microsoft disponível no Windows 10 e 11">Windows Terminal</span> com PowerShell 7+. Abra o terminal <strong>sem</strong> elevar privilégios de administrador.</p>
                 <p>Descompacte o bundle com PowerShell:</p>
                 <div class="pre-wrap">
@@ -2235,7 +2295,7 @@ git push</code></pre>
               </div>
 
               <div data-e4-os-block="macos" hidden>
-                <h4>macOS — descompressão e posicionamento</h4>
+                <h4>macOS: descompressão e posicionamento</h4>
                 <p>Verifique a arquitetura antes de baixar:</p>
                 <div class="pre-wrap">
                   <button class="copy-btn" type="button">Copiar</button>
@@ -2251,7 +2311,7 @@ tar -xzf ~/Downloads/codeql-bundle-osx64.tar.gz -C ~/codeql-bundle</code></pre>
               </div>
 
               <div data-e4-os-block="linux" hidden>
-                <h4>Linux — descompressão e posicionamento</h4>
+                <h4>Linux: descompressão e posicionamento</h4>
                 <p>Verifique a arquitetura:</p>
                 <div class="pre-wrap">
                   <button class="copy-btn" type="button">Copiar</button>
@@ -2302,7 +2362,7 @@ tar -xzf ~/Downloads/codeql-bundle-linux64.tar.gz -C ~/codeql-bundle</code></pre
                   <button class="copy-btn" type="button">Copiar</button>
                   <pre><code>export PATH="$HOME/codeql-bundle/codeql:$PATH"</code></pre>
                 </div>
-                <p><strong>Permanente (zsh — padrão no macOS Catalina e posteriores):</strong></p>
+                <p><strong>Permanente (zsh, padrão no macOS Catalina e posteriores):</strong></p>
                 <div class="pre-wrap">
                   <button class="copy-btn" type="button">Copiar</button>
                   <pre><code>echo 'export PATH="$HOME/codeql-bundle/codeql:$PATH"' &gt;&gt; ~/.zshrc
@@ -2371,198 +2431,962 @@ macOS/Linux: /home/&lt;usuario&gt;/codeql-bundle/codeql/codeql</code></pre>
             </div>
           </details>
 
-          <!-- PASSO 9: ESTRUTURA DE DIRETÓRIOS -->
-          <details class="e4-step">
-            <summary><span class="e4-step-num">9</span> Estrutura de diretórios recomendada</summary>
+          <!-- COMPONENTE: 3 MOMENTOS DA ATIVIDADE PRÁTICA -->
+          <div class="e4-box" style="margin:1.5rem 0 1rem" id="e4-momentos">
+            <div class="e4-box-label">Três momentos da atividade prática</div>
+            <div class="e4-moments">
+              <div class="e4-moment">
+                <div class="e4-moment-num">1</div>
+                <div class="e4-moment-title">Executar</div>
+                <p style="margin:0;font-size:.88rem">Utilize as consultas fornecidas para realizar uma análise estática do código-fonte da API de pedidos.</p>
+              </div>
+              <div class="e4-moment">
+                <div class="e4-moment-num">2</div>
+                <div class="e4-moment-title">Investigar</div>
+                <p style="margin:0;font-size:.88rem">Analise os resultados, navegue até os arquivos e investigue se as ocorrências representam condições relevantes.</p>
+              </div>
+              <div class="e4-moment">
+                <div class="e4-moment-num">3</div>
+                <div class="e4-moment-title">Ampliar</div>
+                <p style="margin:0;font-size:.88rem">Modifique pelo menos duas consultas para investigar novas condições. Utilize IA como apoio à implementação e à auditoria.</p>
+              </div>
+            </div>
+            <p style="margin:.75rem 0 0">
+              <a class="e4-cta" href="#e4-pratica" id="e4-cta-pratica">Já configurei o CodeQL: iniciar atividade prática</a>
+            </p>
+          </div>
+
+          <!-- PASSO 9: PREPARAÇÃO DO PROJETO -->
+          <details class="e4-step" id="e4-pratica">
+            <summary><span class="e4-step-num">9</span> Preparando o projeto para executar consultas CodeQL</summary>
             <div class="e4-corpo">
+              <p>Nesta atividade, utilizaremos o código-fonte da API de pedidos que você já investigou nas etapas anteriores. Não será necessário criar uma aplicação de demonstração independente; as consultas serão executadas diretamente sobre uma representação do código do projeto.</p>
+              <p>Para realizar a análise estática, não é necessário iniciar o servidor Express, o Docker ou o PostgreSQL.</p>
+              <div class="e4-box">
+                <div class="e4-box-label">Shells suportados</div>
+                <p style="margin:0">Os comandos Bash apresentados nesta atividade podem ser executados no Git Bash do Windows, no Bash do Linux ou no terminal macOS. Os comandos CodeQL de uma única linha também funcionam no PowerShell. Comandos específicos para PowerShell estão identificados.</p>
+              </div>
+
+              <h4>9.1 Abrir o projeto</h4>
+              <p>Abra no VS Code a pasta raiz do repositório da equipe. Abra o terminal integrado e verifique se está no diretório correto.</p>
+              <p>Bash / Git Bash:</p>
               <div class="pre-wrap">
                 <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>codeql-etapa4/
-├── databases/
-│   └── demo-js/          ← CodeQL Database (não é o PostgreSQL da API)
-├── queries/
+                <pre><code>pwd
+ls</code></pre>
+              </div>
+              <p>PowerShell:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>Get-Location
+Get-ChildItem</code></pre>
+              </div>
+              <p>A pasta deverá conter elementos como <code>src/</code>, <code>prisma/</code> e <code>package.json</code>.</p>
+
+              <h4>9.2 Verificar o ambiente</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql version
+codeql resolve languages
+codeql resolve packs
+node --version</code></pre>
+              </div>
+              <p>Esses comandos verificam a disponibilidade da CLI, dos extratores, das bibliotecas e do Node.js. Caso algum falhe, consulte os passos 1 a 8.</p>
+
+              <h4>9.3 Criar a estrutura de diretórios</h4>
+              <p>A estrutura de trabalho ficará assim:</p>
+              <div class="pre-wrap"><pre class="e4-tree"><code><span class="e4-tree-dir">case-auditoria-api/</span>   <span class="e4-tree-note">(raiz do projeto)</span>
+├── src/
+├── prisma/
+├── <span class="e4-tree-dir">codeql/</span>
 │   ├── qlpack.yml
-│   ├── localizar-exec.ql
-│   └── localizar-child-process.ql
-├── results/
-│   ├── resultado.sarif
-│   └── resultado.csv
-└── codigo-fonte/         ← código a ser analisado</code></pre>
+│   ├── <span class="e4-tree-dir">queries/</span>
+│   │   ├── <span class="e4-tree-file">01-sql-bruto.ql</span>
+│   │   ├── <span class="e4-tree-file">02-fluxo-sql.ql</span>
+│   │   ├── <span class="e4-tree-file">03-consulta-por-id.ql</span>
+│   │   ├── <span class="e4-tree-file">04-atualizacao-registro.ql</span>
+│   │   └── <span class="e4-tree-file">05-schema-permissivo.ql</span>
+│   └── <span class="e4-tree-dir">variants/</span>              <span class="e4-tree-note">(suas versões modificadas)</span>
+├── <span class="e4-tree-dir">reports/</span>
+├── <span class="e4-tree-dir">entregas/</span>
+└── package.json
+<span class="e4-tree-dir">../codeql-db-lab/</span>         <span class="e4-tree-note">(gerado pelo CodeQL, fora do projeto)</span></code></pre></div>
+
+              <p>Bash / Git Bash:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>mkdir -p codeql/queries codeql/variants reports
+
+touch codeql/qlpack.yml \
+      codeql/queries/01-sql-bruto.ql \
+      codeql/queries/02-fluxo-sql.ql \
+      codeql/queries/03-consulta-por-id.ql \
+      codeql/queries/04-atualizacao-registro.ql \
+      codeql/queries/05-schema-permissivo.ql</code></pre>
+              </div>
+              <p>PowerShell:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>New-Item -ItemType Directory -Force -Path codeql/queries, codeql/variants, reports
+
+$arquivos = @(
+  "codeql/qlpack.yml",
+  "codeql/queries/01-sql-bruto.ql",
+  "codeql/queries/02-fluxo-sql.ql",
+  "codeql/queries/03-consulta-por-id.ql",
+  "codeql/queries/04-atualizacao-registro.ql",
+  "codeql/queries/05-schema-permissivo.ql"
+)
+foreach ($f in $arquivos) {
+  if (-not (Test-Path $f)) { New-Item -ItemType File -Path $f }
+}</code></pre>
               </div>
               <div class="e4-box">
-                <div class="e4-box-label">Atenção importante</div>
-                <p style="margin:0">A <span class="tt" data-tip="Representação consultável gerada pelo CodeQL a partir do código-fonte">CodeQL Database</span> é gerada pelo CodeQL a partir do código. Ela <strong>não é</strong> o banco de dados PostgreSQL utilizado pela API do projeto.</p>
+                <div class="e4-box-label">Atenção</div>
+                <p style="margin:0">Crie a database em <code>../codeql-db-lab/</code>, <strong>fora</strong> do diretório do código analisado. A pasta <code>variants/</code> será utilizada pelas consultas modificadas nos desafios práticos.</p>
               </div>
+              <table class="e4-tbl" style="margin-top:.75rem">
+                <thead><tr><th>Diretório</th><th>Finalidade</th></tr></thead>
+                <tbody>
+                  <tr><td><code>codeql/queries/</code></td><td>Consultas disponibilizadas nesta atividade</td></tr>
+                  <tr><td><code>codeql/variants/</code></td><td>Consultas modificadas pela equipe</td></tr>
+                  <tr><td><code>reports/</code></td><td>Relatórios SARIF gerados pelas análises</td></tr>
+                  <tr><td><code>entregas/</code></td><td>Registros de investigação e conclusões</td></tr>
+                  <tr><td><code>../codeql-db-lab/</code></td><td>Base CodeQL gerada a partir do código-fonte</td></tr>
+                </tbody>
+              </table>
             </div>
           </details>
 
-          <!-- PASSO 10: CRIAR DATABASE -->
+          <!-- PASSO 10: CONSULTAS CODEQL DISPONIBILIZADAS -->
           <details class="e4-step">
-            <summary><span class="e4-step-num">10</span> Criar a CodeQL Database</summary>
+            <summary><span class="e4-step-num">10</span> Consultas prontas para investigar a API</summary>
             <div class="e4-corpo">
-              <p>Execute a partir do diretório <code>codeql-etapa4/</code>:</p>
+              <p>Nesta parte da atividade, você receberá cinco consultas CodeQL previamente estruturadas. Seu papel será compreender o que elas procuram, executá-las e investigar os resultados sobre o código da aplicação. Posteriormente, essas consultas servirão como ponto de partida para os desafios práticos.</p>
+
+              <h4>10.1 Configurar o Query Pack</h4>
+              <p>Salve o conteúdo abaixo em <code>codeql/qlpack.yml</code>:</p>
+              <div class="pre-wrap" id="e4-qlpack-block">
+                <button class="copy-btn" type="button">Copiar</button>
+                <button class="copy-btn" type="button" data-e4-dl="qlpack.yml" style="margin-left:.4rem">Baixar</button>
+                <pre><code>name: cesar-school/appsec-lab
+version: 0.0.1
+
+dependencies:
+  codeql/javascript-all: "*"</code></pre>
+              </div>
+              <p>O <code>qlpack.yml</code> identifica o pacote de consultas e declara a biblioteca necessária para analisar JavaScript e TypeScript. Após salvar o arquivo, instale as dependências:</p>
               <div class="pre-wrap">
                 <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>codeql database create ./databases/demo-js --language=javascript-typescript --source-root=./codigo-fonte --build-mode=none</code></pre>
+                <pre><code>codeql pack install ./codeql</code></pre>
+              </div>
+              <p>Em caso de incompatibilidade de versão, verifique as bibliotecas presentes no bundle e selecione uma versão compatível com a CLI instalada. Para reproduzir a análise posteriormente, registre a versão utilizada e preserve o arquivo de lock gerado.</p>
+
+              <h4>10.2 Visão geral das consultas</h4>
+              <table class="e4-tbl">
+                <thead><tr><th>Consulta</th><th>Tipo</th><th>O que procura</th><th>Contexto de investigação</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Q01</strong></td><td>Estrutural</td><td>Operações de SQL bruto</td><td>Injeção SQL</td></tr>
+                  <tr><td><strong>Q02</strong></td><td>Fluxo de dados</td><td>Entradas remotas que influenciam SQL bruto</td><td>Injeção SQL</td></tr>
+                  <tr><td><strong>Q03</strong></td><td>Estrutural</td><td>Consultas individuais de registros</td><td>Autorização contextual</td></tr>
+                  <tr><td><strong>Q04</strong></td><td>Estrutural</td><td>Operações de atualização</td><td>Autorização e alteração indevida de campos</td></tr>
+                  <tr><td><strong>Q05</strong></td><td>Estrutural</td><td>Schemas que utilizam <code>passthrough</code></td><td>Validação e Mass Assignment</td></tr>
+                </tbody>
+              </table>
+
+              <!-- Q01 -->
+              <details class="e4-qstep">
+                <summary><span class="e4-q-badge">Q01</span> Identificação de operações de SQL bruto &mdash; <code>01-sql-bruto.ql</code></summary>
+                <div class="e4-corpo">
+                  <p>Localiza expressões de chamada a métodos identificados pelos nomes <code>$queryRawUnsafe</code> e <code>$executeRawUnsafe</code>.</p>
+                  <div class="pre-wrap">
+                    <button class="copy-btn" type="button">Copiar</button>
+                    <button class="copy-btn" type="button" data-e4-dl="01-sql-bruto.ql" style="margin-left:.4rem">Baixar</button>
+                    <pre><code>/**
+ * @name Operacao de SQL bruto
+ * @description Identifica chamadas a metodos de SQL bruto
+ *              que exigem investigacao contextual.
+ * @kind problem
+ * @problem.severity warning
+ * @id cesar-school/sql-bruto
+ */
+
+import javascript
+
+from MethodCallExpr call
+where
+  call.getMethodName() = "$queryRawUnsafe"
+  or
+  call.getMethodName() = "$executeRawUnsafe"
+select call,
+  "Operacao de SQL bruto identificada. Investigue a construcao da consulta."</code></pre>
+                  </div>
+                  <table class="e4-tbl">
+                    <thead><tr><th>Elemento</th><th>Finalidade</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>import javascript</code></td><td>Importa as bibliotecas da linguagem investigada</td></tr>
+                      <tr><td><code>MethodCallExpr</code></td><td>Representa uma expressão de chamada de método</td></tr>
+                      <tr><td><code>from</code></td><td>Define os elementos pesquisados</td></tr>
+                      <tr><td><code>where</code></td><td>Estabelece as condições da busca</td></tr>
+                      <tr><td><code>getMethodName()</code></td><td>Obtém o nome do método quando identificável</td></tr>
+                      <tr><td><code>select</code></td><td>Define as informações retornadas</td></tr>
+                    </tbody>
+                  </table>
+                  <p><strong>O que investigar:</strong> Qual argumento é recebido pelo método? Como a consulta SQL foi construída? Existem valores provenientes de uma requisição HTTP? Os valores são transmitidos de forma parametrizada?</p>
+                  <div class="e4-box">
+                    <div class="e4-box-label">Limitação</div>
+                    <p style="margin:0">A consulta identifica métodos pelo nome, não comprova a identidade do objeto receptor e não rastreia a origem dos argumentos. A presença de uma ocorrência não confirma injeção SQL. Relacionar a investigação ao módulo de relatórios e ao RN-09, quando aplicável.</p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Q02 -->
+              <details class="e4-qstep">
+                <summary><span class="e4-q-badge">Q02</span> Fluxo de dados até operações de SQL bruto &mdash; <code>02-fluxo-sql.ql</code></summary>
+                <div class="e4-corpo">
+                  <p>Investiga se dados provenientes de origens remotas reconhecidas pelo CodeQL conseguem influenciar o primeiro argumento das operações de SQL bruto selecionadas.</p>
+                  <div class="pre-wrap">
+                    <button class="copy-btn" type="button">Copiar</button>
+                    <button class="copy-btn" type="button" data-e4-dl="02-fluxo-sql.ql" style="margin-left:.4rem">Baixar</button>
+                    <pre><code>/**
+ * @name Entrada remota em SQL bruto
+ * @description Investiga trajetorias de dados remotos
+ *              ate argumentos de consultas SQL brutas.
+ * @kind path-problem
+ * @problem.severity warning
+ * @id cesar-school/fluxo-sql
+ * @tags security
+ *       external/cwe/cwe-089
+ */
+
+import javascript
+import semmle.javascript.security.dataflow.RemoteFlowSources
+
+module SqlFlowConfig implements DataFlow::ConfigSig {
+
+  predicate isSource(DataFlow::Node source) {
+    source instanceof RemoteFlowSource
+  }
+
+  predicate isSink(DataFlow::Node sink) {
+    exists(DataFlow::MethodCallNode call |
+      (
+        call.getMethodName() = "$queryRawUnsafe"
+        or
+        call.getMethodName() = "$executeRawUnsafe"
+      )
+      and
+      sink = call.getArgument(0)
+    )
+  }
+}
+
+module SqlFlow =
+  TaintTracking::Global&lt;SqlFlowConfig&gt;;
+
+import SqlFlow::PathGraph
+
+from SqlFlow::PathNode source,
+     SqlFlow::PathNode sink
+
+where SqlFlow::flowPath(source, sink)
+
+select sink.getNode(), source, sink,
+  "Entrada remota influencia uma consulta SQL bruta."</code></pre>
+                  </div>
+                  <table class="e4-tbl">
+                    <thead><tr><th>Elemento</th><th>Finalidade</th></tr></thead>
+                    <tbody>
+                      <tr><td><code>DataFlow::ConfigSig</code></td><td>Define a configuração da análise</td></tr>
+                      <tr><td><code>isSource</code></td><td>Identifica as origens investigadas</td></tr>
+                      <tr><td><code>RemoteFlowSource</code></td><td>Representa entradas remotas reconhecidas pelos modelos</td></tr>
+                      <tr><td><code>isSink</code></td><td>Identifica os destinos investigados</td></tr>
+                      <tr><td><code>getArgument(0)</code></td><td>Seleciona o primeiro argumento da operação</td></tr>
+                      <tr><td><code>TaintTracking::Global</code></td><td>Rastreia globalmente a influência de dados</td></tr>
+                      <tr><td><code>PathGraph</code></td><td>Disponibiliza a representação das trajetórias</td></tr>
+                      <tr><td><code>flowPath</code></td><td>Seleciona trajetórias entre source e sink</td></tr>
+                      <tr><td><code>path-problem</code></td><td>Permite representar resultados com trajetórias</td></tr>
+                    </tbody>
+                  </table>
+                  <p><strong>O que investigar:</strong> Qual foi a origem identificada? Por quais funções o valor passou? Quais transformações ocorreram? O valor influencia a estrutura do SQL ou somente um parâmetro? Existem controles suficientes?</p>
+                  <div class="e4-box">
+                    <div class="e4-box-label">Limitação</div>
+                    <p style="margin:0">A consulta não possui modelos específicos para todas as validações da aplicação e não comprova que os métodos identificados pertencem ao Prisma. Um fluxo encontrado representa uma trajetória que precisa ser investigada.</p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Q03 -->
+              <details class="e4-qstep">
+                <summary><span class="e4-q-badge">Q03</span> Consultas individuais de registros &mdash; <code>03-consulta-por-id.ql</code></summary>
+                <div class="e4-corpo">
+                  <p>Localiza chamadas a métodos de consulta individual de registros.</p>
+                  <div class="pre-wrap">
+                    <button class="copy-btn" type="button">Copiar</button>
+                    <button class="copy-btn" type="button" data-e4-dl="03-consulta-por-id.ql" style="margin-left:.4rem">Baixar</button>
+                    <pre><code>/**
+ * @name Consulta individual de recurso
+ * @description Identifica consultas individuais que
+ *              exigem revisao dos controles de autorizacao.
+ * @kind problem
+ * @problem.severity recommendation
+ * @id cesar-school/consulta-por-id
+ */
+
+import javascript
+
+from MethodCallExpr call
+where
+  call.getMethodName() = "findUnique"
+  or
+  call.getMethodName() = "findUniqueOrThrow"
+select call,
+  "Consulta individual identificada. Verifique a autorizacao contextual."</code></pre>
+                  </div>
+                  <p><strong>O que investigar:</strong> O usuário está autorizado a consultar o recurso? O recurso pertence à organização do usuário? Existe uma condição de titularidade? A autorização ocorre antes da devolução dos dados? Relacionar aos requisitos RN-02, RN-03 e RN-07.</p>
+                  <div class="e4-box">
+                    <div class="e4-box-label">Limitação</div>
+                    <p style="margin:0">Consultar um recurso por identificador é uma operação legítima. A consulta não identifica automaticamente ausência de autorização nem confirma IDOR ou BOLA.</p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Q04 -->
+              <details class="e4-qstep">
+                <summary><span class="e4-q-badge">Q04</span> Operações de atualização de registros &mdash; <code>04-atualizacao-registro.ql</code></summary>
+                <div class="e4-corpo">
+                  <p>Localiza chamadas a métodos associados à atualização de registros.</p>
+                  <div class="pre-wrap">
+                    <button class="copy-btn" type="button">Copiar</button>
+                    <button class="copy-btn" type="button" data-e4-dl="04-atualizacao-registro.ql" style="margin-left:.4rem">Baixar</button>
+                    <pre><code>/**
+ * @name Atualizacao de registro
+ * @description Identifica operacoes de atualizacao
+ *              que exigem revisao de autorizacao e validacao.
+ * @kind problem
+ * @problem.severity recommendation
+ * @id cesar-school/atualizacao-registro
+ */
+
+import javascript
+
+from MethodCallExpr call
+where
+  call.getMethodName() = "update"
+  or
+  call.getMethodName() = "updateMany"
+  or
+  call.getMethodName() = "upsert"
+select call,
+  "Operacao de escrita identificada. Investigue autorizacao e campos permitidos."</code></pre>
+                  </div>
+                  <p><strong>O que investigar:</strong> Quais campos podem ser modificados? Os dados foram validados? Existe controle de organização e titularidade? O estado do pedido permite a operação? Existe autorização antes da atualização? Relacionar principalmente aos requisitos RN-05, RN-06, RN-07 e RN-08.</p>
+                  <div class="e4-box">
+                    <div class="e4-box-label">Limitação</div>
+                    <p style="margin:0">A consulta identifica chamadas pelo nome e não verifica automaticamente se a operação é legítima ou se pertence ao Prisma.</p>
+                  </div>
+                </div>
+              </details>
+
+              <!-- Q05 -->
+              <details class="e4-qstep">
+                <summary><span class="e4-q-badge">Q05</span> Schemas de validação permissivos &mdash; <code>05-schema-permissivo.ql</code></summary>
+                <div class="e4-corpo">
+                  <p>Localiza chamadas ao método <code>passthrough</code>. Em um schema Zod, esse método pode permitir a preservação de propriedades não declaradas originalmente.</p>
+                  <div class="pre-wrap">
+                    <button class="copy-btn" type="button">Copiar</button>
+                    <button class="copy-btn" type="button" data-e4-dl="05-schema-permissivo.ql" style="margin-left:.4rem">Baixar</button>
+                    <pre><code>/**
+ * @name Schema de validacao permissivo
+ * @description Identifica chamadas a passthrough
+ *              para investigacao de propriedades adicionais.
+ * @kind problem
+ * @problem.severity warning
+ * @id cesar-school/schema-permissivo
+ */
+
+import javascript
+
+from MethodCallExpr call
+where call.getMethodName() = "passthrough"
+select call,
+  "Verifique se propriedades adicionais podem chegar a operacoes de escrita."</code></pre>
+                  </div>
+                  <p><strong>O que investigar:</strong> Quais propriedades o schema declara? Propriedades adicionais permanecem no objeto validado? O objeto resultante chega a uma operação de persistência? Existe uma seleção explícita dos campos permitidos? Campos administrativos podem ser modificados indevidamente? Relacionar principalmente aos requisitos RN-05 e RN-06.</p>
+                  <div class="e4-box">
+                    <div class="e4-box-label">Limitação</div>
+                    <p style="margin:0">Um schema permissivo não é necessariamente uma vulnerabilidade. É necessário investigar como os dados são utilizados posteriormente.</p>
+                  </div>
+                </div>
+              </details>
+
+              <h4 style="margin-top:1.25rem">10.3 Baixar os arquivos</h4>
+              <div class="e4-dl-card">
+                <div>
+                  <div class="e4-box-label">Pacote completo</div>
+                  <p style="margin:.25rem 0 0;font-size:.9rem">Contém <code>qlpack.yml</code> + 5 consultas prontas. Extraia na raiz do projeto, mantendo a pasta <code>codeql/</code>.</p>
+                </div>
+                <a class="copy-btn" id="e4-dl-all" href="consultas_codeql_aula4.zip" download style="flex-shrink:0;text-decoration:none">Baixar consultas CodeQL (.zip)</a>
+              </div>
+
+              <h4>10.4 Verificar as consultas</h4>
+              <p>Após salvar os arquivos e instalar as dependências:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql query compile --check-only ./codeql/queries</code></pre>
+              </div>
+              <p>O comando verifica a validade das consultas QL sem executar a análise. Resolva erros de compilação antes de prosseguir.</p>
+            </div>
+          </details>
+
+          <!-- PASSO 11: CRIAÇÃO DA DATABASE -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">11</span> Preparando a representação do código da API</summary>
+            <div class="e4-corpo">
+              <p>Antes de criar a database, registre a versão exata do código analisado:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>git rev-parse HEAD
+git status --short</code></pre>
+              </div>
+              <p>Mudanças locais também podem influenciar o conteúdo da database e precisam ser documentadas.</p>
+
+              <h4>11.1 Criar a database</h4>
+              <p>Execute a partir da raiz do projeto:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql database create ../codeql-db-lab --language=javascript-typescript --source-root=. --build-mode=none</code></pre>
               </div>
               <table class="e4-tbl">
                 <thead><tr><th>Parâmetro</th><th>Finalidade</th></tr></thead>
                 <tbody>
-                  <tr><td><code>./databases/demo-js</code></td><td>Diretório onde a database será criada (deve estar fora do código-fonte)</td></tr>
-                  <tr><td><code>--language=javascript-typescript</code></td><td>Seleciona o extrator para JavaScript e TypeScript</td></tr>
-                  <tr><td><code>--source-root=./codigo-fonte</code></td><td>Define o diretório raiz do código a ser analisado</td></tr>
-                  <tr><td><code>--build-mode=none</code></td><td>Não monitora um processo de build — adequado para JS/TS</td></tr>
+                  <tr><td><code>../codeql-db-lab</code></td><td>Diretório de destino (fora do código analisado)</td></tr>
+                  <tr><td><code>--language=javascript-typescript</code></td><td>Seleciona o extrator para JS e TypeScript</td></tr>
+                  <tr><td><code>--source-root=.</code></td><td>Define a raiz do código analisado</td></tr>
+                  <tr><td><code>--build-mode=none</code></td><td>Dispensa monitoramento de build (adequado para JS/TS)</td></tr>
                 </tbody>
               </table>
-            </div>
-          </details>
-
-          <!-- PASSO 11: ANÁLISE PADRÃO -->
-          <details class="e4-step">
-            <summary><span class="e4-step-num">11</span> Executar análise padrão e ampliada</summary>
-            <div class="e4-corpo">
-              <p>Suíte padrão de code scanning:</p>
-              <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>codeql database analyze ./databases/demo-js codeql/javascript-queries:codeql-suites/javascript-code-scanning.qls --format=sarif-latest --output=./results/resultado.sarif</code></pre>
-              </div>
-              <p>Suíte ampliada com mais regras de segurança:</p>
-              <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>codeql database analyze ./databases/demo-js codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=./results/resultado-extended.sarif</code></pre>
-              </div>
-              <table class="e4-tbl">
-                <thead><tr><th>Query Suite</th><th>Escopo</th></tr></thead>
-                <tbody>
-                  <tr><td><code>javascript-code-scanning.qls</code></td><td>Conjunto padrão utilizado pelo GitHub Code Scanning</td></tr>
-                  <tr><td><code>javascript-security-extended.qls</code></td><td>Conjunto ampliado com regras adicionais de segurança</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-
-          <!-- PASSO 12: CONSULTAS QL -->
-          <details class="e4-step">
-            <summary><span class="e4-step-num">12</span> Escrever e executar consultas QL</summary>
-            <div class="e4-corpo">
-              <h4>Arquivo qlpack.yml</h4>
-              <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>name: treinamento/javascript-auditoria
-version: 0.0.1
-dependencies:
-  codeql/javascript-all: "*"</code></pre>
+              <div class="e4-box">
+                <div class="e4-box-label">Durante a execução</div>
+                <p style="margin:0">Poderão aparecer mensagens de inicialização, extração e finalização. A mensagem <code>Single-threaded extraction</code>, isoladamente, não representa um erro.</p>
               </div>
 
-              <h4>Consulta: localizar chamadas a exec</h4>
+              <h4>11.2 Verificar a database</h4>
               <div class="pre-wrap">
                 <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>/**
- * @name Localizar chamadas a exec ou execSync
- * @kind problem
- * @id treinamento/localizar-exec
- */
-import javascript
-
-from CallExpr call
-where call.getCalleeName() = "exec"
-   or call.getCalleeName() = "execSync"
-select call, "Chamada a " + call.getCalleeName() + " encontrada."</code></pre>
+                <pre><code>codeql resolve database --format=json ../codeql-db-lab</code></pre>
               </div>
-              <p>Esta consulta localiza ocorrências estruturais. Uma ocorrência estrutural não é automaticamente uma vulnerabilidade — é um ponto de interesse para investigação.</p>
-
-              <h4>Consulta: localizar importações de child_process</h4>
+              <p>Bash / Git Bash:</p>
               <div class="pre-wrap">
                 <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>/**
- * @name Localizar usos de child_process
- * @kind problem
- * @id treinamento/localizar-child-process
- */
-import javascript
-
-from DataFlow::ModuleImportNode imp
-where imp.getPath() = "child_process"
-select imp, "Importação de child_process encontrada em " + imp.getFile().getBaseName()</code></pre>
+                <pre><code>cat ../codeql-db-lab/codeql-database.yml</code></pre>
               </div>
-
-              <h4>Exemplo independente para teste (demo.ts)</h4>
+              <p>PowerShell:</p>
               <div class="pre-wrap">
                 <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>// demo.ts — arquivo fictício para fins didáticos
-import { exec } from "child_process";
-
-function gerarRelatorio(tipo: string): void {
-  exec("report-tool --type=" + tipo, (err, stdout) =&gt; {
-    console.log(stdout);
-  });
-}
-
-gerarRelatorio("pdf");</code></pre>
+                <pre><code>Get-Content ../codeql-db-lab/codeql-database.yml</code></pre>
               </div>
-
-              <h4>Executar consulta e converter resultado</h4>
-              <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>codeql query run ./queries/localizar-exec.ql --database=./databases/demo-js --output=./results/exec.bqrs</code></pre>
-              </div>
-              <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>codeql bqrs decode ./results/exec.bqrs --format=csv --output=./results/exec.csv</code></pre>
+              <div class="e4-box">
+                <div class="e4-box-label">Reutilização da database</div>
+                <p style="margin:0"><strong>Não</strong> utilize <code>codeql database info</code>: esse subcomando não existe na CLI do bundle. Se a database já existe e corresponde à versão investigada, reutilize-a. Uma nova database só é necessária quando o código-fonte foi modificado.</p>
               </div>
             </div>
           </details>
 
-          <!-- PASSO 13: INTERPRETAR RESULTADOS -->
+          <!-- PASSO 12: EXECUÇÃO DAS CONSULTAS -->
           <details class="e4-step">
-            <summary><span class="e4-step-num">13</span> Interpretar resultados</summary>
+            <summary><span class="e4-step-num">12</span> Executando as consultas sobre o projeto</summary>
             <div class="e4-corpo">
               <table class="e4-tbl">
-                <thead><tr><th>Formato</th><th>Descrição</th><th>Uso</th></tr></thead>
+                <thead><tr><th>Forma</th><th>Finalidade</th></tr></thead>
                 <tbody>
-                  <tr><td><span class="tt" data-tip="Static Analysis Results Interchange Format: formato JSON padronizado para resultados de análise estática">SARIF</span></td><td>JSON padronizado com resultados e metadados</td><td>Integração com Code Scanning, SARIF Viewer</td></tr>
-                  <tr><td><span class="tt" data-tip="Formato binário de resultados utilizado internamente pelo CodeQL">BQRS</span></td><td>Formato binário do CodeQL</td><td>Consultas individuais</td></tr>
-                  <tr><td>CSV</td><td>Tabela de resultados convertida de BQRS</td><td>Análise em planilhas</td></tr>
+                  <tr><td>CodeQL CLI</td><td>Executar consultas e gerar relatórios SARIF</td></tr>
+                  <tr><td>Extensão CodeQL no VS Code</td><td>Explorar resultados e trajetórias interativamente</td></tr>
                 </tbody>
               </table>
 
-              <h4>Conceitos de fluxo de dados</h4>
+              <h4>12.1 Executar as cinco consultas</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code># Q01. Identificar operações de SQL bruto
+codeql database analyze ../codeql-db-lab ./codeql/queries/01-sql-bruto.ql --format=sarifv2.1.0 --output=./reports/01-sql-bruto.sarif
+
+# Q02. Investigar fluxo de dados até SQL bruto
+codeql database analyze ../codeql-db-lab ./codeql/queries/02-fluxo-sql.ql --format=sarifv2.1.0 --output=./reports/02-fluxo-sql.sarif
+
+# Q03. Identificar consultas por identificador
+codeql database analyze ../codeql-db-lab ./codeql/queries/03-consulta-por-id.ql --format=sarifv2.1.0 --output=./reports/03-consulta-por-id.sarif
+
+# Q04. Identificar operações de atualização
+codeql database analyze ../codeql-db-lab ./codeql/queries/04-atualizacao-registro.ql --format=sarifv2.1.0 --output=./reports/04-atualizacao-registro.sarif
+
+# Q05. Identificar schemas permissivos
+codeql database analyze ../codeql-db-lab ./codeql/queries/05-schema-permissivo.ql --format=sarifv2.1.0 --output=./reports/05-schema-permissivo.sarif</code></pre>
+              </div>
               <table class="e4-tbl">
-                <thead><tr><th>Conceito</th><th>Descrição</th></tr></thead>
+                <thead><tr><th>Elemento</th><th>Finalidade</th></tr></thead>
                 <tbody>
-                  <tr><td><span class="tt" data-tip="Ponto de entrada de dados externos na aplicação, como parâmetros de requisição HTTP">Source</span></td><td>Origem de dados externos (parâmetro de requisição, entrada do usuário)</td></tr>
-                  <tr><td><span class="tt" data-tip="Relações pelas quais a informação percorre funções, camadas e módulos">Propagação</span></td><td>Caminho percorrido pelos dados entre source e sink</td></tr>
-                  <tr><td><span class="tt" data-tip="Operação sensível onde dados externos podem causar impacto, como exec, query ou eval">Sink</span></td><td>Operação sensível onde os dados chegam (exec, query SQL, eval)</td></tr>
+                  <tr><td><code>database analyze</code></td><td>Executa e interpreta os resultados da consulta</td></tr>
+                  <tr><td><code>../codeql-db-lab</code></td><td>Define a database analisada</td></tr>
+                  <tr><td><code>./codeql/queries/...</code></td><td>Define a consulta executada</td></tr>
+                  <tr><td><code>--format=sarifv2.1.0</code></td><td>Define o formato de saída</td></tr>
+                  <tr><td><code>--output</code></td><td>Define o arquivo gerado</td></tr>
                 </tbody>
               </table>
-              <p>Um dado atravessar várias funções não significa automaticamente vulnerabilidade. A conclusão depende da semântica da operação, do controle dos valores, das validações existentes e das barreiras entre source e sink.</p>
-              <p>A chamada <code>exec("report-tool --type=" + tipo)</code> no arquivo <code>demo.ts</code> é uma ocorrência estrutural de interesse. A classificação como vulnerabilidade de injeção de comandos depende de: a função ser acessível externamente, o argumento receber valores arbitrários de usuários não autorizados e a ausência de validações ou listas de permitidos.</p>
-            </div>
-          </details>
+              <p>Caso uma consulta falhe, registre o erro, corrija a causa e repita a execução. Não utilize um relatório antigo como resultado de uma nova análise.</p>
 
-          <!-- PASSO 14: IA -->
-          <details class="e4-step">
-            <summary><span class="e4-step-num">14</span> Percurso de revisão assistida por IA</summary>
-            <div class="e4-corpo">
-              <p>A IA é introduzida <strong>depois</strong> da revisão manual independente e da etapa de análise estática. Uma ferramenta generativa pode sugerir hipóteses e apoiar a interpretação, mas também pode omitir controles, atribuir comportamentos inexistentes ou afirmar exploração sem prova.</p>
+              <h4>12.2 Gerar o relatório consolidado</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>codeql database analyze ../codeql-db-lab ./codeql/queries --format=sarifv2.1.0 --output=./reports/codeql-custom.sarif</code></pre>
+              </div>
+              <p>O comando executa o conjunto completo e consolida os resultados. Não inclua o diretório <code>variants/</code> nesta análise inicial.</p>
+
+              <h4>12.3 Conferir os arquivos</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>ls -lh reports/</code></pre>
+              </div>
+              <p>PowerShell: <code>Get-ChildItem reports/</code></p>
+              <p>Estrutura esperada após execuções bem-sucedidas:</p>
+              <div class="pre-wrap"><pre class="e4-tree"><code>reports/
+├── 01-sql-bruto.sarif
+├── 02-fluxo-sql.sarif
+├── 03-consulta-por-id.sarif
+├── 04-atualizacao-registro.sarif
+├── 05-schema-permissivo.sarif
+└── codeql-custom.sarif</code></pre></div>
+              <p>Os relatórios podem conter zero ou mais ocorrências. Zero resultados não significa ausência de vulnerabilidades.</p>
+
+              <h4>12.4 Explorar as consultas no VS Code</h4>
               <ol>
-                <li>Escolha trechos fictícios permitidos para análise. <strong>Não compartilhe</strong> <code>.env</code>, JWT, senhas, dados reais ou informações institucionais sensíveis.</li>
-                <li>Registre: nome da ferramenta, modelo, data, contexto e requisitos fornecidos.</li>
-                <li>Peça hipóteses com arquivo/função, requisito, condição de alcance e teste de confirmação ou refutação.</li>
-                <li>Preserve a resposta original e <strong>avalie cada afirmação</strong> lendo o código ou utilizando um teste real.</li>
-                <li>Classifique como confirmado, não confirmado ou inconclusivo, com evidência.</li>
-                <li>Compare as hipóteses com a revisão manual e as ferramentas de análise estática.</li>
+                <li>Abra a extensão CodeQL e localize o painel <strong>Databases</strong>.</li>
+                <li>Adicione a pasta <code>../codeql-db-lab</code> e selecione a database.</li>
+                <li>Abra a consulta <code>01-sql-bruto.ql</code>.</li>
+                <li>Clique com o botão direito e execute <strong>CodeQL: Run Query on Selected Database</strong>, ou use a Command Palette.</li>
+                <li>Explore o painel de resultados e navegue até a localização no código.</li>
+                <li>Repita com <code>02-fluxo-sql.ql</code> e explore as trajetórias quando disponíveis.</li>
               </ol>
-              <h4>Prompt didático de partida</h4>
+              <p>A extensão permite investigação interativa; os comandos CLI geram os artefatos SARIF utilizados nos registros.</p>
+
+              <h4>12.5 Análise complementar com suites oficiais</h4>
+              <details class="e4-qstep">
+                <summary><span class="e4-q-badge" style="background:var(--muted)">+</span> Análise complementar: consultas oficiais do CodeQL</summary>
+                <div class="e4-corpo">
+                  <p>Esta etapa é complementar e não obrigatória.</p>
+                  <div class="pre-wrap">
+                    <button class="copy-btn" type="button">Copiar</button>
+                    <pre><code>codeql database analyze ../codeql-db-lab codeql/javascript-queries:codeql-suites/javascript-code-scanning.qls --format=sarifv2.1.0 --output=./reports/codeql-default.sarif</code></pre>
+                  </div>
+                  <div class="pre-wrap">
+                    <button class="copy-btn" type="button">Copiar</button>
+                    <pre><code>codeql database analyze ../codeql-db-lab codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarifv2.1.0 --output=./reports/codeql-extended.sarif</code></pre>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <!-- PASSO 13: INVESTIGAÇÃO E INTERPRETAÇÃO -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">13</span> O que os resultados do CodeQL realmente demonstram?</summary>
+            <div class="e4-corpo">
+              <p>O objetivo não é apenas gerar arquivos SARIF. Você deverá investigar o significado de cada ocorrência e avaliar se ela representa uma condição relevante para a segurança da aplicação.</p>
+
+              <h4>13.1 Abrir os relatórios</h4>
+              <p>Abra o diretório <code>reports/</code> pelo Explorer do VS Code. Se o SARIF Viewer estiver instalado, selecione os resultados no painel correspondente. Como alternativa, consulte o JSON do arquivo SARIF diretamente.</p>
+
+              <h4>13.2 Identificar as evidências</h4>
+              <table class="e4-tbl">
+                <thead><tr><th>Informação</th><th>Onde procurar</th></tr></thead>
+                <tbody>
+                  <tr><td>Consulta responsável</td><td><code>ruleId</code></td></tr>
+                  <tr><td>Mensagem</td><td><code>message.text</code></td></tr>
+                  <tr><td>Arquivo</td><td><code>artifactLocation.uri</code></td></tr>
+                  <tr><td>Linha</td><td><code>region.startLine</code></td></tr>
+                  <tr><td>Nível da ocorrência</td><td><code>level</code> ou configuração padrão da regra</td></tr>
+                  <tr><td>Trajetória</td><td><code>codeFlows</code>, quando disponível</td></tr>
+                </tbody>
+              </table>
+
+              <h4>13.3 Comparar análise estrutural e análise de fluxo</h4>
+              <table class="e4-tbl">
+                <thead><tr><th></th><th>Q01: Estrutural</th><th>Q02: Fluxo de dados</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Pergunta</strong></td><td>Onde existem operações de SQL bruto?</td><td>Existem origens remotas que influenciam esses argumentos?</td></tr>
+                  <tr><td><strong>Resultado</strong></td><td>Localização de chamadas que satisfazem os critérios</td><td>Trajetórias identificadas pelos modelos de fluxo</td></tr>
+                  <tr><td><strong>Relação</strong></td><td colspan="2">Uma ocorrência de Q01 não precisa aparecer em Q02. Um argumento constante satisfaz Q01 sem trajetória de fluxo. A ausência em Q02 não prova segurança; pode haver limitações de cobertura.</td></tr>
+                </tbody>
+              </table>
+
+              <h4>13.4 Roteiro de investigação por consulta</h4>
+              <ol>
+                <li>Registre se a execução foi concluída.</li>
+                <li>Registre a quantidade de resultados observados.</li>
+                <li>Examine as localizações encontradas.</li>
+                <li>Identifique os requisitos relacionados.</li>
+                <li>Investigue os controles existentes.</li>
+                <li>Classifique as ocorrências com evidências.</li>
+                <li>Registre limitações.</li>
+              </ol>
               <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code>Você está revisando uma API fictícia usada para treinamento.
-Considere exclusivamente os arquivos e requisitos fornecidos.
-Proponha até cinco hipóteses de falhas de segurança.
-Para cada hipótese, indique: arquivo/função, requisito,
-condição de alcance, evidência necessária, teste negativo
-possível e limitações. Não invente resultados de execução.
-Não declare vulnerabilidade confirmada sem evidência.</code></pre>
+                <button class="copy-btn" type="button">Copiar tabela</button>
+                <pre><code>| Consulta | Execução | Quantidade | Arquivo/função investigada | Requisito | Classificação | Justificativa |
+|---|---|---:|---|---|---|---|
+| Q01 | | | | | | |
+| Q02 | | | | | | |
+| Q03 | | | | | | |
+| Q04 | | | | | | |
+| Q05 | | | | | | |</code></pre>
+              </div>
+              <p>Classificações disponíveis: <strong>Confirmado</strong>, <strong>Condição de interesse</strong>, <strong>Falso positivo</strong>, <strong>Inconclusivo</strong>. Diferencie essas classificações da situação da execução (concluída, não executada, interrompida).</p>
+            </div>
+          </details>
+
+          <!-- PASSO 14: ATIVIDADE PRÁTICA COM IA -->
+          <details class="e4-step">
+            <summary><span class="e4-step-num">14</span> Atividade prática: ampliação de consultas com apoio de IA</summary>
+            <div class="e4-corpo">
+
+              <h4>14.1 Enunciado da atividade</h4>
+              <div class="e4-box">
+                <div class="e4-box-label">O que fazer</div>
+                <p style="margin:0">Sua equipe deverá desenvolver <strong>pelo menos duas ampliações</strong> das consultas fornecidas, investigando condições não contempladas originalmente. Não será suficiente alterar apenas o título ou a mensagem; a alteração deverá modificar efetivamente os critérios de busca. Utilize IA como apoio, mas a equipe é responsável por validar tecnicamente as sugestões recebidas.</p>
+              </div>
+              <p>Não modifique os arquivos fornecidos em <code>codeql/queries/</code>. Salve as versões modificadas em <code>codeql/variants/</code>. Cada nova consulta deve ter <code>@name</code>, <code>@description</code>, <code>@id</code> próprios e critérios de busca efetivamente modificados.</p>
+
+              <!-- DESAFIO A -->
+              <div class="e4-desafio">
+                <div class="e4-desafio-label">Desafio A</div>
+                <h4 style="margin:.25rem 0 .5rem">Ampliar a investigação de operações de leitura</h4>
+                <p><strong>Consulta de partida:</strong> <code>codeql/queries/03-consulta-por-id.ql</code></p>
+                <p>A consulta original identifica apenas <code>findUnique</code> e <code>findUniqueOrThrow</code>. Amplie-a para incluir também <code>findFirst</code>, <code>findFirstOrThrow</code> e <code>findMany</code>.</p>
+                <table class="e4-tbl">
+                  <thead><tr><th>Requisito</th><th>Questão investigada</th></tr></thead>
+                  <tbody>
+                    <tr><td>RN-02</td><td>O CUSTOMER consulta somente recursos próprios e da sua organização?</td></tr>
+                    <tr><td>RN-03</td><td>APPROVER e MANAGER consultam somente recursos autorizados?</td></tr>
+                    <tr><td>RN-09</td><td>Os relatórios e buscas respeitam o isolamento organizacional?</td></tr>
+                  </tbody>
+                </table>
+                <div class="e4-desafio-flow" aria-label="Fluxo do Desafio A">
+                  <div class="e4-desafio-no">Consulta estrutural original (Q03)</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Ampliação dos métodos pesquisados</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Compilação e execução</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Comparação dos resultados</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Auditoria assistida por IA</div>
+                </div>
+
+                <h5 style="margin-top:.75rem">Passos</h5>
+                <p><strong>1. Criar uma cópia</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>cp -n codeql/queries/03-consulta-por-id.ql codeql/variants/03-leituras-ampliadas.ql</code></pre>
+                </div>
+                <p>PowerShell:</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>if (-not (Test-Path "codeql/variants/03-leituras-ampliadas.ql")) {
+  Copy-Item codeql/queries/03-consulta-por-id.ql codeql/variants/03-leituras-ampliadas.ql
+}</code></pre>
+                </div>
+
+                <p><strong>2. Compreender a condição original</strong></p>
+                <p>Trecho da consulta que você deverá ampliar:</p>
+                <div class="pre-wrap"><pre><code>where
+  call.getMethodName() = "findUnique"
+  or
+  call.getMethodName() = "findUniqueOrThrow"</code></pre></div>
+                <p>O operador <code>or</code> permite selecionar chamadas que satisfaçam uma das condições. Investigue como ampliar essa condição para incluir os novos métodos.</p>
+
+                <p><strong>3. Atualizar os metadados</strong>: altere os campos <code>@name</code>, <code>@description</code> e <code>@id</code> para refletir a nova finalidade.</p>
+
+                <p><strong>4. Utilizar IA para apoiar a implementação</strong></p>
+                <div class="e4-prompt-label">Prompt de desenvolvimento: Desafio A</div>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar prompt</button>
+                  <pre><code>Estou desenvolvendo uma consulta CodeQL para uma API REST
+de treinamento construída com TypeScript, Express e Prisma.
+
+Minha consulta original utiliza MethodCallExpr e
+getMethodName() para identificar operações de leitura.
+
+Quero ampliar sua cobertura para outras operações
+de leitura, preservando os critérios originais.
+
+A consulta original e os métodos que desejo incluir
+serão fornecidos abaixo.
+
+Ajude-me a:
+
+1. Compreender a condição where existente.
+2. Identificar quais partes precisam ser modificadas.
+3. Explicar como ampliar os critérios da busca.
+4. Revisar a implementação que eu desenvolver.
+5. Identificar possíveis limitações e falsos positivos.
+6. Sugerir exemplos positivos e negativos para validar
+   o comportamento da consulta.
+
+Não invente métodos da biblioteca CodeQL.
+
+Não classifique uma operação de leitura como
+vulnerabilidade apenas por ter sido identificada.
+
+Explique suas sugestões para que eu possa implementar
+e validar a consulta.</code></pre>
+                </div>
+
+                <p><strong>5. Verificar a implementação</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>codeql query compile --check-only ./codeql/variants/03-leituras-ampliadas.ql</code></pre>
+                </div>
+
+                <p><strong>6. Executar a consulta modificada</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>codeql database analyze ../codeql-db-lab ./codeql/variants/03-leituras-ampliadas.ql --format=sarifv2.1.0 --output=./reports/03-leituras-ampliadas.sarif</code></pre>
+                </div>
+
+                <p><strong>7. Comparar os resultados</strong>: confronte <code>reports/03-consulta-por-id.sarif</code> e <code>reports/03-leituras-ampliadas.sarif</code>. Quais ocorrências já eram encontradas? Quais operações passaram a ser contempladas? Existem resultados que não pertencem ao Prisma?</p>
+
+                <p><strong>8. Utilizar IA para apoiar a auditoria</strong></p>
+                <div class="e4-prompt-label">Prompt de auditoria: Desafio A</div>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar prompt</button>
+                  <pre><code>Estou investigando ocorrências de operações de leitura
+identificadas por uma consulta CodeQL.
+
+Vou fornecer trechos autorizados do código, os requisitos
+RN-02, RN-03 e RN-09 aplicáveis e resultados reais do SARIF.
+
+Para cada ocorrência:
+
+1. Identifique a operação de leitura.
+2. Indique quais controles de autorização precisam
+   ser investigados.
+3. Examine os controles presentes nos trechos fornecidos.
+4. Diferencie fatos observáveis e hipóteses.
+5. Indique verificações adicionais necessárias.
+6. Explique possíveis limitações da análise.
+
+Não considere findUnique, findFirst ou findMany
+automaticamente vulneráveis.
+
+Não invente arquivos, verificações ou testes executados.</code></pre>
+                </div>
+              </div>
+
+              <!-- DESAFIO B -->
+              <div class="e4-desafio">
+                <div class="e4-desafio-label">Desafio B</div>
+                <h4 style="margin:.25rem 0 .5rem">Adaptar uma consulta de fluxo para execução de comandos</h4>
+                <p><strong>Consulta de partida:</strong> <code>codeql/queries/02-fluxo-sql.ql</code></p>
+                <p>Adapte a configuração da consulta Q02 para investigar se origens remotas reconhecidas conseguem influenciar argumentos de operações como <code>exec()</code> e <code>execSync()</code> do módulo <code>child_process</code> do Node.js.</p>
+                <div class="e4-desafio-flow" aria-label="Fluxo do Desafio B">
+                  <div class="e4-desafio-no">Consulta de fluxo original (Q02)</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Preservação da source</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Redefinição do sink</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Compilação e execução</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Investigação das trajetórias</div>
+                  <div class="e4-desafio-arr">↓</div>
+                  <div class="e4-desafio-no">Auditoria assistida por IA</div>
+                </div>
+
+                <h5 style="margin-top:.75rem">Passos</h5>
+                <p><strong>1. Criar uma cópia</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>cp -n codeql/queries/02-fluxo-sql.ql codeql/variants/02-fluxo-comandos.ql</code></pre>
+                </div>
+                <p>PowerShell:</p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>if (-not (Test-Path "codeql/variants/02-fluxo-comandos.ql")) {
+  Copy-Item codeql/queries/02-fluxo-sql.ql codeql/variants/02-fluxo-comandos.ql
+}</code></pre>
+                </div>
+
+                <p><strong>2. Identificar os componentes a modificar</strong></p>
+                <table class="e4-tbl">
+                  <thead><tr><th>Componente</th><th>Orientação</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>@name</code>, <code>@description</code>, <code>@id</code></td><td>Atualizar para representar a nova finalidade</td></tr>
+                    <tr><td><code>@tags</code></td><td>Considerar a categoria CWE-78</td></tr>
+                    <tr><td><code>@kind path-problem</code></td><td>Preservar</td></tr>
+                    <tr><td><code>isSource</code></td><td>Preservar inicialmente as origens remotas</td></tr>
+                    <tr><td><code>isSink</code></td><td><strong>Redefinir</strong>: este é o componente principal a modificar</td></tr>
+                    <tr><td><code>TaintTracking::Global</code>, <code>PathGraph</code></td><td>Preservar</td></tr>
+                    <tr><td><code>select</code></td><td>Atualizar a mensagem do resultado</td></tr>
+                  </tbody>
+                </table>
+
+                <p><strong>3. Investigar como redefinir o sink</strong></p>
+                <p>Trecho da consulta original que define o destino:</p>
+                <div class="pre-wrap"><pre><code>predicate isSink(DataFlow::Node sink) {
+  exists(DataFlow::MethodCallNode call |
+    (
+      call.getMethodName() = "$queryRawUnsafe"
+      or
+      call.getMethodName() = "$executeRawUnsafe"
+    )
+    and
+    sink = call.getArgument(0)
+  )
+}</code></pre></div>
+                <p>Investigue as seguintes abstrações da biblioteca JavaScript do CodeQL:</p>
+                <ul style="font-size:.9rem">
+                  <li><code>DataFlow::CallNode</code> e <code>DataFlow::MethodCallNode</code></li>
+                  <li><code>DataFlow::moduleMember</code></li>
+                  <li><code>getACall()</code> e <code>getArgument(0)</code></li>
+                </ul>
+                <p>Referências técnicas:</p>
+                <ul style="font-size:.88rem">
+                  <li><a href="https://codeql.github.com/docs/codeql-language-guides/analyzing-data-flow-in-javascript-and-typescript/" target="_blank" rel="noopener">Análise de fluxo de dados em JS/TS</a></li>
+                  <li><a href="https://codeql.github.com/docs/codeql-language-guides/data-flow-cheat-sheet-for-javascript/" target="_blank" rel="noopener">Data Flow Cheat Sheet para JavaScript</a></li>
+                </ul>
+
+                <p><strong>4. Utilizar IA para apoiar a implementação</strong></p>
+                <div class="e4-prompt-label">Prompt de desenvolvimento: Desafio B</div>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar prompt</button>
+                  <pre><code>Estou adaptando uma consulta CodeQL de análise de fluxo
+de dados para uma API de treinamento em TypeScript.
+
+A consulta original utiliza:
+
+- RemoteFlowSource
+- DataFlow::ConfigSig
+- TaintTracking::Global
+- PathGraph
+- Um predicado isSink para operações SQL brutas
+
+Quero investigar outra categoria de operação sensível:
+execução de comandos por meio de exec e execSync
+do módulo child_process do Node.js.
+
+Vou fornecer a consulta original e a implementação
+que estou desenvolvendo.
+
+Ajude-me a:
+
+1. Identificar as partes que devem ser preservadas.
+2. Explicar como redefinir o predicado isSink.
+3. Diferenciar chamadas diretas e chamadas de métodos.
+4. Investigar mecanismos da biblioteca CodeQL para
+   identificar funções provenientes de um módulo.
+5. Revisar possíveis erros na minha implementação.
+6. Sugerir formas de validar a consulta.
+7. Explicar suas limitações.
+
+Utilize a API modular atual do CodeQL.
+
+Não invente classes, métodos ou resultados de execução.
+
+Não afirme que um fluxo representa automaticamente
+uma vulnerabilidade confirmada.
+
+Explique as alterações para que eu possa implementá-las
+e verificar seu funcionamento.</code></pre>
+                </div>
+
+                <p><strong>5. Verificar a implementação</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>codeql query compile --check-only ./codeql/variants/02-fluxo-comandos.ql</code></pre>
+                </div>
+
+                <p><strong>6. Executar a consulta modificada</strong></p>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar</button>
+                  <pre><code>codeql database analyze ../codeql-db-lab ./codeql/variants/02-fluxo-comandos.ql --format=sarifv2.1.0 --output=./reports/02-fluxo-comandos.sarif</code></pre>
+                </div>
+
+                <p><strong>7. Investigar os resultados</strong>: para trajetórias encontradas: identifique origem, operações intermediárias, transformações, validações, operação sensível e alcançabilidade. Para zero resultados: investigue se a aplicação possui as operações procuradas, se os critérios de identificação do sink estão adequados e se há limitações nos modelos utilizados.</p>
+
+                <p><strong>8. Utilizar IA para apoiar a auditoria</strong></p>
+                <div class="e4-prompt-label">Prompt de auditoria: Desafio B</div>
+                <div class="pre-wrap">
+                  <button class="copy-btn" type="button">Copiar prompt</button>
+                  <pre><code>Estou investigando resultados de uma consulta CodeQL
+que rastreia dados remotos até operações de execução
+de comandos.
+
+Vou fornecer a consulta implementada, os resultados
+reais da análise e os trechos autorizados do código.
+
+Ajude-me a:
+
+1. Identificar source, propagação e sink.
+2. Avaliar se a trajetória está relacionada a um
+   endpoint alcançável.
+3. Investigar as validações e controles existentes.
+4. Diferenciar uma operação sensível de uma
+   vulnerabilidade efetivamente demonstrada.
+5. Identificar possíveis limitações da consulta.
+6. Propor verificações complementares e testes negativos
+   seguros em ambiente local e autorizado.
+
+Não invente trajetórias que não estejam no relatório.
+
+Não afirme que ocorreu execução de comandos.
+
+Não considere ausência de resultados uma garantia
+de segurança.
+
+Separe claramente fatos, hipóteses e limitações.</code></pre>
+                </div>
+              </div>
+
+              <h4 style="margin-top:1.25rem">14.3 Validar as consultas modificadas</h4>
+              <table class="e4-tbl">
+                <thead><tr><th>Verificação</th><th>Objetivo</th></tr></thead>
+                <tbody>
+                  <tr><td>Compilação</td><td>Verificar se a consulta é válida</td></tr>
+                  <tr><td>Caso positivo</td><td>Verificar se uma condição que deveria ser localizada é reconhecida</td></tr>
+                  <tr><td>Caso negativo</td><td>Verificar se uma condição fora da busca não é reportada</td></tr>
+                  <tr><td>Execução na API</td><td>Investigar o comportamento sobre o projeto</td></tr>
+                  <tr><td>Revisão do resultado</td><td>Avaliar se a evidência sustenta a conclusão</td></tr>
+                </tbody>
+              </table>
+
+              <h4>14.4 Comparar consultas originais e modificadas</h4>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar tabela</button>
+                <pre><code>| Aspecto | Desafio A | Desafio B |
+|---|---|---|
+| Consulta original | Q03 | Q02 |
+| Nova finalidade | | |
+| Critério original | | |
+| Critério modificado | | |
+| Justificativa | | |
+| Compilação | | |
+| Validação positiva/negativa | | |
+| Resultados originais | | |
+| Resultados da nova consulta | | |
+| Limitações | | |
+| Contribuição da IA | | |</code></pre>
+              </div>
+
+              <h4>14.5 Orientações gerais para uso da IA</h4>
+              <table class="e4-tbl">
+                <thead><tr><th>Momento</th><th>Finalidade</th><th>Evidência esperada</th></tr></thead>
+                <tbody>
+                  <tr><td>Desenvolvimento</td><td>Compreender, adaptar e revisar a consulta QL</td><td>Prompt, resposta, alteração realizada e validação</td></tr>
+                  <tr><td>Auditoria</td><td>Interpretar os resultados e investigar controles</td><td>Prompt, resposta, hipótese e evidência de confirmação ou refutação</td></tr>
+                </tbody>
+              </table>
+              <div class="e4-box">
+                <div class="e4-box-label">Atenção</div>
+                <p style="margin:0">Não compartilhe JWT, senhas, arquivos <code>.env</code>, dados reais ou código cuja divulgação não esteja autorizada. O estudante deve ser capaz de explicar as consultas modificadas, independentemente da ferramenta de IA utilizada.</p>
               </div>
             </div>
           </details>
@@ -2594,7 +3418,7 @@ Não declare vulnerabilidade confirmada sem evidência.</code></pre>
               <div class="e4-prob-item">
                 <span class="e4-prob-tag geral">Geral</span>
                 <strong>Query pack não encontrado durante análise</strong>
-                <p>Execute <code>codeql resolve qlpacks</code> para listar os disponíveis e verifique o nome correto.</p>
+                <p>Execute <code>codeql resolve packs</code> para listar os disponíveis e verifique o nome correto.</p>
               </div>
               <div class="e4-prob-item">
                 <span class="e4-prob-tag mac">macOS</span>
@@ -2618,6 +3442,41 @@ Não declare vulnerabilidade confirmada sem evidência.</code></pre>
                 <strong>Node.js não encontrado durante a criação da database</strong>
                 <p>Verifique se <code>node --version</code> responde. Não altere a versão do Node.js estabelecida para o projeto.</p>
               </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong><code>codeql database info</code> não reconhecido</strong>
+                <p>Utilize <code>codeql resolve database --format=json ../codeql-db-lab</code> para verificar a database.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Database já existe</strong>
+                <p>Reutilize se corresponder ao código investigado. Se o código-fonte foi alterado, crie outra base com um nome diferente.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Erro ao importar <code>javascript</code> ou classe QL não reconhecida</strong>
+                <p>Verifique o <code>qlpack.yml</code>, as dependências instaladas (<code>codeql pack install</code>) e a compatibilidade com a versão da CLI. Consulte a documentação da versão instalada antes de ajustar a implementação.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Consulta modificada possui o mesmo <code>@id</code></strong>
+                <p>Defina identificadores distintos para cada consulta em <code>codeql/variants/</code>.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Consulta compila, mas não encontra resultados</strong>
+                <p>Investigue os critérios, o escopo da análise, a extração e construa exemplos simples de validação. Zero resultados não significa consulta incorreta.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Alteração do código-fonte não aparece na análise</strong>
+                <p>Crie uma nova database correspondente ao código atualizado.</p>
+              </div>
+              <div class="e4-prob-item">
+                <span class="e4-prob-tag geral">Geral</span>
+                <strong>Sem acesso à infraestrutura necessária</strong>
+                <p>Utilize uma execução autorizada compartilhada pela equipe, ou os materiais e ambientes de demonstração disponibilizados pelo professor. Não apresente ausência de execução como ausência de vulnerabilidades.</p>
+              </div>
             </div>
           </details>
 
@@ -2625,84 +3484,222 @@ Não declare vulnerabilidade confirmada sem evidência.</code></pre>
           <details class="e4-step">
             <summary><span class="e4-step-num">16</span> Registros esperados e critérios de conclusão</summary>
             <div class="e4-corpo">
-              <p>Modelo para <code>entregas/04_fluxo_codeql.md</code>:</p>
-              <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code># Fluxo de dados — CodeQL
 
-## Ambiente de execução
-- Versão do CodeQL CLI:
-- Sistema operacional:
-- Como o resultado foi obtido: [ ] execução própria [ ] demonstração autorizada [ ] relatório disponibilizado
-
-## Fluxo investigado
-- Source (arquivo/linha):
-- Propagação (funções intermediárias):
-- Sink (operação sensível):
-
-## Resultado
-- Consulta executada:
-- Resultado: [ ] vulnerabilidade confirmada [ ] condição de interesse [ ] falso positivo [ ] inconclusivo
-
-## Análise
-(Explique por que o fluxo representa ou não uma vulnerabilidade, considerando os controles existentes.)
-
-## Limitações encontradas
-(Descreva qualquer limitação do ambiente ou da análise.)</code></pre>
-              </div>
-
-              <p>Modelo para <code>entregas/04_ia.md</code>:</p>
-              <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code># Revisão assistida por IA
-
-## Ferramenta utilizada
-- Nome e modelo:
-- Data:
-
-## Contexto fornecido
-(Descreva o contexto e os requisitos apresentados à ferramenta.)
-
-## Prompt utilizado
-(Cole o prompt completo enviado à ferramenta.)
-
-## Resposta original
-(Cole a resposta na íntegra.)
-
-## Validação das hipóteses
-| Hipótese | Classificação | Evidência |
-|---|---|---|
-| | [ ] Confirmada [ ] Não confirmada [ ] Inconclusiva | |
-
-## Comparação com revisão manual e SAST
-(Como as hipóteses da IA se relacionam com os resultados anteriores?)
-
-## Limitações observadas
-(Quais afirmações não puderam ser verificadas?)</code></pre>
-              </div>
-
-              <div class="q cuidado">
-                <p class="rot">Atenção à infraestrutura</p>
-                <p>A integração de CodeQL/Code Scanning em repositórios privados pode exigir licenciamento não disponível. Se o ambiente privado não permitir a execução, utilize um repositório público demonstrativo ou resultados disponibilizados pelo professor. A ausência de licença não invalida o objetivo de interpretar o método. <strong>Não invente saídas de CodeQL para preencher o relatório.</strong></p>
-              </div>
-
+              <h4>16.1 Artefatos da atividade</h4>
+              <div class="pre-wrap"><pre class="e4-tree"><code><span class="e4-tree-dir">case-auditoria-api/</span>
+├── <span class="e4-tree-dir">codeql/</span>
+│   ├── <span class="e4-tree-file">qlpack.yml</span>
+│   ├── <span class="e4-tree-file">codeql-pack.lock.yml</span>  <span class="e4-tree-note">(gerado)</span>
+│   ├── <span class="e4-tree-dir">queries/</span>
+│   │   ├── <span class="e4-tree-file">01-sql-bruto.ql</span>
+│   │   ├── <span class="e4-tree-file">02-fluxo-sql.ql</span>
+│   │   ├── <span class="e4-tree-file">03-consulta-por-id.ql</span>
+│   │   ├── <span class="e4-tree-file">04-atualizacao-registro.ql</span>
+│   │   └── <span class="e4-tree-file">05-schema-permissivo.ql</span>
+│   └── <span class="e4-tree-dir">variants/</span>
+│       ├── <span class="e4-tree-file">03-leituras-ampliadas.ql</span>
+│       └── <span class="e4-tree-file">02-fluxo-comandos.ql</span>
+├── <span class="e4-tree-dir">reports/</span>
+│   ├── <span class="e4-tree-file">01-sql-bruto.sarif</span>
+│   ├── <span class="e4-tree-file">02-fluxo-sql.sarif</span>
+│   ├── <span class="e4-tree-file">03-consulta-por-id.sarif</span>
+│   ├── <span class="e4-tree-file">04-atualizacao-registro.sarif</span>
+│   ├── <span class="e4-tree-file">05-schema-permissivo.sarif</span>
+│   ├── <span class="e4-tree-file">codeql-custom.sarif</span>
+│   ├── <span class="e4-tree-file">03-leituras-ampliadas.sarif</span>
+│   └── <span class="e4-tree-file">02-fluxo-comandos.sarif</span>
+└── <span class="e4-tree-dir">entregas/</span>
+    ├── <span class="e4-tree-file">04_fluxo_codeql.md</span>
+    └── <span class="e4-tree-file">04_ia.md</span></code></pre></div>
               <div class="e4-box">
-                <div class="e4-box-label">Critérios de conclusão</div>
-                <p style="margin:0">Você está pronto para avançar quando consegue: (1) explicar pelo menos um fluxo de dados identificando source, propagação e sink; (2) diferenciar ocorrência estrutural de vulnerabilidade confirmada; (3) declarar as limitações do ambiente CodeQL utilizado; (4) mostrar uma análise crítica de pelo menos uma hipótese proposta por IA, com classificação e evidência.</p>
+                <div class="e4-box-label">Atenção</div>
+                <p style="margin:0">Não inclua a CodeQL Database (<code>../codeql-db-lab/</code>) no controle de versão. Não publique relatórios que contenham informações sensíveis. Caso algum procedimento não possa ser executado, registre a situação e a alternativa utilizada.</p>
               </div>
 
-              <h4>Referências</h4>
-              <ul style="font-size:.9rem">
-                <li><a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli" target="_blank" rel="noopener">Documentação de instalação do CodeQL CLI</a></li>
-                <li><a href="https://github.com/github/codeql-action/releases" target="_blank" rel="noopener">Releases do CodeQL Bundle</a></li>
-                <li><a href="https://docs.github.com/en/code-security/reference/code-scanning/codeql/hardware-resources-for-codeql" target="_blank" rel="noopener">Recursos de hardware para CodeQL</a></li>
-                <li><a href="https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-cli-manual/database-create" target="_blank" rel="noopener">Referência: codeql database create</a></li>
-                <li><a href="https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-cli-manual/database-analyze" target="_blank" rel="noopener">Referência: codeql database analyze</a></li>
-                <li><a href="https://codeql.github.com/docs/codeql-language-guides/basic-query-for-javascript-code/" target="_blank" rel="noopener">Consultas básicas para JavaScript</a></li>
-                <li><a href="https://codeql.github.com/docs/codeql-language-guides/analyzing-data-flow-in-javascript-and-typescript/" target="_blank" rel="noopener">Análise de fluxo de dados em JS/TS</a></li>
-                <li><a href="https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-codeql" target="_blank" rel="noopener">Extensão CodeQL para VS Code</a></li>
-                <li><a href="https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md" target="_blank" rel="noopener">Licenciamento da CodeQL CLI</a></li>
+              <h4>16.2 Modelo de registro CodeQL</h4>
+              <p>Salve em <code>entregas/04_fluxo_codeql.md</code>:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code># Etapa 4 | Análise estática com CodeQL
+
+## 1. Identificação e ambiente
+
+- Equipe:
+- Repositório:
+- Commit analisado:
+- Alterações locais relevantes:
+- Sistema operacional:
+- Versão do CodeQL:
+- Versão das bibliotecas utilizadas:
+- Origem dos resultados:
+
+## 2. Consultas fornecidas
+
+| Consulta | Situação da execução | Quantidade | Relatório |
+|---|---|---:|---|
+| Q01 | | | |
+| Q02 | | | |
+| Q03 | | | |
+| Q04 | | | |
+| Q05 | | | |
+
+## 3. Investigação dos resultados
+
+Para cada ocorrência selecionada:
+
+- Consulta:
+- Arquivo, função e linha:
+- Requisito relacionado:
+- Evidência encontrada:
+- Controles investigados:
+- Classificação:
+- Justificativa:
+- Limitações:
+
+## 4. Investigação de fluxo
+
+- Consulta:
+- Source:
+- Propagação:
+- Sink:
+- Validações e controles:
+- Alcançabilidade:
+- Conclusão:
+
+## 5. Desafio A | Operações de leitura
+
+- Consulta original:
+- Nova consulta:
+- Objetivo da alteração:
+- Critérios modificados:
+- Justificativa:
+- Resultado da compilação:
+- Validação positiva e negativa:
+- Resultados antes e depois:
+- Evidências de auditoria:
+- Limitações:
+
+## 6. Desafio B | Fluxo até execução de comandos
+
+- Consulta original:
+- Nova consulta:
+- Objetivo da alteração:
+- Critérios modificados:
+- Justificativa:
+- Resultado da compilação:
+- Validação positiva e negativa:
+- Resultados observados:
+- Evidências de auditoria:
+- Limitações:
+
+## 7. Conclusão
+
+- Contribuições das consultas originais:
+- Contribuições das consultas modificadas:
+- Convergências com revisão manual e Semgrep:
+- Limitações do CodeQL:
+- Investigações que precisam continuar:</code></pre>
+              </div>
+
+              <h4>16.3 Modelo de registro da IA</h4>
+              <p>Salve em <code>entregas/04_ia.md</code>:</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code># Etapa 4 | Revisão assistida por IA
+
+## 1. Identificação
+
+- Equipe:
+- Ferramenta:
+- Modelo:
+- Data:
+- Versão do código analisado:
+
+## 2. Desafio A
+
+### Apoio à implementação
+
+- Prompt utilizado:
+- Resposta original:
+- Sugestões recebidas:
+- Alterações implementadas pela equipe:
+- Validação realizada:
+
+### Apoio à auditoria
+
+- Prompt utilizado:
+- Resposta original:
+- Hipóteses apresentadas:
+- Evidências investigadas:
+
+| Hipótese | Evidência | Classificação | Justificativa |
+|---|---|---|---|
+
+## 3. Desafio B
+
+### Apoio à implementação
+
+- Prompt utilizado:
+- Resposta original:
+- Sugestões recebidas:
+- Alterações implementadas pela equipe:
+- Validação realizada:
+
+### Apoio à auditoria
+
+- Prompt utilizado:
+- Resposta original:
+- Hipóteses apresentadas:
+- Evidências investigadas:
+
+| Hipótese | Evidência | Classificação | Justificativa |
+|---|---|---|---|
+
+## 4. Avaliação crítica
+
+- Sugestões úteis:
+- Sugestões incorretas ou inadequadas:
+- Hipóteses confirmadas:
+- Hipóteses não confirmadas:
+- Hipóteses inconclusivas:
+- Limitações da IA:
+
+## 5. Conclusão
+
+Como a IA contribuiu para a implementação das consultas
+e para a investigação do código?</code></pre>
+              </div>
+
+              <h4>16.4 Checklist de conclusão</h4>
+              <ul class="e4-checklist" id="e4-checklist">
+                <li><label><input type="checkbox"> Executei ou investiguei os resultados das cinco consultas fornecidas.</label></li>
+                <li><label><input type="checkbox"> Registrei os relatórios SARIF disponíveis.</label></li>
+                <li><label><input type="checkbox"> Investiguei as ocorrências no código-fonte.</label></li>
+                <li><label><input type="checkbox"> Diferenciei análise estrutural e análise de fluxo.</label></li>
+                <li><label><input type="checkbox"> Implementei a ampliação da consulta de leitura (Desafio A).</label></li>
+                <li><label><input type="checkbox"> Implementei a adaptação da consulta de fluxo (Desafio B).</label></li>
+                <li><label><input type="checkbox"> Preservei as consultas originais em <code>queries/</code>.</label></li>
+                <li><label><input type="checkbox"> Validei a compilação das consultas modificadas.</label></li>
+                <li><label><input type="checkbox"> Investiguei o comportamento das novas consultas sobre a API.</label></li>
+                <li><label><input type="checkbox"> Utilizei IA como apoio à implementação.</label></li>
+                <li><label><input type="checkbox"> Utilizei IA como apoio à auditoria.</label></li>
+                <li><label><input type="checkbox"> Validei criticamente as sugestões recebidas.</label></li>
+                <li><label><input type="checkbox"> Registrei as evidências e limitações.</label></li>
+                <li><label><input type="checkbox"> Atualizei <code>04_fluxo_codeql.md</code> e <code>04_ia.md</code>.</label></li>
               </ul>
+              <div class="e4-box">
+                <div class="e4-box-label">Referências técnicas</div>
+                <ul style="font-size:.88rem;margin:0">
+                  <li><a href="https://codeql.github.com/docs/codeql-language-guides/analyzing-data-flow-in-javascript-and-typescript/" target="_blank" rel="noopener">Análise de fluxo de dados em JS/TS</a></li>
+                  <li><a href="https://codeql.github.com/docs/codeql-language-guides/data-flow-cheat-sheet-for-javascript/" target="_blank" rel="noopener">Data Flow Cheat Sheet para JavaScript</a></li>
+                  <li><a href="https://codeql.github.com/docs/codeql-language-guides/codeql-library-for-javascript/" target="_blank" rel="noopener">Biblioteca CodeQL para JavaScript</a></li>
+                  <li><a href="https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-cli-manual/query-compile" target="_blank" rel="noopener">Referência: codeql query compile</a></li>
+                  <li><a href="https://docs.github.com/en/code-security/reference/code-scanning/codeql/codeql-cli-manual/database-analyze" target="_blank" rel="noopener">Referência: codeql database analyze</a></li>
+                  <li><a href="https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli" target="_blank" rel="noopener">Documentação de instalação do CodeQL CLI</a></li>
+                  <li><a href="https://github.com/github/codeql-action/releases" target="_blank" rel="noopener">Releases do CodeQL Bundle</a></li>
+                  <li><a href="https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md" target="_blank" rel="noopener">Licenciamento da CodeQL CLI</a></li>
+                </ul>
+              </div>
             </div>
           </details>
 
@@ -2753,6 +3750,208 @@ Não declare vulnerabilidade confirmada sem evidência.</code></pre>
           b.addEventListener('click', function () { setPathOS(b.dataset.e4PathOs); });
         });
         setPathOS('windows');
+      })();
+      </script>
+
+      <script>
+      (function () {
+        var e4 = document.getElementById('etapa-4');
+        if (!e4) return;
+
+        // ── CTA "iniciar atividade prática" ──────────────────────────────
+        var cta = document.getElementById('e4-cta-pratica');
+        if (cta) {
+          cta.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            var target = document.getElementById('e4-pratica');
+            if (!target) return;
+            target.open = true;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+
+        // ── Conteúdo dos arquivos para download ──────────────────────────
+        var fileContents = {
+          'qlpack.yml': [
+            'name: cesar-school/appsec-lab',
+            'version: 0.0.1',
+            '',
+            'dependencies:',
+            '  codeql/javascript-all: "*"'
+          ].join('\n'),
+
+          '01-sql-bruto.ql': [
+            '/**',
+            ' * @name Operacao de SQL bruto',
+            ' * @description Identifica chamadas a metodos de SQL bruto',
+            ' *              que exigem investigacao contextual.',
+            ' * @kind problem',
+            ' * @problem.severity warning',
+            ' * @id cesar-school/sql-bruto',
+            ' */',
+            '',
+            'import javascript',
+            '',
+            'from MethodCallExpr call',
+            'where',
+            '  call.getMethodName() = "$queryRawUnsafe"',
+            '  or',
+            '  call.getMethodName() = "$executeRawUnsafe"',
+            'select call,',
+            '  "Operacao de SQL bruto identificada. Investigue a construcao da consulta."'
+          ].join('\n'),
+
+          '02-fluxo-sql.ql': [
+            '/**',
+            ' * @name Entrada remota em SQL bruto',
+            ' * @description Investiga trajetorias de dados remotos',
+            ' *              ate argumentos de consultas SQL brutas.',
+            ' * @kind path-problem',
+            ' * @problem.severity warning',
+            ' * @id cesar-school/fluxo-sql',
+            ' * @tags security',
+            ' *       external/cwe/cwe-089',
+            ' */',
+            '',
+            'import javascript',
+            'import semmle.javascript.security.dataflow.RemoteFlowSources',
+            '',
+            'module SqlFlowConfig implements DataFlow::ConfigSig {',
+            '',
+            '  predicate isSource(DataFlow::Node source) {',
+            '    source instanceof RemoteFlowSource',
+            '  }',
+            '',
+            '  predicate isSink(DataFlow::Node sink) {',
+            '    exists(DataFlow::MethodCallNode call |',
+            '      (',
+            '        call.getMethodName() = "$queryRawUnsafe"',
+            '        or',
+            '        call.getMethodName() = "$executeRawUnsafe"',
+            '      )',
+            '      and',
+            '      sink = call.getArgument(0)',
+            '    )',
+            '  }',
+            '}',
+            '',
+            'module SqlFlow =',
+            '  TaintTracking::Global<SqlFlowConfig>;',
+            '',
+            'import SqlFlow::PathGraph',
+            '',
+            'from SqlFlow::PathNode source,',
+            '     SqlFlow::PathNode sink',
+            '',
+            'where SqlFlow::flowPath(source, sink)',
+            '',
+            'select sink.getNode(), source, sink,',
+            '  "Entrada remota influencia uma consulta SQL bruta."'
+          ].join('\n'),
+
+          '03-consulta-por-id.ql': [
+            '/**',
+            ' * @name Consulta individual de recurso',
+            ' * @description Identifica consultas individuais que',
+            ' *              exigem revisao dos controles de autorizacao.',
+            ' * @kind problem',
+            ' * @problem.severity recommendation',
+            ' * @id cesar-school/consulta-por-id',
+            ' */',
+            '',
+            'import javascript',
+            '',
+            'from MethodCallExpr call',
+            'where',
+            '  call.getMethodName() = "findUnique"',
+            '  or',
+            '  call.getMethodName() = "findUniqueOrThrow"',
+            'select call,',
+            '  "Consulta individual identificada. Verifique a autorizacao contextual."'
+          ].join('\n'),
+
+          '04-atualizacao-registro.ql': [
+            '/**',
+            ' * @name Atualizacao de registro',
+            ' * @description Identifica operacoes de atualizacao',
+            ' *              que exigem revisao de autorizacao e validacao.',
+            ' * @kind problem',
+            ' * @problem.severity recommendation',
+            ' * @id cesar-school/atualizacao-registro',
+            ' */',
+            '',
+            'import javascript',
+            '',
+            'from MethodCallExpr call',
+            'where',
+            '  call.getMethodName() = "update"',
+            '  or',
+            '  call.getMethodName() = "updateMany"',
+            '  or',
+            '  call.getMethodName() = "upsert"',
+            'select call,',
+            '  "Operacao de escrita identificada. Investigue autorizacao e campos permitidos."'
+          ].join('\n'),
+
+          '05-schema-permissivo.ql': [
+            '/**',
+            ' * @name Schema de validacao permissivo',
+            ' * @description Identifica chamadas a passthrough',
+            ' *              para investigacao de propriedades adicionais.',
+            ' * @kind problem',
+            ' * @problem.severity warning',
+            ' * @id cesar-school/schema-permissivo',
+            ' */',
+            '',
+            'import javascript',
+            '',
+            'from MethodCallExpr call',
+            'where call.getMethodName() = "passthrough"',
+            'select call,',
+            '  "Verifique se propriedades adicionais podem chegar a operacoes de escrita."'
+          ].join('\n')
+        };
+
+        // ── Download de arquivo individual ───────────────────────────────
+        function downloadText(filename, content) {
+          var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 100);
+        }
+
+        e4.querySelectorAll('[data-e4-dl]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var fname = btn.dataset.e4Dl;
+            var content = fileContents[fname];
+            if (content) downloadText(fname, content);
+          });
+        });
+
+        // ── Copy buttons ─────────────────────────────────────────────────
+        e4.querySelectorAll('.copy-btn:not([data-e4-dl])').forEach(function (btn) {
+          if (btn.dataset.listenerAdded) return;
+          btn.dataset.listenerAdded = '1';
+          btn.addEventListener('click', function () {
+            var pre = btn.closest('.pre-wrap');
+            if (!pre) return;
+            var code = pre.querySelector('code');
+            var text = code ? code.innerText : '';
+            navigator.clipboard.writeText(text).then(function () {
+              var orig = btn.textContent;
+              btn.textContent = 'Copiado!';
+              setTimeout(function () { btn.textContent = orig; }, 1500);
+            });
+          });
+        });
+
       })();
       </script>
 
@@ -3258,18 +4457,32 @@ Não declare vulnerabilidade confirmada sem evidência.</code></pre>
   }, { rootMargin: '-15% 0px -60% 0px' });
   sections.forEach(function (s) { obs.observe(s); });
 
+  // Agrupar pares de botões (Copiar + Baixar) em wrapper flex
+  document.querySelectorAll('.pre-wrap').forEach(function (wrap) {
+    var btns = Array.from(wrap.querySelectorAll(':scope > .copy-btn'));
+    if (btns.length > 1) {
+      var grp = document.createElement('div');
+      grp.className = 'pre-wrap-btns';
+      wrap.insertBefore(grp, btns[0]);
+      btns.forEach(function (b) { grp.appendChild(b); });
+    }
+  });
+
   // Copy buttons
   document.querySelectorAll('.pre-wrap').forEach(function (wrap) {
-    var btn = wrap.querySelector('.copy-btn');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var text = wrap.querySelector('pre').textContent;
+    var copyBtn = Array.from(wrap.querySelectorAll('.copy-btn')).find(function (b) { return !b.dataset.e4Dl; });
+    if (!copyBtn) return;
+    copyBtn.addEventListener('click', function () {
+      var pre = wrap.querySelector('pre');
+      if (!pre) return;
+      var text = pre.textContent;
       navigator.clipboard.writeText(text).then(function () {
-        btn.textContent = 'Copiado!';
-        setTimeout(function () { btn.textContent = 'Copiar'; }, 2000);
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(function () { copyBtn.textContent = orig; }, 1800);
       }).catch(function () {
-        btn.textContent = 'Erro';
-        setTimeout(function () { btn.textContent = 'Copiar'; }, 2000);
+        copyBtn.textContent = 'Erro';
+        setTimeout(function () { copyBtn.textContent = 'Copiar'; }, 1800);
       });
     });
   });
@@ -3304,7 +4517,7 @@ Não declare vulnerabilidade confirmada sem evidência.</code></pre>
     });
   }
 
-  // Copiar controls — le textContent do <pre> embutido inline
+  // Copiar controls: le textContent do <pre> embutido inline
   var dlPreviewIds = {
     'exemplos-primeira-busca.yml': 'prev-exemplos-yml',
     'primeira-busca.ts': 'prev-busca-ts',
