@@ -3511,7 +3511,7 @@ renderRecord(0);
 })();
 </script>
 <script>
-/* Tooltips do C3 com posição fixa: escapam do overflow da tabela e ficam acima das demais camadas */
+/* Tooltips com posição fixa (slides 7 e 11): escapam do overflow das tabelas e ficam acima das demais camadas */
 (function(){
   var active=null;
   function place(tt){
@@ -3529,7 +3529,7 @@ renderRecord(0);
   }
   function clear(tt){if(active===tt)active=null;}
   /* Delegação no documento: o slide pode ser recriado ou movido por outros scripts */
-  function on(type,fn){document.addEventListener(type,function(e){var tt=e.target&&e.target.closest&&e.target.closest('#conceito-3 .tt');if(tt)fn(tt,e);});}
+  function on(type,fn){document.addEventListener(type,function(e){var tt=e.target&&e.target.closest&&e.target.closest('#conceito-3 .tt, #conceito-5 .tt');if(tt)fn(tt,e);});}
   on('mouseover',function(tt){if(active!==tt)place(tt);});
   on('focusin',function(tt){place(tt);});
   on('mouseout',function(tt,e){if(!tt.contains(e.relatedTarget))clear(tt);});
@@ -5223,8 +5223,18 @@ renderAll();
 #conceito-5 .c5-def-block{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:18px 22px;margin:16px 0}
 #conceito-5 .c5-def-block p{margin:0 0 10px;line-height:1.65}
 #conceito-5 .c5-def-block p:last-child{margin:0}
-#conceito-5 .c5-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0}
-#conceito-5 .c5-tab-btn{background:var(--sunk);border:1.5px solid var(--line);border-radius:6px;padding:7px 14px;font-size:.83rem;font-weight:700;cursor:pointer;color:var(--ink-2);transition:all .15s}
+#conceito-5 .c5-tabs{display:flex;gap:0;flex-wrap:nowrap;margin-bottom:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#conceito-5 .c5-tabs::-webkit-scrollbar{display:none}
+/* Abas sempre em uma linha: quando não cabem, a faixa rola na horizontal */
+#conceito-5 .c5-tab-btn{flex:none;white-space:nowrap}
+/* Abas coladas: bordas vizinhas sobrepostas; a aba ativa fica por cima */
+#conceito-5 .c5-tab-btn + .c5-tab-btn{margin-left:-1.5px}
+#conceito-5 .c5-tab-btn{position:relative}
+#conceito-5 .c5-tab-btn[aria-selected="true"]{z-index:1}
+#conceito-5 .c5-tab-btn:focus-visible{z-index:2}
+#conceito-5 .c5-tab-btn{background:var(--sunk);border:1.5px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;padding:7px 14px;font-size:.83rem;font-weight:700;cursor:pointer;color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
+#conceito-5 .c5-tab-btn:hover{color:var(--ink)}
+#conceito-5 .c5-tab-btn:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-4px}
 #conceito-5 .c5-tab-btn[aria-selected="true"]{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
 #conceito-5 .c5-tab-panel{display:none;background:var(--sunk);border-radius:0 8px 8px 8px;padding:16px 18px;border:1.5px solid var(--line)}
 #conceito-5 .c5-tab-panel.active{display:block}
@@ -5232,6 +5242,12 @@ renderAll();
 #conceito-5 .c5-tbl th{background:var(--sunk);color:var(--ink-2);font-weight:700;padding:8px 12px;text-align:left;border-bottom:1.5px solid var(--line);white-space:normal;word-break:break-word}
 #conceito-5 .c5-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);white-space:normal;word-break:break-word;overflow-wrap:break-word}
 #conceito-5 .c5-tbl tr:last-child td{border-bottom:none}
+/* Tooltips (mesmo padrão do slide 7): posição fixa calculada ao exibir */
+#conceito-5 .tt{border-bottom:1px dashed var(--muted);cursor:help;position:relative;display:inline}
+#conceito-5 .tt:focus-visible{outline:2px solid var(--orange-ink);outline-offset:2px;border-radius:2px}
+#conceito-5 .tt-box{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.77rem;font-weight:400;line-height:1.5;color:var(--ink-2);text-align:left;white-space:normal;word-break:normal;min-width:180px;max-width:260px;z-index:100;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+#conceito-5 .tt:hover .tt-box,#conceito-5 .tt:focus-within .tt-box{opacity:1}
+#conceito-5 .tt-box.tt-fixed{position:fixed;bottom:auto;transform:none;z-index:9000}
 #conceito-5 .c5-explorer{display:grid;grid-template-columns:200px 1fr;gap:0;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0}
 #conceito-5 .c5-explorer-nav{background:var(--sunk);display:flex;flex-direction:column}
 #conceito-5 .c5-exp-btn{background:none;border:none;border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;cursor:pointer;font-size:.83rem;font-weight:600;color:var(--ink-2);transition:all .15s}
@@ -5243,14 +5259,9 @@ renderAll();
 #conceito-5 .c5-exp-content h4{margin:0 0 8px;font-size:.95rem;font-weight:800;color:var(--ink)}
 #conceito-5 .c5-exp-content p{margin:0 0 8px;font-size:.87rem;line-height:1.6;color:var(--ink)}
 #conceito-5 .c5-exp-content ul{margin:6px 0;padding-left:18px;font-size:.86rem;line-height:1.65;color:var(--ink)}
-#conceito-5 .c5-ssdf-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:-1px}
-#conceito-5 .c5-ssdf-btn{background:var(--sunk);border:1.5px solid var(--line);border-radius:6px 6px 0 0;padding:8px 16px;font-size:.83rem;font-weight:700;cursor:pointer;color:var(--ink-2)}
-#conceito-5 .c5-ssdf-btn[aria-selected="true"]{background:var(--paper);border-bottom-color:var(--paper);color:var(--orange-ink)}
-#conceito-5 .c5-ssdf-panel{display:none;background:var(--paper);border:1.5px solid var(--line);border-radius:0 8px 8px 8px;padding:18px 20px}
-#conceito-5 .c5-ssdf-panel.active{display:block}
-#conceito-5 .c5-ssdf-panel h4{margin:0 0 6px;font-size:.93rem;font-weight:800;color:var(--ink)}
-#conceito-5 .c5-ssdf-panel p{margin:0 0 8px;font-size:.87rem;line-height:1.6;color:var(--ink)}
-#conceito-5 .c5-ssdf-panel ul{margin:4px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.65;color:var(--ink)}
+#conceito-5 .c5-ssdf-content h4{margin:0 0 6px;font-size:.93rem;font-weight:800;color:var(--ink)}
+#conceito-5 .c5-ssdf-content p{margin:0 0 8px;font-size:.87rem;line-height:1.6;color:var(--ink)}
+#conceito-5 .c5-ssdf-content ul{margin:4px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.65;color:var(--ink)}
 #conceito-5 .c5-quiz-block{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:18px 22px;margin:16px 0}
 #conceito-5 .c5-quiz-block p.question{font-weight:700;margin:0 0 12px;color:var(--ink)}
 #conceito-5 .c5-choices{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
@@ -5326,25 +5337,25 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
         <p><strong>DevOps</strong> é um conjunto de práticas, princípios e ferramentas que busca integrar as equipes de desenvolvimento (Dev) e operações (Ops), promovendo colaboração, automação e ciclos de entrega mais frequentes e confiáveis.</p>
         <p>O objetivo central é reduzir o tempo entre a escrita de um código e sua execução em produção, mantendo a qualidade e a estabilidade do sistema.</p>
       </div>
-      <div class="c5-tabs" id="c5-devops-tabs">
-        <button class="c5-tab-btn" aria-selected="true" data-panel="c5-devops-colab">Colaboração</button>
-        <button class="c5-tab-btn" aria-selected="false" data-panel="c5-devops-auto">Automação</button>
-        <button class="c5-tab-btn" aria-selected="false" data-panel="c5-devops-feed">Feedback</button>
-        <button class="c5-tab-btn" aria-selected="false" data-panel="c5-devops-melhoria">Melhoria contínua</button>
+      <div class="c5-tabs" id="c5-devops-tabs" role="tablist">
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-devops-colab-tab" aria-selected="true" aria-controls="c5-devops-colab" tabindex="0" data-panel="c5-devops-colab">Colaboração</button>
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-devops-auto-tab" aria-selected="false" aria-controls="c5-devops-auto" tabindex="-1" data-panel="c5-devops-auto">Automação</button>
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-devops-feed-tab" aria-selected="false" aria-controls="c5-devops-feed" tabindex="-1" data-panel="c5-devops-feed">Feedback</button>
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-devops-melhoria-tab" aria-selected="false" aria-controls="c5-devops-melhoria" tabindex="-1" data-panel="c5-devops-melhoria">Melhoria contínua</button>
       </div>
-      <div id="c5-devops-colab" class="c5-tab-panel active">
+      <div id="c5-devops-colab" class="c5-tab-panel active" role="tabpanel" aria-labelledby="c5-devops-colab-tab">
         <strong>Colaboração</strong>
         <p>Desenvolvimento e operações trabalham juntos desde o início do projeto, compartilhando responsabilidades, visibilidade e objetivos. A separação tradicional entre "quem escreve o código" e "quem mantém o sistema" é reduzida.</p>
       </div>
-      <div id="c5-devops-auto" class="c5-tab-panel">
+      <div id="c5-devops-auto" class="c5-tab-panel" role="tabpanel" aria-labelledby="c5-devops-auto-tab">
         <strong>Automação</strong>
         <p>Tarefas repetíveis como construção, testes, análise de código e implantação são automatizadas. Isso reduz erros humanos e permite que as equipes se concentrem em atividades que exigem julgamento.</p>
       </div>
-      <div id="c5-devops-feed" class="c5-tab-panel">
+      <div id="c5-devops-feed" class="c5-tab-panel" role="tabpanel" aria-labelledby="c5-devops-feed-tab">
         <strong>Feedback contínuo</strong>
         <p>Problemas são identificados rapidamente por meio de monitoramento, alertas e relatórios automatizados. O ciclo entre introdução de um problema e sua identificação é reduzido de semanas para horas ou minutos.</p>
       </div>
-      <div id="c5-devops-melhoria" class="c5-tab-panel">
+      <div id="c5-devops-melhoria" class="c5-tab-panel" role="tabpanel" aria-labelledby="c5-devops-melhoria-tab">
         <strong>Melhoria contínua</strong>
         <p>Dados sobre falhas, incidentes e desempenho do pipeline são utilizados para aperfeiçoar os processos. A equipe aprende com cada ciclo de entrega e adapta suas práticas.</p>
       </div>
@@ -5357,22 +5368,22 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
         <p><strong>DevSecOps</strong> é a extensão das práticas de DevOps que incorpora segurança (Sec) como responsabilidade compartilhada ao longo de todo o ciclo de desenvolvimento, em vez de concentrá-la em uma equipe especializada separada ou em etapas finais do processo.</p>
         <p>A premissa central é que segurança deve ser uma propriedade do software desde sua concepção, não um requisito verificado apenas antes da implantação.</p>
       </div>
-      <div class="c5-tabs" id="c5-dso-tabs">
-        <button class="c5-tab-btn" aria-selected="true" data-panel="c5-dso-dev">Dev</button>
-        <button class="c5-tab-btn" aria-selected="false" data-panel="c5-dso-sec">Sec</button>
-        <button class="c5-tab-btn" aria-selected="false" data-panel="c5-dso-ops">Ops</button>
+      <div class="c5-tabs" id="c5-dso-tabs" role="tablist">
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-dso-dev-tab" aria-selected="true" aria-controls="c5-dso-dev" tabindex="0" data-panel="c5-dso-dev">Dev</button>
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-dso-sec-tab" aria-selected="false" aria-controls="c5-dso-sec" tabindex="-1" data-panel="c5-dso-sec">Sec</button>
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-dso-ops-tab" aria-selected="false" aria-controls="c5-dso-ops" tabindex="-1" data-panel="c5-dso-ops">Ops</button>
       </div>
-      <div id="c5-dso-dev" class="c5-tab-panel active">
+      <div id="c5-dso-dev" class="c5-tab-panel active" role="tabpanel" aria-labelledby="c5-dso-dev-tab">
         <strong>Desenvolvimento (Dev)</strong>
         <p>Desenvolvedores participam ativamente da identificação e correção de problemas de segurança. Revisão de código com foco em segurança, uso de ferramentas de análise estática e treinamento em desenvolvimento seguro fazem parte da rotina de trabalho.</p>
         <p>O objetivo não é transformar todos os desenvolvedores em especialistas em segurança, mas tornar as práticas seguras parte do processo natural de escrita de código.</p>
       </div>
-      <div id="c5-dso-sec" class="c5-tab-panel">
+      <div id="c5-dso-sec" class="c5-tab-panel" role="tabpanel" aria-labelledby="c5-dso-sec-tab">
         <strong>Segurança (Sec)</strong>
         <p>A equipe de segurança deixa de ser um ponto de controle exclusivo no final do ciclo e passa a atuar como facilitadora ao longo de todo o processo. Isso inclui definir políticas, configurar ferramentas, revisar arquiteturas e apoiar as equipes de desenvolvimento.</p>
         <p>A segurança é incorporada nos critérios de aceitação, nas revisões de PR e nos pipelines de CI/CD.</p>
       </div>
-      <div id="c5-dso-ops" class="c5-tab-panel">
+      <div id="c5-dso-ops" class="c5-tab-panel" role="tabpanel" aria-labelledby="c5-dso-ops-tab">
         <strong>Operações (Ops)</strong>
         <p>Operações contribui com visibilidade sobre o ambiente de produção: configurações, dependências, exposição de serviços e comportamento em tempo de execução. Incidentes em produção realimentam o processo de desenvolvimento com informações sobre riscos reais.</p>
         <p>Monitoramento de segurança e resposta a incidentes são integrados ao pipeline de observabilidade.</p>
@@ -5400,7 +5411,7 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
     <div>
       <h3>SDLC, Secure SDLC e DevSecOps</h3>
       <table class="c5-tbl">
-        <thead><tr><th>Dimensão</th><th>SDLC tradicional</th><th>Secure SDLC</th><th>DevSecOps</th></tr></thead>
+        <thead><tr><th>Dimensão</th><th><span class="tt" tabindex="0">SDLC tradicional<span class="tt-box" role="tooltip">Software Development Life Cycle: ciclo de vida do desenvolvimento de software (requisitos, projeto, implementação, testes, implantação e manutenção). No modelo tradicional, a segurança costuma ser verificada ao final ou de forma pontual.</span></span></th><th><span class="tt" tabindex="0">Secure SDLC<span class="tt-box" role="tooltip">Ciclo de vida de desenvolvimento que incorpora atividades de segurança planejadas em cada etapa, como requisitos de segurança, modelagem de ameaças, revisão de código e testes de segurança.</span></span></th><th><span class="tt" tabindex="0">DevSecOps<span class="tt-box" role="tooltip">Extensão do DevOps que integra a segurança ao fluxo contínuo de desenvolvimento e entrega, com verificações automatizadas no pipeline de CI/CD e responsabilidade compartilhada por toda a equipe.</span></span></th></tr></thead>
         <tbody>
           <tr><td>Integração de segurança</td><td>Ausente ou pontual</td><td>Planejada por etapa</td><td>Contínua e automatizada</td></tr>
           <tr><td>Automação</td><td>Mínima</td><td>Parcial (algumas etapas)</td><td>Ampla (CI/CD + ferramentas)</td></tr>
@@ -5520,13 +5531,13 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
     <div>
       <h3>SSDF (NIST SP 800-218): Secure Software Development Framework</h3>
       <p>O SSDF é um framework do NIST que organiza práticas de desenvolvimento seguro em quatro grupos. Selecione um grupo para ver as práticas correspondentes.</p>
-      <div class="c5-ssdf-tabs">
-        <button class="c5-ssdf-btn" aria-selected="true" data-panel="c5-ssdf-po">PO: Preparar a Organização</button>
-        <button class="c5-ssdf-btn" aria-selected="false" data-panel="c5-ssdf-ps">PS: Proteger o Software</button>
-        <button class="c5-ssdf-btn" aria-selected="false" data-panel="c5-ssdf-pw">PW: Produzir Software Bem-protegido</button>
-        <button class="c5-ssdf-btn" aria-selected="false" data-panel="c5-ssdf-rv">RV: Responder a Vulnerabilidades</button>
+      <div class="c5-tabs" id="c5-ssdf-tabs" role="tablist">
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-ssdf-po-tab" aria-selected="true" aria-controls="c5-ssdf-po" tabindex="0" data-panel="c5-ssdf-po">PO: Preparar a Organização</button>
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-ssdf-ps-tab" aria-selected="false" aria-controls="c5-ssdf-ps" tabindex="-1" data-panel="c5-ssdf-ps">PS: Proteger o Software</button>
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-ssdf-pw-tab" aria-selected="false" aria-controls="c5-ssdf-pw" tabindex="-1" data-panel="c5-ssdf-pw">PW: Produzir Software Bem-protegido</button>
+        <button class="c5-tab-btn" type="button" role="tab" id="c5-ssdf-rv-tab" aria-selected="false" aria-controls="c5-ssdf-rv" tabindex="-1" data-panel="c5-ssdf-rv">RV: Responder a Vulnerabilidades</button>
       </div>
-      <div id="c5-ssdf-po" class="c5-ssdf-panel active">
+      <div id="c5-ssdf-po" class="c5-tab-panel c5-ssdf-content active" role="tabpanel" aria-labelledby="c5-ssdf-po-tab">
         <h4>PO: Preparar a Organização</h4>
         <p>Estabelece as condições necessárias para que o desenvolvimento seguro ocorra: políticas, treinamento, ferramentas e processos.</p>
         <ul>
@@ -5536,7 +5547,7 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
           <li>Critérios para avaliação de fornecedores e componentes de terceiros</li>
         </ul>
       </div>
-      <div id="c5-ssdf-ps" class="c5-ssdf-panel">
+      <div id="c5-ssdf-ps" class="c5-tab-panel c5-ssdf-content" role="tabpanel" aria-labelledby="c5-ssdf-ps-tab">
         <h4>PS: Proteger o Software</h4>
         <p>Protege o código-fonte, as ferramentas e o processo de desenvolvimento contra comprometimento não autorizado.</p>
         <ul>
@@ -5546,7 +5557,7 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
           <li>Verificação de integridade de artefatos de build</li>
         </ul>
       </div>
-      <div id="c5-ssdf-pw" class="c5-ssdf-panel">
+      <div id="c5-ssdf-pw" class="c5-tab-panel c5-ssdf-content" role="tabpanel" aria-labelledby="c5-ssdf-pw-tab">
         <h4>PW: Produzir Software Bem-protegido</h4>
         <p>Garante que o software seja desenvolvido com práticas que minimizem vulnerabilidades.</p>
         <ul>
@@ -5556,7 +5567,7 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
           <li>Testes de segurança ao longo do ciclo</li>
         </ul>
       </div>
-      <div id="c5-ssdf-rv" class="c5-ssdf-panel">
+      <div id="c5-ssdf-rv" class="c5-tab-panel c5-ssdf-content" role="tabpanel" aria-labelledby="c5-ssdf-rv-tab">
         <h4>RV: Responder a Vulnerabilidades</h4>
         <p>Estabelece processos para identificar, classificar e tratar vulnerabilidades descobertas após o desenvolvimento.</p>
         <ul>
@@ -5645,9 +5656,19 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
     // find panels in the NEXT sibling(s)
     var btns=container.querySelectorAll(btnSel);
     btns.forEach(function(btn){
+      btn.addEventListener('keydown',function(e){
+        var list=Array.prototype.slice.call(btns),i=list.indexOf(btn),n=null;
+        if(e.key==='ArrowRight')n=list[(i+1)%list.length];
+        else if(e.key==='ArrowLeft')n=list[(i-1+list.length)%list.length];
+        else if(e.key==='Home')n=list[0];
+        else if(e.key==='End')n=list[list.length-1];
+        if(n){e.preventDefault();n.click();n.focus();}
+      });
       btn.addEventListener('click',function(){
-        btns.forEach(function(b){b.setAttribute('aria-selected','false')});
-        btn.setAttribute('aria-selected','true');
+        btns.forEach(function(b){b.setAttribute('aria-selected','false');b.setAttribute('tabindex','-1');});
+        btn.setAttribute('aria-selected','true');btn.setAttribute('tabindex','0');
+        /* Faixa de abas com rolagem: traz a aba escolhida para a área visível */
+        var sx=window.scrollX,sy=window.scrollY;if(btn.scrollIntoView){btn.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(sx,sy);}
         var target=btn.dataset.panel;
         // panels are siblings of the container or children of its parent
         var parent=container.parentElement;
@@ -5661,18 +5682,7 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
   initTabGroup('#c5-devops-tabs', '.c5-tab-btn', '.c5-tab-panel');
   initTabGroup('#c5-dso-tabs', '.c5-tab-btn', '.c5-tab-panel');
 
-  // SSDF tabs
-  var ssdfBtns=sec.querySelectorAll('.c5-ssdf-btn');
-  ssdfBtns.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      ssdfBtns.forEach(function(b){b.setAttribute('aria-selected','false')});
-      btn.setAttribute('aria-selected','true');
-      var target=btn.dataset.panel;
-      sec.querySelectorAll('.c5-ssdf-panel').forEach(function(p){
-        p.classList.toggle('active', p.id===target);
-      });
-    });
-  });
+  initTabGroup('#c5-ssdf-tabs', '.c5-tab-btn', '.c5-tab-panel');
 
   // Explorer (Secure SDLC)
   var expBtns=sec.querySelectorAll('#c5-sdlc-explorer .c5-exp-btn');
