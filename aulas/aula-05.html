@@ -5765,9 +5765,14 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
 #devsecops-pr .dp-flow-content h4{margin:0 0 8px;font-size:.95rem;font-weight:800;color:var(--ink)}
 #devsecops-pr .dp-flow-content p{margin:0 0 8px;font-size:.87rem;line-height:1.6;color:var(--ink)}
 #devsecops-pr .dp-flow-content ul{margin:4px 0 8px;padding-left:18px;font-size:.86rem;line-height:1.65}
-#devsecops-pr .dp-moment-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0}
-#devsecops-pr .dp-moment-btn{background:var(--sunk);border:1.5px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--ink-2);transition:all .15s}
-#devsecops-pr .dp-moment-btn[aria-selected="true"]{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
+#devsecops-pr .dp-moment-tabs,#devsecops-pr .dp-dim-tabs{display:flex;gap:0;flex-wrap:nowrap;margin-bottom:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#devsecops-pr .dp-moment-tabs::-webkit-scrollbar,#devsecops-pr .dp-dim-tabs::-webkit-scrollbar{display:none}
+/* Abas coladas ao painel e entre si (mesmo padrão do slide DevSecOps) */
+#devsecops-pr .dp-moment-btn,#devsecops-pr .dp-dim-btn{position:relative;flex:none;white-space:nowrap;background:var(--sunk);border:1.5px solid var(--line);border-bottom:none;border-radius:6px 6px 0 0;padding:7px 13px;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
+#devsecops-pr .dp-moment-btn + .dp-moment-btn,#devsecops-pr .dp-dim-btn + .dp-dim-btn{margin-left:-1.5px}
+#devsecops-pr .dp-moment-btn:hover,#devsecops-pr .dp-dim-btn:hover{color:var(--ink)}
+#devsecops-pr .dp-moment-btn[aria-selected="true"],#devsecops-pr .dp-dim-btn[aria-selected="true"]{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink);z-index:1}
+#devsecops-pr .dp-moment-btn:focus-visible,#devsecops-pr .dp-dim-btn:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-4px;z-index:2}
 #devsecops-pr .dp-moment-panel{display:none;background:var(--sunk);border-radius:0 8px 8px 8px;padding:16px 18px;border:1.5px solid var(--line)}
 #devsecops-pr .dp-moment-panel.active{display:block}
 #devsecops-pr .dp-baseline{margin:14px 0}
@@ -5777,15 +5782,14 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
 #devsecops-pr .dp-bl-panel{display:none}
 #devsecops-pr .dp-bl-panel.active{display:block}
 #devsecops-pr .dp-bl-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:6px;margin:4px 0;font-size:.86rem;background:var(--surface);border:1px solid var(--line)}
-#devsecops-pr .dp-bl-row.new{background:#fff3cd;border-color:#ffc107}
-#devsecops-pr .dp-bl-row.gone{background:#f8d7da;border-color:#dc3545;text-decoration:line-through;opacity:.7}
-#devsecops-pr .dp-bl-tag{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:4px}
-#devsecops-pr .tag-persist{background:#d4edda;color:#155724}
-#devsecops-pr .tag-new{background:#ffc107;color:#333}
-#devsecops-pr .tag-gone{background:#dc3545;color:#fff}
-#devsecops-pr .dp-dim-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0}
-#devsecops-pr .dp-dim-btn{background:var(--sunk);border:1.5px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.82rem;font-weight:700;cursor:pointer;color:var(--ink-2);transition:all .15s}
-#devsecops-pr .dp-dim-btn[aria-selected="true"]{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
+/* Cores do tema: legíveis no claro e no escuro */
+#devsecops-pr .dp-bl-row.new{background:var(--warn-soft);border-color:var(--warn);color:var(--ink)}
+#devsecops-pr .dp-bl-row.gone{background:var(--bad-soft);border-color:var(--bad);color:var(--ink-2)}
+#devsecops-pr .dp-bl-row.gone > span:first-child{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:1.5px}
+#devsecops-pr .dp-bl-tag{flex:none;margin-left:10px;white-space:nowrap;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:4px}
+#devsecops-pr .tag-persist{background:transparent;color:var(--good);border:1px solid var(--good)}
+#devsecops-pr .tag-new{background:var(--warn);color:var(--paper);border:1px solid var(--warn)}
+#devsecops-pr .tag-gone{background:var(--bad);color:var(--paper);border:1px solid var(--bad)}
 #devsecops-pr .dp-dim-panel{display:none;background:var(--sunk);border-radius:0 8px 8px 8px;padding:14px 16px;border:1.5px solid var(--line)}
 #devsecops-pr .dp-dim-panel.active{display:block}
 #devsecops-pr .dp-quiz{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:18px 22px;margin:16px 0}
@@ -5803,7 +5807,18 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
 #devsecops-pr .dp-check-btn{margin-top:0;padding:8px 18px;background:var(--orange);color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:.84rem;font:inherit;font-size:.84rem;font-weight:700;transition:opacity .12s}
 #devsecops-pr .dp-check-btn:disabled{opacity:.45;cursor:default}
 #devsecops-pr .dp-template{background:var(--sunk);border-radius:8px;padding:16px 18px;font-family:var(--f-mono);font-size:.82rem;white-space:pre-wrap;border:1px solid var(--line);position:relative;margin:14px 0}
-#devsecops-pr .dp-copy-btn{position:absolute;top:10px;right:10px;padding:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:700;color:var(--ink-2)}
+/* Botão de copiar dentro da caixa, canto superior direito (mesmo padrão do Laboratório) */
+#devsecops-pr .dp-template-wrap{position:relative;margin:14px 0}
+#devsecops-pr .dp-template-wrap .dp-template{margin:0;padding-right:160px}
+#devsecops-pr .dp-copy-btn{position:absolute;top:10px;right:10px;z-index:1;font:inherit;font-size:.8rem;font-weight:700;padding:7px 14px;border-radius:7px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;margin:0;transition:background .15s,border-color .15s,color .15s}
+#devsecops-pr .dp-copy-btn:hover{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
+#devsecops-pr .dp-copy-btn:focus-visible{outline:2px solid var(--orange-ink);outline-offset:2px}
+#devsecops-pr .dp-copy-btn svg{width:14px;height:14px;flex:none}
+#devsecops-pr .dp-copy-btn .dp-copy-ok{display:none}
+#devsecops-pr .dp-copy-btn.ok{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+#devsecops-pr .dp-copy-btn.ok .dp-copy-ico{display:none}
+#devsecops-pr .dp-copy-btn.ok .dp-copy-ok{display:block}
+@media(max-width:600px){#devsecops-pr .dp-template-wrap .dp-template{padding-right:18px;padding-top:54px}}
 #devsecops-pr .dp-transition{background:var(--sunk);border-radius:8px;padding:18px 22px;margin-top:24px;border-left:3px solid var(--orange)}
 #devsecops-pr .dp-transition p{margin:0 0 8px;line-height:1.65;color:var(--ink)}
 #devsecops-pr .dp-transition p:last-child{margin:0}
@@ -6020,38 +6035,38 @@ body.aula #devsecops-pr .section-text,#devsecops-pr .section-text{max-width:none
     <!-- 5 momentos de execução -->
     <div>
       <h3>Momentos de execução das verificações</h3>
-      <div class="dp-moment-tabs">
-        <button class="dp-moment-btn" aria-selected="true" data-panel="dpr-mom-local">Local</button>
-        <button class="dp-moment-btn" aria-selected="false" data-panel="dpr-mom-pr">Pull Request</button>
-        <button class="dp-moment-btn" aria-selected="false" data-panel="dpr-mom-main">Branch principal</button>
-        <button class="dp-moment-btn" aria-selected="false" data-panel="dpr-mom-periodic">Periódica</button>
-        <button class="dp-moment-btn" aria-selected="false" data-panel="dpr-mom-demand">Sob demanda</button>
+      <div class="dp-moment-tabs" role="tablist" aria-label="Momentos de execução das verificações">
+        <button class="dp-moment-btn" type="button" role="tab" id="dpr-mom-local-tab" aria-selected="true" aria-controls="dpr-mom-local" tabindex="0" data-panel="dpr-mom-local">Local</button>
+        <button class="dp-moment-btn" type="button" role="tab" id="dpr-mom-pr-tab" aria-selected="false" aria-controls="dpr-mom-pr" tabindex="-1" data-panel="dpr-mom-pr">Pull Request</button>
+        <button class="dp-moment-btn" type="button" role="tab" id="dpr-mom-main-tab" aria-selected="false" aria-controls="dpr-mom-main" tabindex="-1" data-panel="dpr-mom-main">Branch principal</button>
+        <button class="dp-moment-btn" type="button" role="tab" id="dpr-mom-periodic-tab" aria-selected="false" aria-controls="dpr-mom-periodic" tabindex="-1" data-panel="dpr-mom-periodic">Periódica</button>
+        <button class="dp-moment-btn" type="button" role="tab" id="dpr-mom-demand-tab" aria-selected="false" aria-controls="dpr-mom-demand" tabindex="-1" data-panel="dpr-mom-demand">Sob demanda</button>
       </div>
-      <div id="dpr-mom-local" class="dp-moment-panel active">
+      <div id="dpr-mom-local" class="dp-moment-panel active" role="tabpanel" aria-labelledby="dpr-mom-local-tab">
         <strong>Local (antes do commit)</strong>
         <p>Verificações executadas na máquina do desenvolvedor antes de enviar o código ao repositório. Permitem identificar problemas antes do acionamento do pipeline.</p>
         <p>Exemplos: hooks de pre-commit com Semgrep, linters, testes unitários. Resultado: feedback imediato sem consumo de recursos do CI.</p>
         <p><em>Limitação:</em> depende de configuração correta na máquina de cada desenvolvedor; pode ser ignorado sem mecanismo de enforcement.</p>
       </div>
-      <div id="dpr-mom-pr" class="dp-moment-panel">
+      <div id="dpr-mom-pr" class="dp-moment-panel" role="tabpanel" aria-labelledby="dpr-mom-pr-tab">
         <strong>Pull Request (a cada push)</strong>
         <p>Principal momento de verificação automatizada. O pipeline é acionado a cada push ao branch do PR, garantindo que todos os commits sejam analisados.</p>
         <p>Permite análise incremental (apenas alterações do PR) ou completa. Os resultados são exibidos diretamente no PR e influenciam a decisão de integração.</p>
         <p><em>Limitação:</em> tempo de execução pode impactar a velocidade de feedback; configurações incorretas podem gerar falsos positivos em grande quantidade.</p>
       </div>
-      <div id="dpr-mom-main" class="dp-moment-panel">
+      <div id="dpr-mom-main" class="dp-moment-panel" role="tabpanel" aria-labelledby="dpr-mom-main-tab">
         <strong>Branch principal (após merge)</strong>
         <p>Verificações executadas no branch principal após a integração. Detectam problemas que surgem da interação entre diferentes contribuições integradas simultaneamente.</p>
         <p>Atualiza a baseline de resultados utilizada para análise incremental em PRs futuros.</p>
         <p><em>Limitação:</em> problemas identificados aqui já estão no código principal, aumentando o custo de correção.</p>
       </div>
-      <div id="dpr-mom-periodic" class="dp-moment-panel">
+      <div id="dpr-mom-periodic" class="dp-moment-panel" role="tabpanel" aria-labelledby="dpr-mom-periodic-tab">
         <strong>Periódica (agendada)</strong>
         <p>Verificações executadas em intervalos regulares (diário, semanal) para identificar problemas introduzidos por novas vulnerabilidades em dependências ou novas regras de análise.</p>
         <p>Importantes para detectar vulnerabilidades zero-day e atualizações em bancos de dados de vulnerabilidades conhecidas.</p>
         <p><em>Limitação:</em> intervalo entre execuções pode permitir que problemas fiquem sem detecção por um período.</p>
       </div>
-      <div id="dpr-mom-demand" class="dp-moment-panel">
+      <div id="dpr-mom-demand" class="dp-moment-panel" role="tabpanel" aria-labelledby="dpr-mom-demand-tab">
         <strong>Sob demanda</strong>
         <p>Verificações acionadas manualmente para investigações específicas, auditorias, ou após uma mudança significativa no conjunto de regras de análise.</p>
         <p>Permite reanalisar o código com configurações diferentes sem depender do ciclo regular do pipeline.</p>
@@ -6102,22 +6117,22 @@ body.aula #devsecops-pr .section-text,#devsecops-pr .section-text{max-width:none
     <!-- Painel de 3 dimensões -->
     <div>
       <h3>Dimensões da revisão em um PR</h3>
-      <div class="dp-dim-tabs">
-        <button class="dp-dim-btn" aria-selected="true" data-panel="dpr-dim-exec">Execução</button>
-        <button class="dp-dim-btn" aria-selected="false" data-panel="dpr-dim-result">Resultado</button>
-        <button class="dp-dim-btn" aria-selected="false" data-panel="dpr-dim-decision">Decisão</button>
+      <div class="dp-dim-tabs" role="tablist" aria-label="Dimensões da revisão em um PR">
+        <button class="dp-dim-btn" type="button" role="tab" id="dpr-dim-exec-tab" aria-selected="true" aria-controls="dpr-dim-exec" tabindex="0" data-panel="dpr-dim-exec">Execução</button>
+        <button class="dp-dim-btn" type="button" role="tab" id="dpr-dim-result-tab" aria-selected="false" aria-controls="dpr-dim-result" tabindex="-1" data-panel="dpr-dim-result">Resultado</button>
+        <button class="dp-dim-btn" type="button" role="tab" id="dpr-dim-decision-tab" aria-selected="false" aria-controls="dpr-dim-decision" tabindex="-1" data-panel="dpr-dim-decision">Decisão</button>
       </div>
-      <div id="dpr-dim-exec" class="dp-dim-panel active">
+      <div id="dpr-dim-exec" class="dp-dim-panel active" role="tabpanel" aria-labelledby="dpr-dim-exec-tab">
         <strong>Execução</strong>
         <p>Envolve o acionamento das verificações, a configuração correta das ferramentas, a versão do código analisado e a disponibilidade do ambiente. Uma falha operacional (runner indisponível, configuração incorreta) não equivale a um resultado de aprovação.</p>
         <p>Questões relevantes: a ferramenta foi executada? Qual versão das regras foi utilizada? O resultado cobre o escopo esperado?</p>
       </div>
-      <div id="dpr-dim-result" class="dp-dim-panel">
+      <div id="dpr-dim-result" class="dp-dim-panel" role="tabpanel" aria-labelledby="dpr-dim-result-tab">
         <strong>Resultado</strong>
         <p>Os achados produzidos pelas ferramentas e pelas revisões. Cada resultado precisa ser interpretado no contexto do código: um alerta não é automaticamente uma vulnerabilidade.</p>
         <p>Questões relevantes: o resultado é um verdadeiro positivo, falso positivo ou inconclusivo? Qual é o risco associado? O problema é novo ou preexistente?</p>
       </div>
-      <div id="dpr-dim-decision" class="dp-dim-panel">
+      <div id="dpr-dim-decision" class="dp-dim-panel" role="tabpanel" aria-labelledby="dpr-dim-decision-tab">
         <strong>Decisão</strong>
         <p>A decisão de integração considera tanto a execução (as verificações foram concluídas?) quanto os resultados (os critérios da política foram atendidos?). São dimensões distintas.</p>
         <p>Um PR pode ter todas as verificações aprovadas e ainda assim ser bloqueado por um achado identificado na revisão manual. Um PR pode ter um alerta que não bloqueia por não satisfazer os critérios de bloqueio da política.</p>
@@ -6127,7 +6142,9 @@ body.aula #devsecops-pr .section-text,#devsecops-pr .section-text{max-width:none
     <!-- Template copiável -->
     <div>
       <h3>Modelo de registro de revisão</h3>
-      <p>Template para documentar a revisão de segurança de um PR. Clique em "Copiar" para usar.</p>
+      <p>Template para documentar a revisão de segurança de um PR. Clique em "Copiar modelo" para usar.</p>
+      <div class="dp-template-wrap">
+      <button class="dp-copy-btn" id="dpr-copy-btn" type="button" onclick="window.dpCopyTemplate()" aria-live="polite"><svg class="dp-copy-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="dp-copy-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg><span class="dp-copy-lbl">Copiar modelo</span></button>
       <div class="dp-template" id="dpr-template-text">## Registro de revisão de segurança
 
 Data:
@@ -6152,7 +6169,7 @@ Justificativa:
 
 ### Observações
       </div>
-      <button class="dp-copy-btn" onclick="window.dpCopyTemplate()" style="position:static;margin-top:8px;padding:6px 16px">Copiar modelo</button>
+      </div>
     </div>
 
     <!-- Quiz com navegação -->
@@ -6246,10 +6263,30 @@ Justificativa:
   var fb=sec.querySelector('.dp-flow-btn');
   if(fb) fb.click();
 
+  // Abas com teclado (setas, Home/End) e tabindex itinerante
+  function tabKeys(btnSel){
+    var list=Array.prototype.slice.call(sec.querySelectorAll(btnSel));
+    list.forEach(function(btn){
+      btn.addEventListener('click',function(){
+        list.forEach(function(b){b.setAttribute('tabindex',b===btn?'0':'-1');});
+        var sx=window.scrollX,sy=window.scrollY;btn.scrollIntoView({block:'nearest',inline:'nearest'});window.scrollTo(sx,sy);
+      });
+      btn.addEventListener('keydown',function(e){
+        var i=list.indexOf(btn),n=null;
+        if(e.key==='ArrowRight')n=list[(i+1)%list.length];
+        else if(e.key==='ArrowLeft')n=list[(i-1+list.length)%list.length];
+        else if(e.key==='Home')n=list[0];
+        else if(e.key==='End')n=list[list.length-1];
+        if(n){e.preventDefault();n.click();n.focus();}
+      });
+    });
+  }
+
   // Moment tabs
   sec.querySelectorAll('.dp-moment-btn').forEach(function(btn){
     btn.addEventListener('click',function(){switchTabs('.dp-moment-btn','.dp-moment-panel',btn)});
   });
+  tabKeys('.dp-moment-btn');
   var fm=sec.querySelector('.dp-moment-btn');
   if(fm) fm.click();
 
@@ -6264,6 +6301,7 @@ Justificativa:
   sec.querySelectorAll('.dp-dim-btn').forEach(function(btn){
     btn.addEventListener('click',function(){switchTabs('.dp-dim-btn','.dp-dim-panel',btn)});
   });
+  tabKeys('.dp-dim-btn');
   var fd=sec.querySelector('.dp-dim-btn');
   if(fd) fd.click();
 
@@ -6284,7 +6322,10 @@ Justificativa:
   // Copy template
   window.dpCopyTemplate=function(){
     var t=document.getElementById('dpr-template-text');
-    if(t) navigator.clipboard.writeText(t.textContent.trim()).catch(function(){});
+    var b=document.getElementById('dpr-copy-btn');
+    var lbl=b&&b.querySelector('.dp-copy-lbl');
+    function done(){if(!b)return;b.classList.add('ok');if(lbl)lbl.textContent='Copiado!';clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('ok');if(lbl)lbl.textContent='Copiar modelo';},2000);}
+    if(t&&navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(done).catch(function(){});
   };
 
   // Quiz navigation
