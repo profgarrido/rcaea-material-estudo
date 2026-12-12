@@ -13,6 +13,13 @@
   <link href="../assets/css/pedagogia-visual.css" rel="stylesheet"/>
   <link href="../assets/css/melhorias.css" rel="stylesheet"/>
   <style>
+  /* Ícones de seta (SVG) */
+  svg.ico{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none;overflow:visible}
+  svg.ico-chev{width:16px;height:16px;vertical-align:middle}
+  #conceito-4 .c4-acc-chev,#referencias .rf-chev{display:inline-flex;color:var(--muted);transition:transform .18s}
+  #conceito-4 .c4-acc-btn[aria-expanded="true"] .c4-acc-chev,#referencias .rf-group-btn[aria-expanded="true"] .rf-chev{transform:rotate(180deg);color:inherit}
+  .wu5-acc-icon,#conceito-6 .c6-acc-icon,#conceito-2 .c2-cls-chev,#conceito-2 .c2-rec-group-chev{display:inline-flex;font-size:1rem}
+  @media (prefers-reduced-motion:reduce){#conceito-4 .c4-acc-chev,#referencias .rf-chev{transition:none}}
   /* A05 MODO */
   #btnAula{display:none!important}
   body[data-modo-visualizacao="aula"] .cena[data-percurso="estudo"]{display:none}
@@ -305,7 +312,7 @@
         <p class="wu5-pr-title-txt">Refatoração do serviço de aprovação de pedidos e geração de relatórios</p>
         <div class="wu5-pr-branches">
           <code>feature/order-improvements</code>
-          <span class="wu5-pr-arrow">→</span>
+          <span class="wu5-pr-arrow"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
           <code>main</code>
         </div>
       </div>
@@ -572,9 +579,9 @@ export function gerarRelatorioPDF(): void {
         </div>
       </div>
       <div class="wu5-xpl-ctrl">
-        <button class="btn" id="wu5-xprev" disabled>← Anterior</button>
+        <button class="btn" id="wu5-xprev" disabled><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Anterior</button>
         <span class="wu5-xpl-prog" id="wu5-xprog">Evidência 1 de 4</span>
-        <button class="btn" id="wu5-xnext">Próxima →</button>
+        <button class="btn" id="wu5-xnext">Próxima <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
       </div>
     </div>
 
@@ -731,7 +738,7 @@ Resultado do teste: FALHA</pre>
     <div class="wu5-acc">
       <button class="wu5-acc-head" aria-expanded="false" id="wu5-acc-btn" aria-controls="wu5-acc-body">
         <span>Investigação complementar</span>
-        <span class="wu5-acc-icon">▶</span>
+        <span class="wu5-acc-icon"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span>
       </button>
       <div class="wu5-acc-body" id="wu5-acc-body" hidden>
         <ul>
@@ -1574,10 +1581,10 @@ Resultado do teste: FALHA</pre>
         <div class="c1-flow-plus">+</div>
         <div class="c1-flow-node">Escopo e configuração</div>
       </div>
-      <div class="c1-flow-arr">↓</div>
+      <div class="c1-flow-arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
       <div class="c1-flow-col">
         <div class="c1-flow-node accent">Ocorrências</div>
-        <div class="c1-flow-arr">↓</div>
+        <div class="c1-flow-arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
         <div class="c1-flow-node accent">Resultados ou alertas</div>
       </div>
       <p style="font-size:.8rem;color:var(--ink-2);margin:14px 0 0;text-align:center">As informações produzidas dependem da combinação desses elementos. A regra não é criada pela ferramenta durante cada análise.</p>
@@ -1589,14 +1596,14 @@ Resultado do teste: FALHA</pre>
         <div class="c1-flow-node" style="font-size:.74rem">Requisitos de segurança</div>
         <div class="c1-flow-node" style="font-size:.74rem">Revisão assistida por IA</div>
       </div>
-      <div class="c1-flow-arr">↓</div>
+      <div class="c1-flow-arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
       <div class="c1-flow-col">
         <div class="c1-flow-node accent">Hipóteses</div>
-        <div class="c1-flow-arr">↓</div>
-        <div class="c1-flow-node" style="border-color:var(--muted)">Triagem ↕ Evidências</div>
-        <div class="c1-flow-arr">↓</div>
+        <div class="c1-flow-arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+        <div class="c1-flow-node" style="border-color:var(--muted)">Triagem <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="8 7 12 3 16 7"/><line x1="12" y1="3" x2="12" y2="21"/><polyline points="16 17 12 21 8 17"/></svg> Evidências</div>
+        <div class="c1-flow-arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
         <div class="c1-flow-node accent">Achado classificado</div>
-        <div class="c1-flow-arr">↓</div>
+        <div class="c1-flow-arr"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
       </div>
       <div class="c1-flow-concs">
         <div class="c1-flow-conc" style="border-color:#DC2626;color:#DC2626;font-weight:700">Vulnerabilidade confirmada</div>
@@ -1976,7 +1983,7 @@ setupQ1Quiz('c1-q2-ch','c1-q2-btn','c1-q2-fb','A',{
     <h3 class="c2-h3">Quando a detecção não corresponde à realidade?</h3>
     <div style="overflow-x:auto">
     <div class="c2-matrix-wrap">
-      <div class="c2-mx-corner">Ferramenta ↓ / Referência →</div>
+      <div class="c2-mx-corner">Ferramenta <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg> / Referência <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
       <div class="c2-mx-col-head">Vulnerabilidade presente</div>
       <div class="c2-mx-col-head c2-mx-cell2">Vulnerabilidade ausente</div>
       <div class="c2-mx-row-head">Ferramenta sinaliza</div>
@@ -2179,7 +2186,7 @@ setupQ1Quiz('c1-q2-ch','c1-q2-btn','c1-q2-fb','A',{
           <div class="c2-ded-item-ev">Identificou causa, controles insuficientes e condição de injeção</div>
         </div>
       </div>
-      <div class="c2-ded-arrow" id="c2-ded-arrow">→</div>
+      <div class="c2-ded-arrow" id="c2-ded-arrow"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
       <div class="c2-ded-finding" id="c2-ded-finding">
         <div class="c2-ded-finding-id">SEC-001</div>
         <div class="c2-ded-finding-name">Injeção de comandos</div>
@@ -2233,7 +2240,7 @@ function renderStep(i){
   nav.querySelectorAll('.c2-step-dot').forEach(function(d,j){
     d.classList.toggle('on',j===i);
   });
-  panel.innerHTML='<div class="c2-step-head"><div class="c2-step-num">0'+s.n+'</div><div class="c2-step-info"><h4>'+s.title+'</h4><p>'+s.q+'</p></div></div><div class="c2-step-body"><ul>'+s.acts.map(function(a){return'<li>'+a+'</li>';}).join('')+'</ul><div class="c2-step-result"><strong>Resultado esperado:</strong> '+s.result+'</div><div class="c2-step-ctrl"><button id="c2-s-prev">← Anterior</button><button id="c2-s-next">Próxima →</button><span class="c2-step-prog">'+s.n+' de 8</span></div></div>';
+  panel.innerHTML='<div class="c2-step-head"><div class="c2-step-num">0'+s.n+'</div><div class="c2-step-info"><h4>'+s.title+'</h4><p>'+s.q+'</p></div></div><div class="c2-step-body"><ul>'+s.acts.map(function(a){return'<li>'+a+'</li>';}).join('')+'</ul><div class="c2-step-result"><strong>Resultado esperado:</strong> '+s.result+'</div><div class="c2-step-ctrl"><button id="c2-s-prev"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Anterior</button><button id="c2-s-next">Próxima <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button><span class="c2-step-prog">'+s.n+' de 8</span></div></div>';
   document.getElementById('c2-s-prev').disabled=(i===0);
   document.getElementById('c2-s-next').disabled=(i===7);
   document.getElementById('c2-s-prev').addEventListener('click',function(){if(curStep>0){curStep--;renderStep(curStep);}});
@@ -2262,7 +2269,7 @@ CLS.forEach(function(c,i){
   var bodyId='c2-cls-body-'+i;
   var card=document.createElement('div');
   card.className='c2-cls';
-  card.innerHTML='<button class="c2-cls-head" aria-expanded="false" aria-controls="'+bodyId+'" onclick="var b=this;var body=document.getElementById(\''+bodyId+'\');var open=b.getAttribute(\'aria-expanded\')==\'true\';b.setAttribute(\'aria-expanded\',(!open).toString());body.classList.toggle(\'open\',!open);"><span class="c2-cls-dot" style="background:'+c.color+'"></span><h4>'+c.title+'</h4><span class="c2-cls-chev">▶</span></button><div class="c2-cls-body" id="'+bodyId+'"><p>'+c.def+'</p><div class="c2-ex">'+c.ex+'</div><p class="c2-action"><strong>Encaminhamento:</strong> '+c.action+'</p></div>';
+  card.innerHTML='<button class="c2-cls-head" aria-expanded="false" aria-controls="'+bodyId+'" onclick="var b=this;var body=document.getElementById(\''+bodyId+'\');var open=b.getAttribute(\'aria-expanded\')==\'true\';b.setAttribute(\'aria-expanded\',(!open).toString());body.classList.toggle(\'open\',!open);"><span class="c2-cls-dot" style="background:'+c.color+'"></span><h4>'+c.title+'</h4><span class="c2-cls-chev"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button><div class="c2-cls-body" id="'+bodyId+'"><p>'+c.def+'</p><div class="c2-ex">'+c.ex+'</div><p class="c2-action"><strong>Encaminhamento:</strong> '+c.action+'</p></div>';
   clsGrid.appendChild(card);
 });
 // Matrix
@@ -2387,7 +2394,7 @@ REC_GROUPS.forEach(function(g){
   var bodyId='c2-rg-'+g.label;
   var div=document.createElement('div');
   div.className='c2-rec-group';
-  div.innerHTML='<button class="c2-rec-group-head" aria-expanded="false" aria-controls="'+bodyId+'" onclick="var b=this;var body=document.getElementById(\''+bodyId+'\');var open=b.getAttribute(\'aria-expanded\')==\'true\';b.setAttribute(\'aria-expanded\',(!open).toString());body.classList.toggle(\'open\',!open);"><span class="c2-rec-group-label">'+g.label+'</span><span class="c2-rec-group-title">'+g.title+'</span><span class="c2-rec-group-chev">▶</span></button><div class="c2-rec-group-body" id="'+bodyId+'"><table><thead><tr><th>Campo</th><th>Finalidade</th></tr></thead><tbody>'+g.rows.map(function(r){return'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
+  div.innerHTML='<button class="c2-rec-group-head" aria-expanded="false" aria-controls="'+bodyId+'" onclick="var b=this;var body=document.getElementById(\''+bodyId+'\');var open=b.getAttribute(\'aria-expanded\')==\'true\';b.setAttribute(\'aria-expanded\',(!open).toString());body.classList.toggle(\'open\',!open);"><span class="c2-rec-group-label">'+g.label+'</span><span class="c2-rec-group-title">'+g.title+'</span><span class="c2-rec-group-chev"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button><div class="c2-rec-group-body" id="'+bodyId+'"><table><thead><tr><th>Campo</th><th>Finalidade</th></tr></thead><tbody>'+g.rows.map(function(r){return'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</tbody></table></div>';
   rgEl.appendChild(div);
 });
 var TEMPLATE_MD='## Identificação\n\n- ID do achado:\n- Título:\n- Commit:\n- Arquivo:\n- Função e localização:\n\n## Origem da investigação\n\n- Método:\n- Ferramenta e versão:\n- Regra ou consulta:\n- Configuração e escopo:\n\n## Contexto de segurança\n\n- Requisito:\n- Condição observada:\n- Hipótese:\n\n## Evidências e classificação\n\n- Evidências:\n- Classificação técnica:\n- Confiança:\n- Limitações:\n- Justificativa:\n\n## Tratamento\n\n- Impacto potencial:\n- Encaminhamento:\n- Estado do tratamento:\n- Responsável:\n\n## Revalidação\n\n- Commit da alteração:\n- Verificações realizadas:\n- Evidências:\n- Resultado:';
@@ -2560,8 +2567,8 @@ document.getElementById('c2-copy-rec').addEventListener('click',function(){
         </div>
       </div>
       <div class="i1-nav-ctrl">
-        <button id="i1-prev-btn">← Anterior</button>
-        <button id="i1-next-btn">Próximo →</button>
+        <button id="i1-prev-btn"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Anterior</button>
+        <button id="i1-next-btn">Próximo <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
         <span class="i1-nav-prog" id="i1-nav-prog">1 de 6</span>
       </div>
     </div>
@@ -2619,7 +2626,7 @@ var RECORDS=[
    fb:{vuln:'Correto. Considerando as evidências consolidadas com R-06 e a investigação manual, a vulnerabilidade está sustentada.',fp:'As investigações identificaram propriedades relevantes que, após validação, sustentam a existência do problema.',cond:'A confirmação decorre do conjunto de evidências, incluindo a trajetória de fluxo e a investigação contextual.',inc:'A utilização de mecanismos diferentes pode fornecer perspectivas complementares. As evidências disponíveis são suficientes.'},
    action:'Consolidar com R-06 e encaminhar para avaliação de risco e definição de tratamento.',linked:'R-06'},
   {id:'R-06',title:'Trajetória de fluxo: req.body até exec()',src:'CodeQL',srcLabel:'CodeQL',rule:'js/command-line-injection (ilustrativo)',info:{origin:'CodeQL',rule:'js/command-line-injection (ilustrativo)',msg:'Trajetória de dados externos até exec().',severity:'HIGH (ilustrativo)',scope:'Mesmo contexto que R-05.',classification:'Não estabelecida'},
-   ev:{tabs:['Trajetória','Código','Relação com R-05'],panes:['<pre>req.body.formato\n       ↓\nVariável formato (routes)\n       ↓\nArgumento de exportarRelatorio()\n       ↓\nParâmetro recebido pelo service\n       ↓\ntrim()\n       ↓\nConstrução do comando\n       ↓\nArgumento de exec()</pre>','<pre>// routes/relatorios.ts\nconst formato = req.body.formato;\nif (typeof formato !== "string") {\n  return res.status(400).json({\n    erro: "Formato inválido"\n  });\n}\nexportarRelatorio(formato);</pre>','<p>Ambos os registros foram produzidos sobre a mesma versão fictícia. A verificação de tipo restringe o tipo, mas não os valores permitidos. A normalização não constitui proteção adequada contra injeção.</p>']},
+   ev:{tabs:['Trajetória','Código','Relação com R-05'],panes:['<pre>req.body.formato\n       <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>\nVariável formato (routes)\n       <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>\nArgumento de exportarRelatorio()\n       <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>\nParâmetro recebido pelo service\n       <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>\ntrim()\n       <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>\nConstrução do comando\n       <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>\nArgumento de exec()</pre>','<pre>// routes/relatorios.ts\nconst formato = req.body.formato;\nif (typeof formato !== "string") {\n  return res.status(400).json({\n    erro: "Formato inválido"\n  });\n}\nexportarRelatorio(formato);</pre>','<p>Ambos os registros foram produzidos sobre a mesma versão fictícia. A verificação de tipo restringe o tipo, mas não os valores permitidos. A normalização não constitui proteção adequada contra injeção.</p>']},
    correct:'vuln',
    fb:{vuln:'Correto. As evidências consolidadas com R-05 sustentam a confirmação da vulnerabilidade.',fp:'A trajetória e a investigação contextual demonstram a condição investigada.',cond:'A confirmação decorre do conjunto de evidências, não apenas da trajetória isolada.',inc:'As evidências disponíveis, incluindo a investigação manual das premissas, são suficientes para a classificação.'},
    action:'Consolidar com R-05 e encaminhar para avaliação de risco.',linked:'R-05'}
@@ -2935,7 +2942,8 @@ renderRecord(0);
 #conceito-3 .c3-farr-line{display:block;width:2px;height:8px;background:var(--orange)}
 #conceito-3 .c3-farr-icon{width:28px;height:28px;border-radius:50%;background:var(--orange-soft);border:1.5px solid var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 #conceito-3 .c3-farr-icon svg{width:14px;height:14px;stroke:var(--orange-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#conceito-3 .c3-farr-head{font-size:.55rem;color:var(--orange);line-height:1;margin-top:1px}
+#conceito-3 .c3-farr-head{display:flex;color:var(--orange);line-height:1;margin-top:-2px}
+#conceito-3 .c3-farr-chev{width:14px;height:14px;stroke-width:2.5}
 #conceito-3 .c3-trans{background:var(--surface);border:1.5px solid var(--line);border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:16px 20px;margin-top:16px}
 #conceito-3 .c3-trans p{margin:0 0 8px;font-size:.93rem;color:var(--ink-2);line-height:1.6}
 #conceito-3 .c3-trans p:last-child{margin:0}
@@ -3163,7 +3171,7 @@ renderRecord(0);
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px">
       <button class="btn" id="c3-vec-copy" type="button" onclick="navigator.clipboard.writeText('CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N').then(function(){var b=document.getElementById('c3-vec-copy');b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar vetor';},2000)})">Copiar vetor</button>
-      <a class="btn" href="https://www.first.org/cvss/calculator/cvsscalc40" target="_blank" rel="noopener">Explorar na calculadora oficial do CVSS 4.0 ↗</a>
+      <a class="btn" href="https://www.first.org/cvss/calculator/cvsscalc40" target="_blank" rel="noopener">Explorar na calculadora oficial do CVSS 4.0 <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
     </div>
   </div>
 
@@ -3320,35 +3328,35 @@ renderRecord(0);
         <span class="c3-farr-line"></span>
         <span class="c3-farr-icon"><svg viewBox="0 0 14 14"><circle cx="5.5" cy="5.5" r="3.5"/><path d="M8.5 8.5l2.5 2.5"/></svg></span>
         <span class="c3-farr-line"></span>
-        <span class="c3-farr-head">▼</span>
+        <span class="c3-farr-head"><svg class="ico c3-farr-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
       </span>
       <span class="c3-flow-step">SEVERIDADE: quais são suas características técnicas?</span>
       <span class="c3-flow-arrow" aria-hidden="true">
         <span class="c3-farr-line"></span>
         <span class="c3-farr-icon"><svg viewBox="0 0 14 14"><line x1="2" y1="11" x2="2" y2="8"/><line x1="5" y1="11" x2="5" y2="5"/><line x1="8" y1="11" x2="8" y2="8"/><line x1="11" y1="11" x2="11" y2="2"/></svg></span>
         <span class="c3-farr-line"></span>
-        <span class="c3-farr-head">▼</span>
+        <span class="c3-farr-head"><svg class="ico c3-farr-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
       </span>
       <span class="c3-flow-step">CONTEXTO: onde está presente e quais condições existem?</span>
       <span class="c3-flow-arrow" aria-hidden="true">
         <span class="c3-farr-line"></span>
         <span class="c3-farr-icon"><svg viewBox="0 0 14 14"><path d="M7 1a4 4 0 0 1 4 4c0 3.5-4 8-4 8S3 8.5 3 5a4 4 0 0 1 4-4z"/><circle cx="7" cy="5" r="1.5"/></svg></span>
         <span class="c3-farr-line"></span>
-        <span class="c3-farr-head">▼</span>
+        <span class="c3-farr-head"><svg class="ico c3-farr-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
       </span>
       <span class="c3-flow-step">RISCO: quais consequências podem ocorrer?</span>
       <span class="c3-flow-arrow" aria-hidden="true">
         <span class="c3-farr-line"></span>
         <span class="c3-farr-icon"><svg viewBox="0 0 14 14"><path d="M9 1L4 7h4l-3 6 7-9H8z"/></svg></span>
         <span class="c3-farr-line"></span>
-        <span class="c3-farr-head">▼</span>
+        <span class="c3-farr-head"><svg class="ico c3-farr-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
       </span>
       <span class="c3-flow-step">PRIORIDADE: qual ação deve ser realizada primeiro?</span>
     </div>
     <p style="font-size:.84rem;color:var(--muted);margin:8px 0 0">A confiança nas evidências acompanha todas as etapas. Novas informações podem modificar a avaliação e exigir revisão das decisões.</p>
     <div class="c3-trans">
       <p>Já compreendemos que classificar e avaliar uma vulnerabilidade não equivale a estabelecer automaticamente sua prioridade. Agora precisamos transformar essas informações em um processo de decisão.</p>
-      <p><strong>→ Na próxima seção:</strong> utilizaremos os achados da central de triagem para construir uma matriz contextual de priorização.</p>
+      <p><strong><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Na próxima seção:</strong> utilizaremos os achados da central de triagem para construir uma matriz contextual de priorização.</p>
     </div>
   </div>
 </div>
@@ -3944,14 +3952,13 @@ if(cw){conds.forEach(function(c,i){
   btn.className='c4-acc-btn';
   btn.setAttribute('aria-expanded','false');
   btn.setAttribute('aria-controls','c4-acc-'+i);
-  btn.innerHTML=c.t+'<span aria-hidden="true">▶</span>';
+  btn.innerHTML=c.t+'<span class="c4-acc-chev" aria-hidden="true"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>';
   var body=document.createElement('div');
   body.className='c4-acc-body';body.id='c4-acc-'+i;body.setAttribute('role','region');
   body.innerHTML='<p>'+c.b+'</p>';
   btn.onclick=function(){
     var o=body.classList.toggle('open');
     btn.setAttribute('aria-expanded',o);
-    btn.querySelector('span').textContent=o?'▼':'▶';
   };
   cw.appendChild(btn);cw.appendChild(body);
 });}
@@ -5269,14 +5276,14 @@ body.aula #conceito-5 .section-text,#conceito-5 .section-text{max-width:none}
       <p>Em modelos tradicionais de desenvolvimento, a segurança é frequentemente verificada apenas nas etapas finais do ciclo. Isso significa que problemas identificados têm um custo de correção significativamente maior, pois o código já foi integrado, testado e possivelmente implantado.</p>
       <div class="c5-flow">
         <div class="c5-flow-step">1. Requisitos</div>
-        <div class="c5-flow-arrow">&#8595;</div>
+        <div class="c5-flow-arrow"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
         <div class="c5-flow-step">2. Projeto (Design)</div>
-        <div class="c5-flow-arrow">&#8595;</div>
+        <div class="c5-flow-arrow"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
         <div class="c5-flow-step">3. Implementação</div>
-        <div class="c5-flow-arrow">&#8595;</div>
+        <div class="c5-flow-arrow"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
         <div class="c5-flow-step">4. Testes</div>
-        <div class="c5-flow-arrow">&#8595;</div>
-        <div class="c5-flow-step highlight">5. Implantação ← verificação de segurança</div>
+        <div class="c5-flow-arrow"><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+        <div class="c5-flow-step highlight">5. Implantação <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> verificação de segurança</div>
         <div class="c5-flow-return">Custo de correção cresce com o tempo de identificação</div>
       </div>
       <p>Quando a segurança é avaliada apenas na implantação, problemas introduzidos nas etapas de requisitos ou implementação precisam ser rastreados retroativamente, o código precisa ser reescrito e os ciclos de revisão precisam ser repetidos.</p>
@@ -6163,9 +6170,9 @@ Justificativa:
           <div class="dp-fb"></div>
         </div>
         <div class="dp-quiz-nav">
-          <button onclick="window.dprPrev()" id="dpr-prev" disabled>&#8592; Anterior</button>
+          <button onclick="window.dprPrev()" id="dpr-prev" disabled><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Anterior</button>
           <span class="dp-quiz-counter" id="dpr-counter">1 / 5</span>
-          <button onclick="window.dprNext()" id="dpr-next">Próxima &#8594;</button>
+          <button onclick="window.dprNext()" id="dpr-next">Próxima <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
         </div>
       </div>
     </div>
@@ -6405,17 +6412,17 @@ Justificativa:
   <p style="font-size:.87rem;color:var(--ink-2);margin:0 0 8px;line-height:1.5">Exemplo: a cada alteração disponibilizada no repositório, um conjunto de verificações pode ser iniciado.</p>
   <div class="v4-flow">
     <div class="v4-flow-node">Obter o código</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Preparar o ambiente</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Instalar dependências</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Verificar a compilação</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Executar testes</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Executar análise estática</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Disponibilizar resultados</div>
   </div>
   <div class="v4-aviso">
@@ -6431,17 +6438,17 @@ Justificativa:
   </div>
   <div class="v4-flow">
     <div class="v4-flow-node">Alteração de código</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Integração e verificações</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Construção do artefato</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Validação da versão</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Versão pronta para implantação</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node v4-decision">Decisão de disponibilização</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Implantação</div>
   </div>
   <p style="font-size:.86rem;color:var(--ink-2);margin:-8px 0 20px;line-height:1.5">O ponto de decisão (destacado) pode considerar requisitos técnicos, operacionais, comerciais e de segurança.</p>
@@ -6454,15 +6461,15 @@ Justificativa:
   </div>
   <div class="v4-flow">
     <div class="v4-flow-node">Alteração de código</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Integração e verificações</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Construção do artefato</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Validação das condições</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node v4-auto">Implantação automatizada</div>
-    <div class="v4-flow-arr">↓</div>
+    <div class="v4-flow-arr" aria-hidden="true"></div>
     <div class="v4-flow-node">Monitoramento</div>
   </div>
   <div class="v4-aviso">
@@ -6523,17 +6530,17 @@ Justificativa:
     </div>
     <div class="v4-pipeline">
       <div class="v4-pipe-node" id="v4-pn-code">Código</div>
-      <div class="v4-pipe-arr">↓</div>
+      <div class="v4-pipe-arr" aria-hidden="true"></div>
       <div class="v4-pipe-node" id="v4-pn-int">Integração</div>
-      <div class="v4-pipe-arr">↓</div>
+      <div class="v4-pipe-arr" aria-hidden="true"></div>
       <div class="v4-pipe-node" id="v4-pn-build">Build</div>
-      <div class="v4-pipe-arr">↓</div>
+      <div class="v4-pipe-arr" aria-hidden="true"></div>
       <div class="v4-pipe-node" id="v4-pn-verify">Verificações</div>
-      <div class="v4-pipe-arr">↓</div>
+      <div class="v4-pipe-arr" aria-hidden="true"></div>
       <div class="v4-pipe-node" id="v4-pn-artifact">Artefato preparado</div>
-      <div class="v4-pipe-arr">↓</div>
+      <div class="v4-pipe-arr" aria-hidden="true"></div>
       <div class="v4-pipe-node" id="v4-pn-deploy">Implantação</div>
-      <div class="v4-pipe-arr">↓</div>
+      <div class="v4-pipe-arr" aria-hidden="true"></div>
       <div class="v4-pipe-node" id="v4-pn-monitor">Monitoramento</div>
     </div>
     <div class="v4-comp-info" id="v4-comp-info">Selecione uma prática acima para visualizar o escopo de automação e suas características.</div>
@@ -6645,9 +6652,9 @@ Justificativa:
     <div class="v4-quiz-opts" id="v4-qopts"></div>
     <div class="v4-quiz-fb" id="v4-qfb"></div>
     <div class="v4-quiz-nav">
-      <button class="v4-quiz-prev" id="v4-qprev" disabled>&#8592; Anterior</button>
+      <button class="v4-quiz-prev" id="v4-qprev" disabled><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Anterior</button>
       <button class="v4-quiz-check" id="v4-qcheck" disabled>Conferir resposta</button>
-      <button class="v4-quiz-next" id="v4-qnext">Próxima &#8594;</button>
+      <button class="v4-quiz-next" id="v4-qnext">Próxima <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
     </div>
   </div>
 </div>
@@ -6841,7 +6848,7 @@ Justificativa:
     fb.classList.remove('v4-ok','v4-ng');
     fb.classList.add(ok?'v4-ok':'v4-ng');
     var nx=document.getElementById('v4-qnext');
-    if(nx){nx.innerHTML=current<QUESTIONS.length-1?'Próxima &#8594;':'Reiniciar questões';nx.classList.add('v4-show');}
+    if(nx){nx.innerHTML=current<QUESTIONS.length-1?'Próxima <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>':'Reiniciar questões';nx.classList.add('v4-show');}
   });
   var nextBtn=document.getElementById('v4-qnext');
   if(nextBtn) nextBtn.addEventListener('click',function(){current=current<QUESTIONS.length-1?current+1:0;renderQ();});
@@ -7168,7 +7175,7 @@ Justificativa:
   <h3 class="c6-h3">Estrutura de um workflow de análise</h3>
   <p style="font-size:.88rem;color:var(--ink-2);margin:0 0 10px;line-height:1.5">Expanda cada região para ver o trecho de YAML correspondente e sua finalidade.</p>
   <div class="c6-acc" id="c6-acc-workflow">
-    <button class="c6-acc-btn" aria-expanded="false"><span>1. Eventos e gatilhos (<code>on</code>)</span><span class="c6-acc-icon">▶</span></button>
+    <button class="c6-acc-btn" aria-expanded="false"><span>1. Eventos e gatilhos (<code>on</code>)</span><span class="c6-acc-icon"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button>
     <div class="c6-acc-panel" hidden>
       <p>Define quais eventos do repositório acionam o workflow. O filtro <code>branches</code> restringe a execução a branches específicas; <code>paths</code> restringe a alterações em caminhos determinados.</p>
       <pre>on:
@@ -7180,13 +7187,13 @@ Justificativa:
       - 'src/**'
       - 'package.json'</pre>
     </div>
-    <button class="c6-acc-btn" aria-expanded="false"><span>2. Permissões (<code>permissions</code>)</span><span class="c6-acc-icon">▶</span></button>
+    <button class="c6-acc-btn" aria-expanded="false"><span>2. Permissões (<code>permissions</code>)</span><span class="c6-acc-icon"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button>
     <div class="c6-acc-panel" hidden>
       <p>Declara explicitamente as permissões do token de autenticação. Conceder apenas as permissões necessárias reduz o impacto de uma eventual exploração do workflow.</p>
       <pre>permissions:
   contents: read</pre>
     </div>
-    <button class="c6-acc-btn" aria-expanded="false"><span>3. Job de análise</span><span class="c6-acc-icon">▶</span></button>
+    <button class="c6-acc-btn" aria-expanded="false"><span>3. Job de análise</span><span class="c6-acc-icon"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button>
     <div class="c6-acc-panel" hidden>
       <p>Cada job possui um identificador único (aqui: <code>analisar</code>), um nome opcional exibido na interface e as configurações de execução. Um workflow pode conter múltiplos jobs.</p>
       <pre>jobs:
@@ -7194,12 +7201,12 @@ Justificativa:
     name: Verificação de segurança
     runs-on: ubuntu-latest</pre>
     </div>
-    <button class="c6-acc-btn" aria-expanded="false"><span>4. Runner e ambiente</span><span class="c6-acc-icon">▶</span></button>
+    <button class="c6-acc-btn" aria-expanded="false"><span>4. Runner e ambiente</span><span class="c6-acc-icon"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button>
     <div class="c6-acc-panel" hidden>
       <p><code>runs-on</code> define o tipo de runner. Runners hospedados pelo GitHub (<code>ubuntu-latest</code>, <code>windows-latest</code>) são ambientes isolados provisionados para cada execução. Organizações podem configurar runners próprios (<em>self-hosted</em>) com ambientes customizados.</p>
       <pre>    runs-on: ubuntu-latest</pre>
     </div>
-    <button class="c6-acc-btn" aria-expanded="false"><span>5. Obtenção do código (<code>actions/checkout</code>)</span><span class="c6-acc-icon">▶</span></button>
+    <button class="c6-acc-btn" aria-expanded="false"><span>5. Obtenção do código (<code>actions/checkout</code>)</span><span class="c6-acc-icon"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button>
     <div class="c6-acc-panel" hidden>
       <p>O runner não possui o código do repositório por padrão. A action <code>actions/checkout@v4</code> clona o repositório e posiciona o HEAD no SHA associado ao evento. O parâmetro <code>ref</code> permite especificar o commit exato a investigar.</p>
       <pre>    steps:
@@ -7208,7 +7215,7 @@ Justificativa:
         with:
           ref: ${{ github.sha }}</pre>
     </div>
-    <button class="c6-acc-btn" aria-expanded="false"><span>6. Passos de execução</span><span class="c6-acc-icon">▶</span></button>
+    <button class="c6-acc-btn" aria-expanded="false"><span>6. Passos de execução</span><span class="c6-acc-icon"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button>
     <div class="c6-acc-panel" hidden>
       <p>Steps executam sequencialmente dentro de um job, compartilhando o sistema de arquivos do runner. Um step pode usar uma action (<code>uses</code>) ou executar comandos de shell (<code>run</code>). O parâmetro <code>id</code> permite referenciar saídas do step em steps posteriores.</p>
       <pre>      - name: Executar análise
@@ -7216,7 +7223,7 @@ Justificativa:
         run: semgrep --config p/security-audit src/
         continue-on-error: true</pre>
     </div>
-    <button class="c6-acc-btn" aria-expanded="false"><span>7. Preservação de resultados</span><span class="c6-acc-icon">▶</span></button>
+    <button class="c6-acc-btn" aria-expanded="false"><span>7. Preservação de resultados</span><span class="c6-acc-icon"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg></span></button>
     <div class="c6-acc-panel" hidden>
       <p>Artefatos permitem preservar arquivos produzidos durante o workflow. <code>if: always()</code> garante que a preservação ocorra mesmo quando um step anterior falhou. <code>retention-days</code> define por quanto tempo o artefato ficará disponível.</p>
       <pre>      - name: Preservar resultados
@@ -7768,8 +7775,6 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
 #pipeline-sast .ps-acc-btn{width:100%;text-align:left;padding:12px 16px;font-size:.88rem;font-weight:700;color:var(--ink);background:var(--surface);border:none;border-bottom:1px solid var(--line);cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .15s}
 #pipeline-sast .ps-acc-btn:hover{background:var(--sunk)}
 #pipeline-sast .ps-acc-btn[aria-expanded="true"]{background:var(--orange-soft);color:var(--orange-ink)}
-#pipeline-sast .ps-acc-btn::after{content:'↓';font-size:.8rem;color:var(--muted)}
-#pipeline-sast .ps-acc-btn[aria-expanded="true"]::after{content:'↑'}
 /* Ícones nos botões dos acordeões do slide (padrão .obj-icon / .rt-card-icon) */
 #pipeline-sast .ps-acc .ps-acc-btn{justify-content:flex-start;gap:12px}
 #pipeline-sast .ps-acc .ps-acc-btn::after,#pipeline-sast .ps-acc .ps-acc-btn[aria-expanded="true"]::after{content:none}
@@ -8134,9 +8139,9 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
       <div class="ps-quiz-opts" id="ps-qopts" role="group" aria-label="Alternativas"></div>
       <div class="ps-quiz-fb" id="ps-qfb" aria-live="polite"></div>
       <div class="ps-quiz-nav">
-        <button class="ps-quiz-prev" id="ps-qprev" type="button" disabled>&#8592; Anterior</button>
+        <button class="ps-quiz-prev" id="ps-qprev" type="button" disabled><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Anterior</button>
         <button class="ps-quiz-check" id="ps-qcheck" type="button" disabled>Conferir resposta</button>
-        <button class="ps-quiz-next" id="ps-qnext" type="button">Próxima &#8594;</button>
+        <button class="ps-quiz-next" id="ps-qnext" type="button">Próxima <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
       </div>
     </div>
   </div>
@@ -8191,7 +8196,7 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
 
   <div class="ps-synthesis">
     <p>Neste bloco, compreendemos como construir, interpretar e proteger um processo automatizado de análise estática. O workflow não é um fim em si mesmo: é uma estrutura que garante que as ferramentas sejam executadas consistentemente, que os resultados sejam preservados e que as evidências estejam disponíveis para o processo de triagem.</p>
-    <p>A relação que estabelecemos é: <strong>Evento → Workflow → Job → Runner → Steps → Ferramenta → Resultados → Evidências → Investigação.</strong> O próximo bloco abordará os critérios de bloqueio, as decisões de tratamento e a integração desse processo ao ciclo de desenvolvimento.</p>
+    <p>A relação que estabelecemos é: <strong>Evento <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Workflow <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Job <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Runner <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Steps <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Ferramenta <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Resultados <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Evidências <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Investigação.</strong> O próximo bloco abordará os critérios de bloqueio, as decisões de tratamento e a integração desse processo ao ciclo de desenvolvimento.</p>
   </div>
 </div>
 <script>
@@ -8347,7 +8352,7 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
       var ok=sel.dataset.ok==='true';
       sel.classList.add(ok?'ps-correct':'ps-wrong');
       var fb=el('ps-qfb');fb.textContent=sel.dataset.fb;fb.classList.add(ok?'ps-ok':'ps-ng');
-      var nx=el('ps-qnext');nx.innerHTML=cur<SITUATIONS.length-1?'Próxima &#8594;':'Reiniciar situações';nx.classList.add('ps-show');
+      var nx=el('ps-qnext');nx.innerHTML=cur<SITUATIONS.length-1?'Próxima <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>':'Reiniciar situações';nx.classList.add('ps-show');
     });
     el('ps-qnext').addEventListener('click',function(){cur=cur<SITUATIONS.length-1?cur+1:0;renderSit();});
     el('ps-qprev').addEventListener('click',function(){if(cur>0){cur--;renderSit();}});
@@ -8479,7 +8484,7 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
 #visual-3 .v3-prio-id{font-family:var(--f-mono,monospace);font-size:.78rem;font-weight:700;color:var(--orange-ink)}
 #visual-3 .v3-prio-desc{font-size:.85rem;color:var(--ink-2);margin-top:2px}
 #visual-3 .v3-prio-ctrl{display:flex;flex-direction:column;gap:4px}
-#visual-3 .v3-prio-ctrl button{padding:3px 8px;font-size:.75rem;border-radius:5px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--ink-2)}
+#visual-3 .v3-prio-ctrl button{display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;font-size:.75rem;border-radius:5px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--ink-2)}
 #visual-3 .v3-prio-ctrl button:hover{border-color:var(--orange);color:var(--orange-ink)}
 /* Experiments */
 #visual-3 .v3-exp-tabs{display:flex;gap:6px;margin-bottom:12px}
@@ -8620,8 +8625,8 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
       </div>
       <div class="v3-matrix-side">
         <div class="v3-matrix-grid" role="group" aria-label="Matriz qualitativa: impacto nas linhas, possibilidade contextual de exploração nas colunas">
-          <div class="v3-mat-xaxis" aria-hidden="true">Possibilidade contextual de exploração &#8594;</div>
-          <div class="v3-mat-yaxis" aria-hidden="true">Impacto &#8594;</div>
+          <div class="v3-mat-xaxis" aria-hidden="true">Possibilidade contextual de exploração <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          <div class="v3-mat-yaxis" aria-hidden="true">Impacto <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
           <div class="v3-mat-corner"></div>
           <div class="v3-mat-col-hdr" data-col-hdr="low" style="grid-column:3;grid-row:2">Baixa</div><div class="v3-mat-col-hdr" data-col-hdr="medium" style="grid-column:4;grid-row:2">Média</div><div class="v3-mat-col-hdr" data-col-hdr="high" style="grid-column:5;grid-row:2">Alta</div>
           <div class="v3-mat-row-hdr" data-row-hdr="high" style="grid-column:2;grid-row:3">Alto</div>
@@ -8671,7 +8676,7 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
   <div class="v3-section">
     <p class="v3-eyebrow">05 · Oficina de priorização</p>
     <h3 class="v3-h3">Capacidade limitada de tratamento: por onde começar?</h3>
-    <p style="font-size:.88rem;color:var(--ink-2);margin:0 0 12px">Ordene as vulnerabilidades confirmadas por prioridade de tratamento. Use os botões ▲ ▼ para mover cada registro. SEC-003 permanece em investigação separada.</p>
+    <p style="font-size:.88rem;color:var(--ink-2);margin:0 0 12px">Ordene as vulnerabilidades confirmadas por prioridade de tratamento. Use os botões <svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="18 15 12 9 6 15"/></svg> <svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg> para mover cada registro. SEC-003 permanece em investigação separada.</p>
     <div class="v3-prio-list" id="v3-prio-list">
       <div class="v3-prio-item" data-pid="sec002">
         <div class="v3-prio-rank" id="v3-rank-sec002">1</div>
@@ -8680,8 +8685,8 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
           <div class="v3-prio-desc">Falha de autorização — disponível em produção, afeta isolamento organizacional</div>
         </div>
         <div class="v3-prio-ctrl">
-          <button onclick="v3MoveUp(this.closest('.v3-prio-item'))" aria-label="Mover acima">▲</button>
-          <button onclick="v3MoveDown(this.closest('.v3-prio-item'))" aria-label="Mover abaixo">▼</button>
+          <button onclick="v3MoveUp(this.closest('.v3-prio-item'))" aria-label="Mover acima"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="18 15 12 9 6 15"/></svg></button>
+          <button onclick="v3MoveDown(this.closest('.v3-prio-item'))" aria-label="Mover abaixo"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
         </div>
       </div>
       <div class="v3-prio-item" data-pid="sec005">
@@ -8691,8 +8696,8 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
           <div class="v3-prio-desc">Injeção de comandos — ambiente administrativo restrito</div>
         </div>
         <div class="v3-prio-ctrl">
-          <button onclick="v3MoveUp(this.closest('.v3-prio-item'))" aria-label="Mover acima">▲</button>
-          <button onclick="v3MoveDown(this.closest('.v3-prio-item'))" aria-label="Mover abaixo">▼</button>
+          <button onclick="v3MoveUp(this.closest('.v3-prio-item'))" aria-label="Mover acima"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="18 15 12 9 6 15"/></svg></button>
+          <button onclick="v3MoveDown(this.closest('.v3-prio-item'))" aria-label="Mover abaixo"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></button>
         </div>
       </div>
     </div>
@@ -8870,7 +8875,7 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
     </div>
     <div class="v3-trans">
       <p>Ainda existe outra questão importante: como avaliar a contribuição de cada técnica de revisão para a identificação desses problemas?</p>
-      <p><strong>→ Na próxima seção:</strong> investigaremos como comparar revisão manual, Semgrep, CodeQL e inteligência artificial de maneira metodologicamente adequada.</p>
+      <p><strong><svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Na próxima seção:</strong> investigaremos como comparar revisão manual, Semgrep, CodeQL e inteligência artificial de maneira metodologicamente adequada.</p>
     </div>
   </div>
 </div>
@@ -9235,7 +9240,7 @@ body.aula #visual-5 .section-text,#visual-5 .section-text{max-width:none}
         <strong>2. Classificação</strong>
         <p>A ocorrência é investigada e recebe uma classificação: verdadeiro positivo, falso positivo, falso negativo (identificado por outro método) ou inconclusivo.</p>
         <p>No exemplo: após investigação, confirmamos que <code>exec()</code> em <code>exportarRelatorio()</code> processa entrada controlada pelo usuário sem sanitização. Classificado como verdadeiro positivo (VP).</p>
-        <div class="v5-pill down">R-01 → VP confirmado · Severidade: Alta</div>
+        <div class="v5-pill down">R-01 <svg class="ico" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> VP confirmado · Severidade: Alta</div>
       </div>
       <div id="v5-det-3" class="v5-tab-panel">
         <strong>3. Avaliação</strong>
@@ -11308,7 +11313,7 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
 
   <div class="rf-group" id="rf-g1">
     <button class="rf-group-btn" aria-expanded="true" aria-controls="rf-g1-body" onclick="rfToggle(this)">
-      1. Desenvolvimento seguro e verificação de software <span>&#9650;</span>
+      1. Desenvolvimento seguro e verificação de software <span class="rf-chev" aria-hidden="true"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
     </button>
     <div class="rf-group-body open" id="rf-g1-body">
       <div class="rf-ref">
@@ -11340,7 +11345,7 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
 
   <div class="rf-group" id="rf-g2">
     <button class="rf-group-btn" aria-expanded="false" aria-controls="rf-g2-body" onclick="rfToggle(this)">
-      2. Revisão de código: artigos científicos <span>&#9660;</span>
+      2. Revisão de código: artigos científicos <span class="rf-chev" aria-hidden="true"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
     </button>
     <div class="rf-group-body" id="rf-g2-body">
       <div class="rf-ref">
@@ -11360,7 +11365,7 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
 
   <div class="rf-group" id="rf-g3">
     <button class="rf-group-btn" aria-expanded="false" aria-controls="rf-g3-body" onclick="rfToggle(this)">
-      3. Avaliação de riscos <span>&#9660;</span>
+      3. Avaliação de riscos <span class="rf-chev" aria-hidden="true"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
     </button>
     <div class="rf-group-body" id="rf-g3-body">
       <div class="rf-ref">
@@ -11374,7 +11379,7 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
 
   <div class="rf-group" id="rf-g4">
     <button class="rf-group-btn" aria-expanded="false" aria-controls="rf-g4-body" onclick="rfToggle(this)">
-      4. Ferramentas de análise estática <span>&#9660;</span>
+      4. Ferramentas de análise estática <span class="rf-chev" aria-hidden="true"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
     </button>
     <div class="rf-group-body" id="rf-g4-body">
       <div class="rf-ref">
@@ -11396,7 +11401,7 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
 
   <div class="rf-group" id="rf-g5">
     <button class="rf-group-btn" aria-expanded="false" aria-controls="rf-g5-body" onclick="rfToggle(this)">
-      5. DevSecOps e automação <span>&#9660;</span>
+      5. DevSecOps e automação <span class="rf-chev" aria-hidden="true"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
     </button>
     <div class="rf-group-body" id="rf-g5-body">
       <div class="rf-ref">
@@ -11439,7 +11444,7 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
 
   <div class="rf-group" id="rf-g6">
     <button class="rf-group-btn" aria-expanded="false" aria-controls="rf-g6-body" onclick="rfToggle(this)">
-      6. Validação de correções e testes <span>&#9660;</span>
+      6. Validação de correções e testes <span class="rf-chev" aria-hidden="true"><svg class="ico ico-chev" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></span>
     </button>
     <div class="rf-group-body" id="rf-g6-body">
       <div class="rf-ref">
@@ -11469,7 +11474,6 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
     var body = document.getElementById(bodyId);
     var open = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-    btn.querySelector('span').innerHTML = open ? '&#9660;' : '&#9650;';
     body.classList.toggle('open', !open);
   }
   window.rfToggle = rfToggle;
