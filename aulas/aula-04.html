@@ -861,15 +861,15 @@ document.getElementById('ai-rev').addEventListener('click',function(){
         <div class="rt-selecao">
           <button class="rt-sel-item" aria-pressed="false" data-info="m1-info-1" type="button">
             <span class="rt-sel-label">Source</span>
-            <code>req.query.termo</code> &mdash; ponto em que a informação fornecida pelo cliente entra no fluxo.
+            <code>req.query.termo</code>: ponto em que a informação fornecida pelo cliente entra no fluxo.
           </button>
           <button class="rt-sel-item" aria-pressed="false" data-info="m1-info-2" type="button">
             <span class="rt-sel-label">Propagação</span>
-            <code>buscarRelatorio(termo)</code> &mdash; a função recebe e encaminha o valor para outro componente.
+            <code>buscarRelatorio(termo)</code>: a função recebe e encaminha o valor para outro componente.
           </button>
           <button class="rt-sel-item" aria-pressed="false" data-info="m1-info-3" type="button">
             <span class="rt-sel-label">Operação a investigar</span>
-            <code>repositorio.consultar(termo)</code> &mdash; é necessário verificar sua implementação antes de concluir.
+            <code>repositorio.consultar(termo)</code>: é necessário verificar sua implementação antes de concluir.
           </button>
         </div>
         <div class="rt-explicacao" id="m1-info-1"><strong>Source identificada.</strong> <code>req.query.termo</code> é o ponto de entrada de um dado externo. Dados de requisições HTTP não são confiáveis por padrão.</div>
@@ -2650,7 +2650,7 @@ if(r2)r2.addEventListener('click',redoQuiz);
       <h3 class="s47-h3">O que é o CodeQL?</h3>
       <div style="margin-top:14px;background:var(--surface,#FFFCF8);border:1.5px solid var(--line,#E5C8B2);border-radius:14px;padding:20px 22px">
         <p class="s47-p" style="margin:0;line-height:1.75">O CodeQL é um sistema de análise estática de código, desenvolvido pela Semmle e atualmente mantido pelo GitHub, que permite identificar potenciais vulnerabilidades de segurança, problemas de qualidade e comportamentos relevantes em um programa. Seu funcionamento baseia-se na extração de informações do código-fonte para uma base de dados sobre a qual são executadas consultas escritas na <span class="tt-term" tabindex="0">linguagem declarativa<span class="tt-box">Paradigma em que o programador descreve o que deve ser encontrado, e não como percorrer o código para encontrá-lo.</span></span> <span class="tt-term" tabindex="0">QL<span class="tt-box">Query Language: linguagem declarativa utilizada pelo CodeQL para expressar propriedades sobre o programa a ser investigado.</span></span>. Essa abordagem permite investigar não apenas padrões sintáticos, mas também relações entre elementos do código, caminhos de execução e fluxos de dados, incluindo a propagação de informações potencialmente não confiáveis entre funções e módulos, sem a necessidade de executar a aplicação.</p>
-        <p style="margin:14px 0 0;font-size:.82rem"><a href="https://codeql.github.com/docs/codeql-overview/" rel="noopener noreferrer" style="color:var(--orange-ink);text-underline-offset:3px" target="_blank">CodeQL Overview — documentação oficial ↗</a></p>
+        <p style="margin:14px 0 0;font-size:.82rem"><a href="https://codeql.github.com/docs/codeql-overview/" rel="noopener noreferrer" style="color:var(--orange-ink);text-underline-offset:3px" target="_blank">CodeQL Overview: documentação oficial ↗</a></p>
       </div>
     </div>
 

@@ -596,7 +596,7 @@
     var steps = [
       {
         num:'01', title:'Rota',
-        html:'<p>Mapeie os middlewares na ordem em que são aplicados. Verifique se autenticação é obrigatória, se existem rotas de administração sem verificação de papel e se o método HTTP correto é exigido.</p><div class="ex-block"><strong>Exemplo</strong>Uma rota <code>POST /orders/:id/approve</code> sem middleware de verificação de role permite que qualquer usuário autenticado — inclusive um comprador — realize a aprovação.</div>'
+        html:'<p>Mapeie os middlewares na ordem em que são aplicados. Verifique se autenticação é obrigatória, se existem rotas de administração sem verificação de papel e se o método HTTP correto é exigido.</p><div class="ex-block"><strong>Exemplo</strong>Uma rota <code>POST /orders/:id/approve</code> sem middleware de verificação de role permite que qualquer usuário autenticado, inclusive um comprador, realize a aprovação.</div>'
       },
       {
         num:'02', title:'Controller',
@@ -604,7 +604,7 @@
       },
       {
         num:'03', title:'Service',
-        html:'<p>A autorização acontece no service, não no controller. Verificar <code>if (user)</code> apenas confirma que o usuário está autenticado — não que ele pode agir sobre aquele recurso específico.</p><div class="ex-block"><strong>Exemplo</strong>Para aprovar um pedido, o service deve confirmar <code>order.ownerId === currentUser.id</code> e <code>order.orgId === currentUser.orgId</code>. Sem essas verificações, qualquer usuário autenticado pode atuar sobre recursos de outros.</div>'
+        html:'<p>A autorização acontece no service, não no controller. Verificar <code>if (user)</code> apenas confirma que o usuário está autenticado, não que ele pode agir sobre aquele recurso específico.</p><div class="ex-block"><strong>Exemplo</strong>Para aprovar um pedido, o service deve confirmar <code>order.ownerId === currentUser.id</code> e <code>order.orgId === currentUser.orgId</code>. Sem essas verificações, qualquer usuário autenticado pode atuar sobre recursos de outros.</div>'
       },
       {
         num:'04', title:'Repository',
@@ -763,7 +763,7 @@
           <h4>Condição insegura</h4>
           <p>O código abaixo localiza o pedido e retorna o recurso sem verificar a quem ele pertence. Passe o mouse sobre as palavras sublinhadas para entender cada parte:</p>
           <div class="code-block">
-            <span class="cb-line"><span class="ck ktip" data-tip="Declara uma variável cujo valor não pode ser reatribuído no bloco">const</span> order = orders.<span class="cm ktip" data-tip="Percorre o array e retorna o 1º elemento que satisfaz a condição">find</span>(o =&gt; o.id === <span class="cm ktip" data-tip="Converte o valor para número — evita comparação string × inteiro">Number</span>(<span class="cp ktip" data-tip="Parâmetros de rota do Express — ex: :id em /orders/:id">req.params</span>.id));</span>
+            <span class="cb-line"><span class="ck ktip" data-tip="Declara uma variável cujo valor não pode ser reatribuído no bloco">const</span> order = orders.<span class="cm ktip" data-tip="Percorre o array e retorna o 1º elemento que satisfaz a condição">find</span>(o =&gt; o.id === <span class="cm ktip" data-tip="Converte o valor para número; evita comparação string × inteiro">Number</span>(<span class="cp ktip" data-tip="Parâmetros de rota do Express (ex.: :id em /orders/:id)">req.params</span>.id));</span>
             <span class="cb-line"><span class="ck">return</span> <span class="cp ktip" data-tip="Serializa o objeto como JSON e envia a resposta HTTP">res.json</span>(order); <span class="cmt">// sem verificar order.ownerId</span></span>
           </div>
         </article>
