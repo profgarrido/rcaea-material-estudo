@@ -11149,7 +11149,7 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
 <div class="wrap pilha">
   <p class="lb-eyebrow">ETAPA 5 DO PROJETO INTEGRADOR</p>
   <h2 class="lb-titulo">Etapa 5: matriz comparativa e integração ao pipeline</h2>
-  <p class="lb-lead">Nesta etapa, a equipe consolida os resultados das investigações realizadas, compara as contribuições de diferentes abordagens e documenta as evidências que subsidiarão o relatório final. As orientações a seguir complementam as instruções oficiais disponíveis no Moodle, que prevalecem em caso de divergência.</p>
+  <p class="lb-lead">Nesta etapa, a equipe consolida os resultados das investigações realizadas, compara as contribuições de diferentes abordagens e documenta as evidências que subsidiarão o relatório final. O roteiro completo da atividade, com a investigação do Pull Request didático e os modelos de registro, está na <a href="../laboratorio/index.html#etapa-5" target="_blank" rel="noopener">Etapa 5 do laboratório</a>.</p>
 
   <div class="lb-step-nav" role="tablist" id="lb-step-nav"></div>
   <div id="lb-panel-area"></div>
@@ -11161,15 +11161,15 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
     { key:'s2', label:'2. Escopo', title:'Definir o escopo da investigação',
       body:'<p>Defina claramente o que está sendo investigado.</p><ul><li>Quais componentes, rotas e serviços fazem parte da análise?</li><li>Quais propriedades de segurança serão investigadas?</li><li>Quais caminhos ou comportamentos estão fora do escopo?</li><li>Registre as limitações conhecidas.</li></ul>' },
     { key:'s3', label:'3. Execução das análises', title:'Executar as abordagens de investigação',
-      body:'<p>Execute cada abordagem e registre as condições da análise.</p><ul><li>Revisão manual: registre os componentes examinados e os requisitos considerados.</li><li>Semgrep: registre a versão, as regras utilizadas e o escopo.</li><li>CodeQL: registre se foi possível executar e as condições da análise.</li><li>Revisão assistida por IA: registre as perguntas formuladas e as respostas obtidas.</li><li>Registre quando um método não pôde ser executado. Ausência de execução não equivale a ausência de resultados.</li></ul>' },
+      body:'<p>Execute cada abordagem e registre as condições da análise.</p><ul><li>Revisão manual: registre os componentes examinados e os requisitos considerados.</li><li>Semgrep: registre a versão, as regras utilizadas e o escopo.</li><li>CodeQL: registre se foi possível executar, as condições da análise e as consultas adaptadas com apoio da IA.</li><li>Contribuições da IA, quando utilizada: registre-as como apoio ao CodeQL, sem tratá-la como abordagem independente.</li><li>Registre quando um método não pôde ser executado. Ausência de execução não equivale a ausência de resultados.</li></ul>' },
     { key:'s4', label:'4. Consolidação', title:'Consolidar e correlacionar os resultados',
       body:'<p>Reúna os resultados de todas as abordagens antes de classificar.</p><ul><li>Agrupe registros que se referem à mesma condição.</li><li>Registre o método que produziu cada evidência.</li><li>Preserve os registros originais mesmo após a correlação.</li><li>Registre hipóteses ainda sem confirmação separadamente dos achados confirmados.</li></ul>' },
     { key:'s5', label:'5. Classificação', title:'Classificar os achados',
       body:'<p>Para cada achado consolidado, estabeleça uma classificação com justificativa.</p><ul><li>Vulnerabilidade confirmada: existem evidências que demonstram a violação do requisito.</li><li>Hipótese pendente: a condição é plausível, mas as evidências ainda são insuficientes.</li><li>Condição relevante: a construção é detectada, mas não viola o requisito investigado no contexto observado.</li><li>Falso positivo: a ferramenta reportou uma ocorrência que não corresponde a uma condição insegura.</li><li>Registre as limitações que impedem uma classificação definitiva.</li></ul>' },
     { key:'s6', label:'6. Comparação', title:'Comparar as contribuições de cada abordagem',
       body:'<p>Produza a matriz comparativa conforme o modelo do entregável.</p><ul><li>Registre quais achados cada método identificou.</li><li>Identifique achados exclusivos de cada método.</li><li>Identifique achados confirmados por múltiplos métodos.</li><li>Não some os registros brutos para concluir qual método foi mais eficaz.</li><li>Registre os limites de cada abordagem no contexto do projeto.</li></ul>' },
-    { key:'s7', label:'7. Pipeline e entregável', title:'Integrar ao pipeline e finalizar o entregável',
-      body:'<p>Documente a integração ao pipeline e finalize o arquivo de entregável.</p><ul><li>Se o workflow foi configurado ou executado, registre as condições e os resultados.</li><li>Se a execução não foi possível, registre o motivo e preserve qualquer evidência parcial.</li><li>O arquivo <code>entregas/05_matriz.md</code> deve ser preenchido conforme o modelo oficial.</li><li>Submeta no Moodle até o prazo estabelecido pelo professor.</li></ul>' }
+    { key:'s7', label:'7. Pipeline e entregável', title:'Investigar o pipeline e registrar a entrega',
+      body:'<p>Investigue o pipeline de segurança do Pull Request didático e registre a conclusão da etapa.</p><ul><li>Investigue o workflow e a execução do pipeline do Pull Request didático; não é necessário configurar ou modificar o workflow.</li><li>Se a execução não estiver disponível, registre o motivo e preserve qualquer evidência parcial.</li><li>Disponibilize <code>entregas/05_matriz.md</code> e <code>entregas/05_pipeline.md</code> no repositório da equipe, referenciando a revisão registrada no Pull Request.</li><li>Registre a conclusão da etapa no <a href="https://forms.gle/JUs1kM9B6HjSQ43B8" target="_blank" rel="noopener">formulário de Registro de Entregas Contínuas</a>.</li><li>Roteiro detalhado: <a href="../laboratorio/index.html#etapa-5" target="_blank" rel="noopener">Etapa 5 do laboratório</a>.</li></ul>' }
   ];
 
   var template = `# Etapa 5: Matriz comparativa e integração ao pipeline
@@ -11192,8 +11192,7 @@ body.aula #interacao-3 .section-text,#interacao-3 .section-text{max-width:none}
 |--------|-----------|---------------------|---------------------|------------|
 | Manual | | | | |
 | Semgrep | | | | |
-| CodeQL | | | | |
-| IA | | | | |
+| CodeQL (originais e adaptadas) | | | | |
 
 ## Achados consolidados
 

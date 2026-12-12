@@ -209,7 +209,7 @@
       <li><a href="#etapa-2">Etapa 2: revisão manual</a></li>
       <li><a href="#etapa-3">Etapa 3: Semgrep e SAST</a></li>
       <li><a href="#etapa-4">Etapa 4: CodeQL e IA</a></li>
-      <li><a href="#etapa-5">Etapa 5: matriz e CI/CD</a></li>
+      <li><a href="#etapa-5">Etapa 5: automatização e decisão</a></li>
       <li><a href="#etapa-6">Etapa 6: correção e auditoria</a></li>
       <li><a href="#entregas">Entregas formais</a></li>
       <li><a href="#avaliacao">Como será avaliado</a></li>
@@ -705,8 +705,8 @@ Authorization: Bearer &lt;TOKEN_RETORNADO_PELO_LOGIN&gt;</code></pre>
                 <tr><td><strong>1</strong></td><td>Reconhecer a API, entender regras e formular hipóteses</td><td><code>entregas/01_inventario.md</code></td></tr>
                 <tr><td><strong>2</strong></td><td>Revisar manualmente, testar cenários negativos e realizar revisão cruzada</td><td><code>entregas/02_revisao_manual.md</code></td></tr>
                 <tr><td><strong>3</strong></td><td>Executar Semgrep, triar resultados e experimentar uma regra própria</td><td><code>entregas/03_semgrep.md</code></td></tr>
-                <tr><td><strong>4</strong></td><td>Investigar fluxo de dados/CodeQL e analisar hipóteses de IA</td><td><code>entregas/04_fluxo_codeql.md</code> e <code>entregas/04_ia.md</code></td></tr>
-                <tr><td><strong>5</strong></td><td>Comparar métodos e estudar automação no CI/CD</td><td><code>entregas/05_matriz.md</code> e <code>entregas/05_pipeline.md</code></td></tr>
+                <tr><td><strong>4</strong></td><td>Investigar fluxo de dados com CodeQL e adaptar consultas com apoio de IA</td><td><code>entregas/04_fluxo_codeql.md</code></td></tr>
+                <tr><td><strong>5</strong></td><td>Consolidar evidências, investigar o pipeline de segurança de um Pull Request didático e fundamentar uma decisão</td><td><code>entregas/05_matriz.md</code> e <code>entregas/05_pipeline.md</code></td></tr>
                 <tr><td><strong>6</strong></td><td>Corrigir, validar, analisar risco residual e concluir auditoria</td><td><code>entregas/06_relatorio_final.md</code></td></tr>
               </tbody>
             </table>
@@ -737,8 +737,8 @@ Authorization: Bearer &lt;TOKEN_RETORNADO_PELO_LOGIN&gt;</code></pre>
             </a>
             <a class="etapa-card" href="#etapa-5">
               <span class="num-etapa">5</span>
-              <h3>Matriz e CI/CD</h3>
-              <p>Comparar métodos, deduplicar achados e estudar automação em pipeline.</p>
+              <h3>Automatização e decisão</h3>
+              <p>Consolidar evidências, investigar o pipeline de um Pull Request e fundamentar uma decisão de segurança.</p>
             </a>
             <a class="etapa-card" href="#etapa-6">
               <span class="num-etapa">6</span>
@@ -3387,6 +3387,7 @@ Separe claramente fatos, hipóteses e limitações.</code></pre>
               <div class="e4-box">
                 <div class="e4-box-label">Atenção</div>
                 <p style="margin:0">Não compartilhe JWT, senhas, arquivos <code>.env</code>, dados reais ou código cuja divulgação não esteja autorizada. O estudante deve ser capaz de explicar as consultas modificadas, independentemente da ferramenta de IA utilizada.</p>
+                <p style="margin:.4rem 0 0">Registre essas evidências em <code>entregas/04_fluxo_codeql.md</code>, junto com as consultas adaptadas (modelo no Passo 16).</p>
               </div>
             </div>
           </details>
@@ -3509,15 +3510,14 @@ Separe claramente fatos, hipóteses e limitações.</code></pre>
 │   ├── <span class="e4-tree-file">03-leituras-ampliadas.sarif</span>
 │   └── <span class="e4-tree-file">02-fluxo-comandos.sarif</span>
 └── <span class="e4-tree-dir">entregas/</span>
-    ├── <span class="e4-tree-file">04_fluxo_codeql.md</span>
-    └── <span class="e4-tree-file">04_ia.md</span></code></pre></div>
+    └── <span class="e4-tree-file">04_fluxo_codeql.md</span></code></pre></div>
               <div class="e4-box">
                 <div class="e4-box-label">Atenção</div>
                 <p style="margin:0">Não inclua a CodeQL Database (<code>../codeql-db-lab/</code>) no controle de versão. Não publique relatórios que contenham informações sensíveis. Caso algum procedimento não possa ser executado, registre a situação e a alternativa utilizada.</p>
               </div>
 
-              <h4>16.2 Modelo de registro CodeQL</h4>
-              <p>Salve em <code>entregas/04_fluxo_codeql.md</code>:</p>
+              <h4>16.2 Modelo de registro da Etapa 4</h4>
+              <p>Salve em <code>entregas/04_fluxo_codeql.md</code>. Esse arquivo reúne todos os registros da etapa: consultas originais e adaptadas, resultados, prompts utilizados, alterações feitas a partir das sugestões da IA, validação técnica, comparação e limitações.</p>
               <div class="pre-wrap">
                 <button class="copy-btn" type="button">Copiar</button>
                 <pre><code># Etapa 4 | Análise estática com CodeQL
@@ -3532,8 +3532,9 @@ Separe claramente fatos, hipóteses e limitações.</code></pre>
 - Versão do CodeQL:
 - Versão das bibliotecas utilizadas:
 - Origem dos resultados:
+- Ferramenta e modelo de IA utilizados (se houver):
 
-## 2. Consultas fornecidas
+## 2. Consultas originais executadas
 
 | Consulta | Situação da execução | Quantidade | Relatório |
 |---|---|---:|---|
@@ -3568,109 +3569,107 @@ Para cada ocorrência selecionada:
 
 ## 5. Desafio A | Operações de leitura
 
+### 5.1 Consulta adaptada
+
 - Consulta original:
-- Nova consulta:
+- Nova consulta (arquivo em codeql/variants/):
 - Objetivo da alteração:
 - Critérios modificados:
 - Justificativa:
+
+### 5.2 Apoio da IA na adaptação
+
+- Prompt utilizado:
+- Resumo da resposta:
+- Sugestões aceitas e alterações realizadas:
+- Sugestões descartadas e motivo:
+
+### 5.3 Validação técnica
+
 - Resultado da compilação:
-- Validação positiva e negativa:
-- Resultados antes e depois:
+- Caso positivo:
+- Caso negativo:
+- Execução na API:
+
+### 5.4 Resultados e evidências
+
+- Resultados da consulta original:
+- Resultados da consulta adaptada:
 - Evidências de auditoria:
 - Limitações:
 
 ## 6. Desafio B | Fluxo até execução de comandos
 
+### 6.1 Consulta adaptada
+
 - Consulta original:
-- Nova consulta:
+- Nova consulta (arquivo em codeql/variants/):
 - Objetivo da alteração:
 - Critérios modificados:
 - Justificativa:
+
+### 6.2 Apoio da IA na adaptação
+
+- Prompt utilizado:
+- Resumo da resposta:
+- Sugestões aceitas e alterações realizadas:
+- Sugestões descartadas e motivo:
+
+### 6.3 Validação técnica
+
 - Resultado da compilação:
-- Validação positiva e negativa:
-- Resultados observados:
+- Caso positivo:
+- Caso negativo:
+- Execução na API:
+
+### 6.4 Resultados e evidências
+
+- Resultados da consulta original:
+- Resultados da consulta adaptada:
 - Evidências de auditoria:
 - Limitações:
 
-## 7. Conclusão
+## 7. Comparação entre consultas originais e adaptadas
+
+| Aspecto | Desafio A | Desafio B |
+|---|---|---|
+| Consulta original | Q03 | Q02 |
+| Critério original | | |
+| Critério modificado | | |
+| Resultados originais | | |
+| Resultados da consulta adaptada | | |
+| Contribuição da IA | | |
+| Limitações | | |
+
+## 8. Apoio da IA à interpretação dos resultados
+
+Preencha quando os prompts de auditoria forem utilizados.
+
+| Desafio | Prompt | Hipótese apresentada | Evidência investigada | Classificação | Justificativa |
+|---|---|---|---|---|---|
+
+## 9. Avaliação crítica da IA
+
+- Sugestões úteis:
+- Sugestões incorretas ou inadequadas:
+- Hipóteses confirmadas, não confirmadas e inconclusivas:
+- Limitações da IA:
+
+## 10. Conclusão
 
 - Contribuições das consultas originais:
-- Contribuições das consultas modificadas:
+- Contribuições das consultas adaptadas:
+- Como a IA contribuiu para a adaptação das consultas:
 - Convergências com revisão manual e Semgrep:
 - Limitações do CodeQL:
 - Investigações que precisam continuar:</code></pre>
               </div>
-
-              <h4>16.3 Modelo de registro da IA</h4>
-              <p>Salve em <code>entregas/04_ia.md</code>:</p>
-              <div class="pre-wrap">
-                <button class="copy-btn" type="button">Copiar</button>
-                <pre><code># Etapa 4 | Revisão assistida por IA
-
-## 1. Identificação
-
-- Equipe:
-- Ferramenta:
-- Modelo:
-- Data:
-- Versão do código analisado:
-
-## 2. Desafio A
-
-### Apoio à implementação
-
-- Prompt utilizado:
-- Resposta original:
-- Sugestões recebidas:
-- Alterações implementadas pela equipe:
-- Validação realizada:
-
-### Apoio à auditoria
-
-- Prompt utilizado:
-- Resposta original:
-- Hipóteses apresentadas:
-- Evidências investigadas:
-
-| Hipótese | Evidência | Classificação | Justificativa |
-|---|---|---|---|
-
-## 3. Desafio B
-
-### Apoio à implementação
-
-- Prompt utilizado:
-- Resposta original:
-- Sugestões recebidas:
-- Alterações implementadas pela equipe:
-- Validação realizada:
-
-### Apoio à auditoria
-
-- Prompt utilizado:
-- Resposta original:
-- Hipóteses apresentadas:
-- Evidências investigadas:
-
-| Hipótese | Evidência | Classificação | Justificativa |
-|---|---|---|---|
-
-## 4. Avaliação crítica
-
-- Sugestões úteis:
-- Sugestões incorretas ou inadequadas:
-- Hipóteses confirmadas:
-- Hipóteses não confirmadas:
-- Hipóteses inconclusivas:
-- Limitações da IA:
-
-## 5. Conclusão
-
-Como a IA contribuiu para a implementação das consultas
-e para a investigação do código?</code></pre>
+              <div class="e4-box">
+                <div class="e4-box-label">Registro único</div>
+                <p style="margin:0">A utilização da IA nesta etapa é um apoio à adaptação das consultas CodeQL e é registrada nas seções 5 a 9 do mesmo arquivo. Não é necessário criar um arquivo separado para a IA. Se a equipe já produziu um arquivo <code>entregas/04_ia.md</code>, mantenha-o no repositório e faça referência a ele em <code>04_fluxo_codeql.md</code>.</p>
               </div>
 
-              <h4>16.4 Checklist de conclusão</h4>
+              <h4>16.3 Checklist de conclusão</h4>
               <ul class="e4-checklist" id="e4-checklist">
                 <li><label><input type="checkbox"> Executei ou investiguei os resultados das cinco consultas fornecidas.</label></li>
                 <li><label><input type="checkbox"> Registrei os relatórios SARIF disponíveis.</label></li>
@@ -3685,7 +3684,7 @@ e para a investigação do código?</code></pre>
                 <li><label><input type="checkbox"> Utilizei IA como apoio à auditoria.</label></li>
                 <li><label><input type="checkbox"> Validei criticamente as sugestões recebidas.</label></li>
                 <li><label><input type="checkbox"> Registrei as evidências e limitações.</label></li>
-                <li><label><input type="checkbox"> Atualizei <code>04_fluxo_codeql.md</code> e <code>04_ia.md</code>.</label></li>
+                <li><label><input type="checkbox"> Registrei consultas, prompts, alterações, validação e comparação em <code>04_fluxo_codeql.md</code>.</label></li>
               </ul>
               <div class="e4-box">
                 <div class="e4-box-label">Referências técnicas</div>
@@ -3959,59 +3958,1005 @@ e para a investigação do código?</code></pre>
 
     <!-- SEÇÃO 11: ETAPA 5 -->
     <section id="etapa-5">
+
+      <style>
+        /* ── Etapa 5 ── estilos específicos, mesmos padrões visuais da Etapa 4 */
+        #etapa-5 .pagina { min-width:0; max-width:100%; }
+        #etapa-5 .pre-wrap, #etapa-5 pre { max-width:100%; }
+        #etapa-5 pre { overflow-x:auto; }
+        #etapa-5 .e5-tbl-wrap { overflow-x:auto; margin:.75rem 0; }
+        #etapa-5 .e5-tbl { width:100%; border-collapse:collapse; font-size:.9rem; }
+        #etapa-5 .e5-tbl th {
+          text-align:left; padding:.4rem .6rem;
+          background:var(--sunk); color:var(--ink); border-bottom:1.5px solid var(--line);
+        }
+        #etapa-5 .e5-tbl td { padding:.4rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+        #etapa-5 .e5-tbl tr:last-child td { border-bottom:none; }
+        #etapa-5 .e5-tbl code { font-size:.82rem; white-space:nowrap; }
+        #etapa-5 .e5-tbl.e5-tbl-larga { min-width:760px; }
+
+        /* caixas de destaque */
+        #etapa-5 .e5-box {
+          border-left:3px solid var(--orange); background:var(--orange-soft);
+          border-radius:0 .5rem .5rem 0; padding:.6rem 1rem; margin:.75rem 0;
+        }
+        #etapa-5 .e5-box p { margin:0; }
+        #etapa-5 .e5-box p + p { margin-top:.4rem; }
+        #etapa-5 .e5-box-label {
+          font-size:.75rem; font-weight:700; text-transform:uppercase;
+          letter-spacing:.06em; color:var(--orange-ink); margin-bottom:.25rem;
+        }
+        #etapa-5 .e5-alerta {
+          border:1.5px solid color-mix(in srgb,var(--bad) 45%,transparent); background:var(--bad-soft);
+          border-radius:.6rem; padding:.7rem 1rem; margin:.9rem 0; display:flex; gap:.7rem; align-items:flex-start;
+        }
+        #etapa-5 .e5-alerta svg { flex-shrink:0; width:20px; height:20px; color:var(--bad); margin-top:.1rem; }
+        #etapa-5 .e5-alerta p { margin:0; color:var(--ink); font-weight:600; }
+
+        /* objetivos */
+        #etapa-5 .e5-objs { list-style:none; padding:0; margin:1rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.75rem; }
+        #etapa-5 .e5-obj { background:var(--surface); border:1.5px solid var(--line); border-radius:.6rem; padding:.8rem .9rem; }
+        #etapa-5 .e5-obj-num { font-family:var(--f-disp); font-weight:700; font-size:1.05rem; color:var(--orange-ink); }
+        #etapa-5 .e5-obj-tit { display:block; font-weight:700; color:var(--ink); margin:.2rem 0 .3rem; line-height:1.3; }
+        #etapa-5 .e5-obj p { margin:0; font-size:.88rem; color:var(--ink-2); line-height:1.45; }
+
+        /* momentos */
+        #etapa-5 .e5-moments { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin:1rem 0; }
+        #etapa-5 .e5-moment { background:var(--surface); border:1.5px solid var(--line); border-radius:.6rem; padding:1rem; }
+        #etapa-5 .e5-moment-num { display:inline-flex; align-items:center; justify-content:center; width:1.8rem; height:1.8rem; border-radius:50%; background:var(--orange); color:#fff; font-weight:700; font-size:.8rem; margin-bottom:.4rem; }
+        #etapa-5 .e5-moment-title { font-weight:700; color:var(--ink); margin:.25rem 0; }
+        #etapa-5 .e5-moment p { margin:0; font-size:.9rem; }
+        #etapa-5 .e5-moment .e5-moment-passos { margin-top:.5rem; font-size:.8rem; color:var(--muted); }
+
+        /* fluxo com conectores contínuos (vertical) */
+        #etapa-5 .e5-flow { list-style:none; padding:0; margin:1.1rem 0; display:flex; flex-direction:column; align-items:center; }
+        #etapa-5 .e5-flow li { position:relative; display:flex; flex-direction:column; align-items:center; }
+        #etapa-5 .e5-flow .e5-flow-no {
+          background:var(--surface); border:1.5px solid var(--line); border-radius:.55rem;
+          padding:.45rem 1rem; font-size:.88rem; color:var(--ink); text-align:center; width:340px; max-width:100%; box-sizing:border-box;
+        }
+        #etapa-5 .e5-flow .e5-flow-no small { display:block; font-size:.72rem; color:var(--muted); font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+        #etapa-5 .e5-flow li.m1 .e5-flow-no { border-color:color-mix(in srgb,var(--orange) 45%,var(--line)); }
+        #etapa-5 .e5-flow li.m2 .e5-flow-no { border-color:var(--orange); background:var(--orange-soft); }
+        #etapa-5 .e5-flow li:not(:last-child)::after {
+          content:''; display:block; width:2px; height:22px; background:var(--muted); margin-bottom:6px;
+        }
+        #etapa-5 .e5-flow li:not(:last-child)::before {
+          content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+          border-left:6px solid transparent; border-right:6px solid transparent; border-top:7px solid var(--muted);
+        }
+        /* fluxo horizontal (arquitetura do pipeline) */
+        #etapa-5 .e5-flow-h { flex-direction:row; flex-wrap:nowrap; justify-content:center; align-items:stretch; }
+        #etapa-5 .e5-flow-h li { flex-direction:row; align-items:center; flex:0 1 auto; min-width:0; }
+        #etapa-5 .e5-flow-h .e5-flow-no { width:auto; padding:.45rem .7rem; font-size:.84rem; }
+        #etapa-5 .e5-flow-h li:not(:last-child)::after { width:20px; height:2px; margin:0 7px 0 0; flex-shrink:0; }
+        #etapa-5 .e5-flow-h li:not(:last-child)::before {
+          bottom:auto; left:auto; right:0; top:50%; transform:translateY(-50%);
+          border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:7px solid var(--muted); border-right:0;
+        }
+
+        /* accordions dos passos */
+        #etapa-5 .e5-step { border:1px solid var(--line); border-radius:.6rem; margin:.5rem 0; }
+        #etapa-5 .e5-step > summary {
+          list-style:none; display:flex; align-items:center; gap:.75rem;
+          padding:.6rem 1rem; cursor:pointer; user-select:none; font-weight:600; color:var(--ink);
+        }
+        #etapa-5 .e5-step > summary::-webkit-details-marker { display:none; }
+        #etapa-5 .e5-step > summary::before { content:'▶'; font-size:.7rem; color:var(--muted); flex-shrink:0; transition:transform .2s; }
+        #etapa-5 .e5-step[open] > summary::before { transform:rotate(90deg); }
+        #etapa-5 .e5-step > summary:focus-visible { outline:2px solid var(--orange); outline-offset:2px; border-radius:.6rem; }
+        #etapa-5 .e5-step-num {
+          display:inline-flex; align-items:center; justify-content:center;
+          width:1.6rem; height:1.6rem; border-radius:50%; background:var(--orange); color:#fff;
+          font-size:.78rem; font-weight:700; flex-shrink:0;
+        }
+        #etapa-5 .e5-step-mom { margin-left:auto; font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
+        #etapa-5 .e5-corpo { padding:.75rem 1rem 1rem 1rem; }
+        #etapa-5 .e5-corpo h4 { margin:1.1rem 0 .4rem; }
+        #etapa-5 .e5-corpo h4:first-child { margin-top:.2rem; }
+        #etapa-5 .e5-finalidade { font-size:.92rem; color:var(--ink-2); border-bottom:1px dashed var(--line); padding-bottom:.6rem; margin-bottom:.4rem; }
+        #etapa-5 .e5-finalidade strong { color:var(--ink); }
+        #etapa-5 .e5-evid { border:1px solid var(--line); background:var(--sunk); border-radius:.5rem; padding:.55rem .9rem; margin-top:1rem; }
+        #etapa-5 .e5-evid .e5-box-label { color:var(--ink-2); }
+        #etapa-5 .e5-evid ul { margin:.2rem 0 0; padding-left:1.2rem; font-size:.9rem; }
+        #etapa-5 .e5-tree { font-family:var(--f-mono); font-size:.85rem; line-height:1.6; }
+        #etapa-5 .e5-prompt-label { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:.25rem; }
+
+        /* checklist */
+        #etapa-5 .e5-checklist { list-style:none; padding:0; margin:.5rem 0; }
+        #etapa-5 .e5-checklist li { padding:.4rem 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+        #etapa-5 .e5-checklist li:last-child { border-bottom:none; }
+        #etapa-5 .e5-checklist label { display:flex; align-items:flex-start; gap:.6rem; cursor:pointer; }
+        #etapa-5 .e5-checklist input[type="checkbox"] { flex-shrink:0; margin-top:.15rem; accent-color:var(--orange); width:1rem; height:1rem; cursor:pointer; }
+        #etapa-5 .e5-check-grupo { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1rem 0 .1rem; }
+        #etapa-5 .e5-check-prog { font-size:.85rem; color:var(--ink-2); margin:.25rem 0 0; }
+
+        /* transição e registro */
+        #etapa-5 .e5-transicao { border:2px solid var(--orange); border-radius:.7rem; padding:1rem 1.2rem; margin:1.5rem 0 1rem; background:var(--surface); }
+        #etapa-5 .e5-transicao h3 { margin-top:.1rem; }
+        #etapa-5 .e5-registro { border:1.5px solid var(--line); border-radius:.7rem; padding:1rem 1.2rem; margin:1rem 0; background:var(--sunk); }
+        #etapa-5 .e5-registro h3 { margin-top:.1rem; }
+        #etapa-5 .e5-transicao p, #etapa-5 .e5-registro p { margin:0 0 .6rem; }
+        #etapa-5 .e5-transicao p:last-child { margin-bottom:0; }
+        #etapa-5 .e5-cta { display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1.2rem; border-radius:.5rem; background:var(--orange-ink); color:var(--paper); font-weight:700; font-size:.9rem; text-decoration:none; margin:.6rem 0 .2rem; }
+        #etapa-5 .e5-cta:hover { text-decoration:underline; text-underline-offset:3px; }
+        #etapa-5 .e5-cta:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
+
+        @media(max-width:760px){
+          #etapa-5 .e5-flow-h { flex-direction:column; align-items:center; }
+          #etapa-5 .e5-flow-h li { flex-direction:column; }
+          #etapa-5 .e5-flow-h .e5-flow-no { width:260px; }
+          #etapa-5 .e5-flow-h li:not(:last-child)::after { width:2px; height:22px; margin:0 0 6px 0; }
+          #etapa-5 .e5-flow-h li:not(:last-child)::before {
+            top:auto; right:auto; bottom:0; left:50%; transform:translateX(-50%);
+            border-left:6px solid transparent; border-right:6px solid transparent; border-top:7px solid var(--muted); border-bottom:0;
+          }
+        }
+        @media(max-width:640px){
+          #etapa-5 .e5-moments { grid-template-columns:1fr; }
+          #etapa-5 .e5-flow .e5-flow-no { width:100%; }
+          #etapa-5 .e5-flow li { align-self:stretch; }
+          #etapa-5 .e5-step-mom { display:none; }
+        }
+      </style>
+
       <div class="abre">
         <span class="num">5</span>
         <p class="eyebrow">Etapa 5</p>
-        <h2>Comparação de técnicas e CI/CD</h2>
-        <p class="enc">Pergunta orientadora: por que métodos diferentes produzem resultados diferentes?</p>
+        <h2>Automatização das análises e decisão de segurança</h2>
+        <p class="enc">Pergunta orientadora: como utilizar evidências produzidas por diferentes técnicas de análise para fundamentar decisões de integração de código?</p>
       </div>
+
       <article class="cap">
         <div class="pagina">
 
-          <p>Revisão manual, Semgrep, CodeQL e IA observam o código de formas diferentes. A revisão manual pode considerar regras de negócio, mas depende da experiência e do tempo do analista. Regras estáticas podem encontrar padrões em grande escala, mas não compreendem automaticamente todo o contexto. Ferramentas de fluxo podem seguir propagação entre componentes dentro de seus modelos. A IA pode ajudar a formular perguntas, mas não transforma uma hipótese em evidência.</p>
+          <p>Nas etapas anteriores, sua equipe investigou o código-fonte da aplicação por meio de revisão manual, Semgrep e CodeQL, utilizando a inteligência artificial como apoio na adaptação das consultas CodeQL.</p>
+          <p>Nesta etapa, vamos consolidar essas evidências e investigar como ferramentas de análise estática podem ser integradas a processos automatizados de desenvolvimento seguro.</p>
+          <p>A atividade prática será realizada sobre um Pull Request didático, disponibilizado no repositório da equipe, permitindo investigar os resultados de um pipeline de segurança e formular uma decisão fundamentada sobre a integração das alterações propostas.</p>
+          <p>O objetivo não é apenas compreender como uma ferramenta é executada, mas avaliar o significado de seus resultados e suas consequências para uma decisão de segurança.</p>
 
-          <h3>Percurso de comparação</h3>
-          <ol class="passos">
-            <li>Reúna a revisão manual preservada, relatórios das ferramentas e a análise crítica da IA.</li>
-            <li>Agrupe registros que descrevem a <strong>mesma condição</strong> para evitar contar duplicatas como várias vulnerabilidades.</li>
-            <li>Para cada achado, indique se o método o identificou, não o sinalizou ou não foi executado/avaliado.</li>
-            <li>Explique divergências. A ausência de alerta não prova que o método avaliou adequadamente aquela condição.</li>
-            <li>Identifique quais confirmações vieram de execução real e quais permanecem fundamentadas somente em inspeção estática.</li>
-            <li>Proponha uma priorização considerando impacto, possibilidade de exploração, acesso necessário, dados afetados e barreiras existentes.</li>
+          <h3>Objetivos de aprendizagem</h3>
+          <ol class="e5-objs">
+            <li class="e5-obj"><span class="e5-obj-num">01</span><span class="e5-obj-tit">Consolidar evidências</span><p>Relacionar os resultados das diferentes técnicas utilizadas nas etapas anteriores.</p></li>
+            <li class="e5-obj"><span class="e5-obj-num">02</span><span class="e5-obj-tit">Compreender a automatização</span><p>Investigar a estrutura e o funcionamento de um pipeline de segurança no GitHub Actions.</p></li>
+            <li class="e5-obj"><span class="e5-obj-num">03</span><span class="e5-obj-tit">Interpretar resultados</span><p>Analisar logs, relatórios, códigos de saída e evidências produzidas pelas verificações automatizadas.</p></li>
+            <li class="e5-obj"><span class="e5-obj-num">04</span><span class="e5-obj-tit">Investigar critérios de segurança</span><p>Compreender como um Security Gate utiliza critérios técnicos para produzir uma decisão automatizada.</p></li>
+            <li class="e5-obj"><span class="e5-obj-num">05</span><span class="e5-obj-tit">Fundamentar decisões</span><p>Realizar uma revisão de segurança do Pull Request e justificar uma decisão com base nas evidências disponíveis.</p></li>
           </ol>
 
-          <h3>Matriz comparativa para preencher</h3>
-          <div class="tab">
-            <table>
-              <thead>
-                <tr><th>ID do achado</th><th>RN</th><th>Manual</th><th>Semgrep</th><th>CodeQL</th><th>IA</th><th>Status</th><th>Explicação</th></tr>
-              </thead>
+          <h3>Organização da atividade</h3>
+          <div class="e5-moments">
+            <div class="e5-moment">
+              <span class="e5-moment-num">1</span>
+              <p class="e5-moment-title">Consolidação das investigações</p>
+              <p>Reunir e comparar os resultados produzidos pelas três abordagens utilizadas nas etapas anteriores.</p>
+              <p class="e5-moment-passos">Passo 1</p>
+            </div>
+            <div class="e5-moment">
+              <span class="e5-moment-num">2</span>
+              <p class="e5-moment-title">Auditoria de um Pull Request</p>
+              <p>Investigar uma proposta de alteração previamente disponibilizada, seu pipeline de segurança e os critérios utilizados na decisão automatizada.</p>
+              <p class="e5-moment-passos">Passos 2 a 8</p>
+            </div>
+          </div>
+
+          <ol class="e5-flow" aria-label="Fluxo da Etapa 5">
+            <li class="m1"><span class="e5-flow-no"><small>Momento 1</small>Investigações anteriores</span></li>
+            <li class="m1"><span class="e5-flow-no">Consolidação das evidências</span></li>
+            <li class="m2"><span class="e5-flow-no"><small>Momento 2</small>Investigação do Pull Request</span></li>
+            <li class="m2"><span class="e5-flow-no">Análise do pipeline e do Security Gate</span></li>
+            <li class="m2"><span class="e5-flow-no">Revisão contextual do código</span></li>
+            <li class="m2"><span class="e5-flow-no">Decisão fundamentada</span></li>
+            <li class="m2"><span class="e5-flow-no">Registro das evidências</span></li>
+          </ol>
+
+          <div class="e5-box">
+            <div class="e5-box-label">Sobre o ambiente da atividade</div>
+            <p>O Pull Request didático e o pipeline de segurança são disponibilizados pelo professor no repositório de cada equipe. Os nomes de arquivos e diretórios indicados nesta etapa representam a estrutura prevista: confirme sempre os caminhos efetivamente presentes no repositório. Se algum recurso ainda não estiver disponível, consulte a seção <a href="#e5-limitacoes">Limitações operacionais</a>.</p>
+            <p>Nesta etapa, a equipe <strong>não</strong> desenvolve funcionalidades, cria branches, faz commits de código da aplicação, abre Pull Requests, implementa workflows ou regras, configura Security Gates, executa a aplicação, inicializa Docker ou PostgreSQL, corrige vulnerabilidades nem realiza merge. O tratamento das vulnerabilidades será aprofundado na <a href="#etapa-6">Etapa 6</a>.</p>
+          </div>
+
+          <!-- PASSO 1 -->
+          <details class="e5-step" id="e5-passo-1">
+            <summary><span class="e5-step-num">1</span> Consolidar os resultados das etapas anteriores <span class="e5-step-mom">Momento 1</span></summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> reunir as evidências das três abordagens, agrupar registros que descrevem a mesma condição e construir uma matriz comparativa rastreável.</p>
+
+              <h4>1.1 Recuperar as evidências</h4>
+              <p>Reúna os registros produzidos nas etapas anteriores:</p>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Abordagem</th><th>Evidências de referência</th></tr></thead>
+                  <tbody>
+                    <tr><td>Revisão manual</td><td><code>entregas/02_revisao_manual.md</code></td></tr>
+                    <tr><td>Semgrep</td><td><code>entregas/03_semgrep.md</code> e relatórios disponíveis</td></tr>
+                    <tr><td>CodeQL</td><td><code>entregas/04_fluxo_codeql.md</code>, consultas originais, consultas adaptadas com auxílio de IA e respectivos relatórios</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Os caminhos representam a estrutura de organização recomendada pelo laboratório. Não é necessário executar novamente todas as análises para iniciar esta etapa: utilize os resultados já produzidos, considerando o commit, o escopo e a configuração de cada investigação.</p>
+              <p>Na Etapa 4, a inteligência artificial foi utilizada como apoio à adaptação das consultas CodeQL. Por isso, ela não aparece como uma abordagem independente: suas contribuições fazem parte das evidências do CodeQL. Se a equipe produziu anteriormente um arquivo <code>entregas/04_ia.md</code>, mantenha-o e utilize-o como evidência complementar.</p>
+
+              <h4>1.2 Correlacionar e deduplicar</h4>
+              <p>Diferentes métodos podem identificar a mesma condição de segurança. Uma operação sensível pode ser apontada por uma regra Semgrep, por uma consulta CodeQL e pela revisão manual; isso não significa necessariamente que existem três vulnerabilidades distintas.</p>
+              <ol>
+                <li>Identifique registros relacionados à mesma condição.</li>
+                <li>Agrupe evidências equivalentes.</li>
+                <li>Preserve as referências aos resultados originais.</li>
+                <li>Classifique o achado consolidado.</li>
+                <li>Documente divergências entre os métodos.</li>
+                <li>Identifique limitações de cobertura.</li>
+              </ol>
+
+              <h4>1.3 Construir a matriz comparativa</h4>
+              <p>A matriz relaciona cada condição investigada aos resultados de cada abordagem e à classificação consolidada pela equipe.</p>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl e5-tbl-larga">
+                  <thead><tr><th>ID</th><th>Requisito</th><th>Condição investigada</th><th>Manual</th><th>Semgrep</th><th>CodeQL</th><th>Classificação</th><th>Justificativa</th></tr></thead>
+                  <tbody>
+                    <tr><td>A-XX</td><td>RN-XX</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>A coluna <strong>CodeQL</strong> considera as consultas originais e as consultas adaptadas. Quando a IA tiver contribuído para uma evidência (por exemplo, sugerindo um critério que a consulta adaptada passou a detectar), registre essa contribuição na justificativa, sem contabilizá-la como resultado de uma ferramenta independente.</p>
+              <p>Nas colunas de cada método, utilize um dos registros a seguir:</p>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Registro</th><th>Significado</th></tr></thead>
+                  <tbody>
+                    <tr><td>Identificado</td><td>A abordagem produziu uma evidência relacionada à condição</td></tr>
+                    <tr><td>Não sinalizado</td><td>A abordagem foi executada no escopo considerado, mas não produziu resultado relacionado</td></tr>
+                    <tr><td>Não avaliado</td><td>A condição não foi investigada adequadamente por aquela abordagem</td></tr>
+                    <tr><td>Não executado</td><td>A abordagem não foi executada</td></tr>
+                    <tr><td>Inconclusivo</td><td>A evidência disponível não permite estabelecer uma conclusão</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Na coluna <strong>Classificação</strong>, utilize a classificação de achados adotada na disciplina:</p>
+              <ul>
+                <li>Vulnerabilidade confirmada.</li>
+                <li>Condição relevante ou de interesse.</li>
+                <li>Falso positivo.</li>
+                <li>Inconclusivo.</li>
+              </ul>
+              <div class="e5-box">
+                <div class="e5-box-label">Atenção</div>
+                <p>A classificação consolidada de um achado não é o resultado individual de uma ferramenta. Também não calcule precisão, recall ou F1-score a partir dos resultados da equipe: essas métricas exigem uma referência de verdade adequada, que a matriz não fornece.</p>
+              </div>
+
+              <h4>1.4 Comparabilidade das evidências</h4>
+              <p>Os resultados das etapas anteriores podem corresponder a versões diferentes do código. Registre o commit analisado e a origem de cada evidência. Uma ocorrência identificada em uma versão anterior não está automaticamente presente no Pull Request didático. Quando não for possível estabelecer equivalência entre as versões, registre a limitação.</p>
+
+              <div class="e5-evid">
+                <div class="e5-box-label">Evidências esperadas</div>
+                <ul>
+                  <li>Seções 2 a 4 de <code>entregas/05_matriz.md</code> preenchidas.</li>
+                  <li>Commit e escopo de cada abordagem registrados.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 2 -->
+          <details class="e5-step" id="e5-passo-2">
+            <summary><span class="e5-step-num">2</span> Acessar o Pull Request didático <span class="e5-step-mom">Momento 2</span></summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> localizar a proposta de alteração que será auditada e compreender seu cenário antes de analisar os resultados automatizados.</p>
+
+              <h4>2.1 Acessar o repositório</h4>
+              <ol>
+                <li>Acesse o GitHub.</li>
+                <li>Entre na organização <a href="https://github.com/appsec-labs-cesar-school" target="_blank" rel="noopener"><code>appsec-labs-cesar-school</code></a>.</li>
+                <li>Abra o repositório correspondente à sua equipe.</li>
+                <li>Acesse a aba <strong>Pull requests</strong>.</li>
+                <li>Localize o Pull Request disponibilizado para a atividade da Aula 5, conforme indicado pelo professor.</li>
+                <li>Abra sua descrição.</li>
+              </ol>
+
+              <h4>2.2 Compreender o cenário</h4>
+              <p>Identifique e registre:</p>
+              <ul>
+                <li>Título do Pull Request.</li>
+                <li>Branch de origem.</li>
+                <li>Branch de destino.</li>
+                <li>Descrição da alteração.</li>
+                <li>Arquivos modificados.</li>
+                <li>Commit da versão proposta.</li>
+                <li>Situação das verificações automatizadas.</li>
+              </ul>
+              <p>O Pull Request representa uma proposta de alteração que precisa ser investigada antes de uma eventual integração. Sua equipe atua como responsável pela revisão de segurança.</p>
+
+              <div class="e5-alerta" role="note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <p>Este Pull Request pertence exclusivamente a uma atividade didática. Não realize o merge, não altere sua branch e não modifique os arquivos de configuração do pipeline.</p>
+              </div>
+
+              <div class="e5-evid">
+                <div class="e5-box-label">Evidências esperadas</div>
+                <ul><li>Seção 1 (Identificação) de <code>entregas/05_pipeline.md</code> preenchida.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 3 -->
+          <details class="e5-step" id="e5-passo-3">
+            <summary><span class="e5-step-num">3</span> Investigar o pipeline de segurança <span class="e5-step-mom">Momento 2</span></summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> compreender como o workflow está configurado, quais verificações executa e onde produz evidências. Não é necessário modificar o workflow.</p>
+
+              <h4>3.1 Compreender o fluxo</h4>
+              <ol class="e5-flow e5-flow-h" aria-label="Arquitetura conceitual do pipeline">
+                <li><span class="e5-flow-no">Pull Request</span></li>
+                <li class="m2"><span class="e5-flow-no">Security Scan</span></li>
+                <li class="m2"><span class="e5-flow-no">Security Evidence</span></li>
+                <li class="m2"><span class="e5-flow-no">Security Gate</span></li>
+                <li><span class="e5-flow-no">Revisão humana</span></li>
+              </ol>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Responsabilidade</th><th>Finalidade</th></tr></thead>
+                  <tbody>
+                    <tr><td>Security Scan</td><td>Executar a análise estática</td></tr>
+                    <tr><td>Security Evidence</td><td>Produzir e disponibilizar evidências</td></tr>
+                    <tr><td>Security Gate</td><td>Interpretar os resultados conforme critérios automatizáveis</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Essas responsabilidades podem estar implementadas como jobs separados ou como steps de um mesmo job. Verifique como elas aparecem no workflow do seu repositório. O pipeline da atividade não precisa conter etapas de build, testes funcionais ou deploy.</p>
+
+              <h4>3.2 Localizar o workflow</h4>
+              <ol>
+                <li>Acesse a aba <strong>Code</strong> do repositório.</li>
+                <li>Localize o diretório <code>.github/workflows/</code>.</li>
+                <li>Abra o arquivo de workflow utilizado na atividade.</li>
+                <li>Investigue sua configuração.</li>
+              </ol>
+              <p>Nome previsto do arquivo (confirme no repositório):</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>.github/workflows/aula-05-security.yml</code></pre>
+              </div>
+
+              <h4>3.3 Interpretar a configuração YAML</h4>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Elemento</th><th>O que investigar</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>name</code></td><td>Nome do workflow</td></tr>
+                    <tr><td><code>on</code></td><td>Eventos que acionam sua execução</td></tr>
+                    <tr><td><code>permissions</code></td><td>Permissões concedidas</td></tr>
+                    <tr><td><code>jobs</code></td><td>Unidades de execução</td></tr>
+                    <tr><td><code>runs-on</code></td><td>Ambiente de execução</td></tr>
+                    <tr><td><code>steps</code></td><td>Operações executadas</td></tr>
+                    <tr><td><code>uses</code></td><td>Actions reutilizadas</td></tr>
+                    <tr><td><code>run</code></td><td>Comandos executados</td></tr>
+                    <tr><td><code>needs</code></td><td>Dependências entre jobs, quando presentes</td></tr>
+                    <tr><td><code>if</code></td><td>Condições de execução, quando presentes</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Para revisar os conceitos, consulte os slides <a href="../aulas/aula-05.html#conceito-6">GitHub Actions: anatomia de um workflow</a> e <a href="../aulas/aula-05.html#pipeline-sast">Integrando Semgrep e CodeQL ao pipeline</a>.</p>
+
+              <h4>3.4 Questões orientadoras</h4>
+              <ul>
+                <li>Qual evento acionou o workflow?</li>
+                <li>Qual código foi analisado?</li>
+                <li>Quais ferramentas foram utilizadas?</li>
+                <li>Quais jobs ou steps produzem evidências?</li>
+                <li>Existem dependências entre verificações?</li>
+                <li>Como falhas operacionais são tratadas?</li>
+                <li>Onde os resultados ficam disponíveis?</li>
+              </ul>
+              <p>Se algum desses elementos não estiver presente no workflow, registre essa informação.</p>
+
+              <div class="e5-evid">
+                <div class="e5-box-label">Evidências esperadas</div>
+                <ul><li>Seção 2 (Configuração do workflow) de <code>entregas/05_pipeline.md</code> preenchida.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 4 -->
+          <details class="e5-step" id="e5-passo-4">
+            <summary><span class="e5-step-num">4</span> Investigar a execução no GitHub Actions <span class="e5-step-mom">Momento 2</span></summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> interpretar o estado da execução e os logs produzidos, sem executar comandos localmente.</p>
+
+              <h4>4.1 Acessar as verificações</h4>
+              <ol>
+                <li>Retorne ao Pull Request.</li>
+                <li>Localize a aba <strong>Checks</strong> ou a relação de verificações associadas ao PR.</li>
+                <li>Selecione a execução do workflow de segurança.</li>
+                <li>Acesse os detalhes da execução.</li>
+                <li>Explore os jobs e steps.</li>
+                <li>Consulte os logs.</li>
+              </ol>
+              <p>Caminho alternativo: na aba <strong>Actions</strong> do repositório, localize a execução correspondente ao commit do Pull Request.</p>
+
+              <h4>4.2 Interpretar o estado da execução</h4>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Estado ou conclusão</th><th>Interpretação</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>queued</code></td><td>Execução aguardando início</td></tr>
+                    <tr><td><code>in_progress</code></td><td>Execução em andamento</td></tr>
+                    <tr><td><code>completed</code></td><td>Execução encerrada</td></tr>
+                    <tr><td><code>success</code></td><td>Conclusão bem-sucedida</td></tr>
+                    <tr><td><code>failure</code></td><td>Conclusão com falha</td></tr>
+                    <tr><td><code>cancelled</code></td><td>Execução cancelada</td></tr>
+                    <tr><td><code>skipped</code></td><td>Job ou step ignorado, quando aplicável</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Diferencie o <strong>status</strong> da execução (<code>queued</code>, <code>in_progress</code>, <code>completed</code>), sua <strong>conclusão</strong> (<code>success</code>, <code>failure</code>, <code>cancelled</code>) e o resultado individual de cada job. A falha de uma execução pode decorrer tanto de problemas operacionais quanto de critérios de segurança não atendidos.</p>
+
+              <h4>4.3 Investigar os logs</h4>
+              <p>Identifique, quando disponível:</p>
+              <ul>
+                <li>Versão da ferramenta utilizada.</li>
+                <li>Comando executado.</li>
+                <li>Escopo da análise.</li>
+                <li>Arquivos de regras utilizados.</li>
+                <li>Situação da execução.</li>
+                <li>Código de saída.</li>
+                <li>Mensagens de erro.</li>
+                <li>Ocorrências reportadas.</li>
+                <li>Resultado do Security Gate.</li>
+              </ul>
+              <p>Utilize os logs e as evidências disponibilizados pelo workflow. Não é necessário executar comandos localmente.</p>
+
+              <div class="e5-evid">
+                <div class="e5-box-label">Evidências esperadas</div>
+                <ul><li>Seção 3 (Evidências da execução) de <code>entregas/05_pipeline.md</code>, com o link da execução analisada.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 5 -->
+          <details class="e5-step" id="e5-passo-5">
+            <summary><span class="e5-step-num">5</span> Consultar os relatórios de segurança <span class="e5-step-mom">Momento 2</span></summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> localizar os relatórios produzidos pelo pipeline e investigar cada ocorrência relevante no contexto da alteração.</p>
+
+              <h4>5.1 Localizar os artefatos</h4>
+              <p>Na página da execução do GitHub Actions, localize a seção <strong>Artifacts</strong>. Baixe e consulte os relatórios disponíveis. Estrutura prevista (adapte aos arquivos realmente gerados):</p>
+              <div class="pre-wrap">
+                <pre><code class="e5-tree">reports/aula-05/
+├── semgrep.json
+├── semgrep.sarif
+├── scan-metadata.json
+├── security-gate.json
+└── security-summary.md</code></pre>
+              </div>
+              <p>Se existirem relatórios separados da versão base e da versão proposta, identifique cada um e compare-os.</p>
+
+              <h4>5.2 Finalidade dos arquivos</h4>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Arquivo</th><th>Finalidade</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>semgrep.json</code></td><td>Resultados estruturados da análise</td></tr>
+                    <tr><td><code>semgrep.sarif</code></td><td>Resultados em formato padronizado</td></tr>
+                    <tr><td><code>scan-metadata.json</code></td><td>Informações sobre a execução e o código analisado</td></tr>
+                    <tr><td><code>security-gate.json</code></td><td>Decisão e critérios avaliados</td></tr>
+                    <tr><td><code>security-summary.md</code></td><td>Síntese legível da execução</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>A atividade pode ser realizada principalmente pela interface do GitHub, complementada pela consulta dos relatórios baixados. Arquivos JSON e SARIF podem ser lidos no VS Code ou em outro editor disponível; não é necessário nenhum visualizador pago.</p>
+
+              <h4>5.3 Investigar as ocorrências</h4>
+              <p>Para cada ocorrência relevante, identifique:</p>
+              <ul>
+                <li>Identificador da regra.</li>
+                <li>Arquivo.</li>
+                <li>Linha ou localização.</li>
+                <li>Mensagem.</li>
+                <li>Severidade declarada.</li>
+                <li>Operação identificada.</li>
+                <li>Requisito de segurança relacionado.</li>
+                <li>Contexto da alteração.</li>
+                <li>Evidências disponíveis.</li>
+                <li>Limitações.</li>
+              </ul>
+              <div class="e5-box">
+                <div class="e5-box-label">Regras investigativas e regras proibitivas</div>
+                <p>Nem toda ocorrência é uma vulnerabilidade. Uma regra investigativa aponta um trecho que merece análise; uma regra proibitiva identifica uma construção vedada pela política. Uma regra proibitiva pode determinar uma violação de política sem necessariamente comprovar a exploração de uma vulnerabilidade.</p>
+              </div>
+
+              <h4>5.4 Ocorrências novas e preexistentes</h4>
+              <p>Quando existirem evidências de comparação entre a versão base e a versão proposta, investigue se cada condição é:</p>
+              <ul>
+                <li>Nova.</li>
+                <li>Preexistente.</li>
+                <li>Modificada.</li>
+                <li>Não sinalizada na versão proposta.</li>
+                <li>De situação indeterminada.</li>
+              </ul>
+              <p>Não utilize somente o número de ocorrências ou a posição das linhas como critério de comparação. O desaparecimento de um alerta não é prova de correção.</p>
+
+              <div class="e5-evid">
+                <div class="e5-box-label">Evidências esperadas</div>
+                <ul><li>Ocorrências relevantes registradas na seção 3 de <code>entregas/05_pipeline.md</code>, com a origem de cada relatório.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 6 -->
+          <details class="e5-step" id="e5-passo-6">
+            <summary><span class="e5-step-num">6</span> Investigar o Security Gate <span class="e5-step-mom">Momento 2</span></summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> compreender como a política automatizada produziu sua decisão e quais critérios dependem de julgamento humano.</p>
+
+              <h4>6.1 Compreender a finalidade</h4>
+              <p>O Security Gate interpreta os resultados disponíveis e aplica os critérios automatizáveis definidos na política de segurança. Ele não substitui integralmente a investigação humana. Localize:</p>
+              <ul>
+                <li>Arquivo de configuração da política.</li>
+                <li>Script responsável pela avaliação.</li>
+                <li>Resultado produzido pelo mecanismo.</li>
+                <li>Critérios acionados.</li>
+                <li>Justificativas registradas.</li>
+              </ul>
+              <p>Caminhos previstos (confirme no repositório; não é necessário modificar esses arquivos):</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>scripts/aula-05/security-policy.json
+scripts/aula-05/security-gate.mjs</code></pre>
+              </div>
+
+              <h4>6.2 Interpretar os possíveis resultados</h4>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Resultado conceitual</th><th>Significado</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>APPROVED</code></td><td>Os critérios automatizados considerados foram atendidos</td></tr>
+                    <tr><td><code>REVIEW_REQUIRED</code></td><td>Existem condições que exigem investigação adicional</td></tr>
+                    <tr><td><code>REJECTED</code></td><td>Existe uma violação de política ou uma falha impeditiva</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Utilize os nomes efetivamente produzidos pelo script do seu repositório. Esses estados representam decisões da política personalizada da disciplina, não conclusões nativas do GitHub Actions.</p>
+
+              <h4>6.3 Investigar a decisão produzida</h4>
+              <ol>
+                <li>Qual decisão foi produzida?</li>
+                <li>Quais critérios determinaram essa decisão?</li>
+                <li>As análises obrigatórias foram concluídas?</li>
+                <li>As evidências estão disponíveis?</li>
+                <li>Existe alguma ocorrência proibitiva?</li>
+                <li>Existem condições que dependem de revisão contextual?</li>
+                <li>Há limitações que impedem uma conclusão?</li>
+                <li>A política aplicada contempla adequadamente os riscos investigados?</li>
+              </ol>
+
+              <h4>6.4 Política automatizada e política de revisão</h4>
+              <p>Relacione a investigação à política de segurança apresentada na Aula 5, incluindo a SEC-POL-01 (slide <a href="../aulas/aula-05.html#visual-5">Security Gates e políticas de aprovação</a>). Não presuma que o script implementa integralmente todos os critérios dessa política: alguns dependem de investigação humana, como violações de requisitos de negócio, validade contextual de exceções ou confirmação de vulnerabilidades. Identifique quais critérios são automatizados e quais exigem julgamento humano.</p>
+
+              <h4>6.5 Limitações do ambiente GitHub</h4>
+              <p>Uma verificação reprovada não implica necessariamente um bloqueio técnico do merge. O bloqueio efetivo depende das configurações de proteção do repositório e dos recursos disponíveis no plano utilizado. Independentemente dessa limitação, o merge permanece proibido nesta atividade didática.</p>
+
+              <div class="e5-evid">
+                <div class="e5-box-label">Evidências esperadas</div>
+                <ul><li>Seções 4 (Security Gate) e 5 (Avaliação crítica) de <code>entregas/05_pipeline.md</code> preenchidas.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 7 -->
+          <details class="e5-step" id="e5-passo-7">
+            <summary><span class="e5-step-num">7</span> Realizar a revisão de segurança do Pull Request <span class="e5-step-mom">Momento 2</span></summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> investigar o código modificado no contexto dos requisitos de segurança, inclusive condições que o pipeline não sinalizou.</p>
+
+              <h4>7.1 Investigar o código modificado</h4>
+              <ol>
+                <li>Retorne ao Pull Request.</li>
+                <li>Acesse <strong>Files changed</strong>.</li>
+                <li>Identifique os arquivos modificados.</li>
+                <li>Compare o código anterior com o código proposto.</li>
+                <li>Relacione as alterações aos requisitos de segurança da aplicação.</li>
+                <li>Investigue as ocorrências produzidas pelo pipeline.</li>
+                <li>Procure condições relevantes que não foram sinalizadas.</li>
+              </ol>
+              <p>Não limite a revisão às linhas destacadas pelo Semgrep. Considere o contexto das funções, das camadas e dos controles existentes.</p>
+
+              <h4>7.2 Perguntas para orientar a investigação</h4>
+              <ul>
+                <li>A alteração respeita os requisitos de autenticação e autorização?</li>
+                <li>O isolamento entre organizações permanece preservado?</li>
+                <li>Os campos recebidos são adequadamente tratados?</li>
+                <li>Existem operações sensíveis que precisam de investigação?</li>
+                <li>Os estados e transições de negócio são respeitados?</li>
+                <li>As evidências disponíveis sustentam as conclusões?</li>
+                <li>Existem condições que o pipeline não consegue avaliar automaticamente?</li>
+              </ul>
+
+              <h4>7.3 Avaliar o risco</h4>
+              <p>Para as condições relevantes identificadas, considere:</p>
+              <ul>
+                <li>Possibilidade contextual de exploração.</li>
+                <li>Impacto.</li>
+                <li>Exposição.</li>
+                <li>Acesso necessário.</li>
+                <li>Controles existentes.</li>
+                <li>Confiança nas evidências.</li>
+              </ul>
+              <p>Utilize como referência pedagógica a <a href="../aulas/aula-05.html#visual-3">matriz qualitativa de risco da Aula 5</a> (slide Central de priorização). Não atribua um risco definitivo quando faltarem informações essenciais.</p>
+              <div class="e5-box">
+                <div class="e5-box-label">Quatro informações diferentes</div>
+                <p><strong>Classificação</strong> indica o que o achado é (por exemplo, vulnerabilidade confirmada ou inconclusivo). <strong>Risco</strong> combina possibilidade de exploração e impacto. <strong>Confiança</strong> indica quanto as evidências sustentam a avaliação. <strong>Prioridade de tratamento</strong> é uma decisão posterior, que considera também esforço e contexto.</p>
+              </div>
+
+              <h4>7.4 Consolidar os achados específicos do PR</h4>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl e5-tbl-larga">
+                  <thead><tr><th>ID</th><th>Arquivo e linha</th><th>Alteração investigada</th><th>RN</th><th>Evidência</th><th>Classificação</th><th>Risco</th><th>Encaminhamento</th></tr></thead>
+                  <tbody>
+                    <tr><td>PR-01</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Mantenha os achados do PR (<code>PR-XX</code>) separados daqueles produzidos nas etapas anteriores (<code>A-XX</code>). Quando existir relação com um achado anterior, registre a associação sem misturar as versões do código analisadas.</p>
+
+              <h4>7.5 Utilização de IA como apoio</h4>
+              <p>A inteligência artificial pode ser utilizada como apoio complementar, após a investigação inicial da equipe.</p>
+              <div class="e5-prompt-label">Prompt sugerido</div>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code>Estou realizando uma revisão de segurança de um Pull
+Request didático de uma API construída com TypeScript,
+Express, Prisma e Zod.
+
+Vou fornecer os requisitos de segurança aplicáveis,
+trechos autorizados das alterações propostas e resultados
+reais produzidos pelo pipeline.
+
+Ajude-me a:
+
+1. Identificar condições que precisam de investigação.
+2. Relacionar as alterações aos requisitos de segurança.
+3. Diferenciar ocorrências automatizadas de vulnerabilidades
+   efetivamente sustentadas pelas evidências.
+4. Identificar possíveis limitações das análises.
+5. Revisar criticamente a decisão produzida pelo Security Gate.
+6. Indicar verificações complementares necessárias.
+
+Separe fatos, hipóteses e informações ausentes.
+
+Não invente arquivos, resultados de execução ou evidências.
+
+Não assuma que um pipeline bem-sucedido comprova
+a segurança do código.</code></pre>
+              </div>
+              <div class="e5-box">
+                <div class="e5-box-label">Cuidados</div>
+                <p>Valide as sugestões da IA antes de utilizá-las na decisão da equipe. Não compartilhe segredos, tokens, dados reais ou código cuja divulgação não esteja autorizada. Essa interação é opcional e não constitui uma entrega adicional.</p>
+              </div>
+
+              <div class="e5-evid">
+                <div class="e5-box-label">Evidências esperadas</div>
+                <ul><li>Seção 5 (Achados específicos do Pull Request) de <code>entregas/05_matriz.md</code> preenchida.</li></ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- PASSO 8 -->
+          <details class="e5-step" id="e5-passo-8">
+            <summary><span class="e5-step-num">8</span> Registrar a decisão de segurança <span class="e5-step-mom">Momento 2</span></summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> formular e registrar a decisão da equipe sobre o Pull Request, sustentada pelas evidências reunidas.</p>
+
+              <h4>8.1 Diferenciar duas decisões</h4>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Decisão</th><th>Responsável</th></tr></thead>
+                  <tbody>
+                    <tr><td>Resultado automatizado do Security Gate</td><td>Script e política configurada</td></tr>
+                    <tr><td>Decisão de revisão do Pull Request</td><td>Equipe responsável pela investigação</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>As duas decisões podem divergir. Um pipeline pode concluir com sucesso e a equipe identificar uma violação de autorização não coberta pelas regras. Uma verificação também pode falhar por um problema operacional que não representa uma vulnerabilidade confirmada. Para revisar esse raciocínio, consulte o slide <a href="../aulas/aula-05.html#interacao-3">Central de decisão de segurança</a>.</p>
+
+              <h4>8.2 Registrar uma revisão no GitHub</h4>
+              <ol>
+                <li>Acesse <strong>Files changed</strong>.</li>
+                <li>Selecione <strong>Review changes</strong>.</li>
+                <li>Escreva uma justificativa fundamentada.</li>
+                <li>Selecione a modalidade de revisão adequada.</li>
+                <li>Submeta a revisão.</li>
+              </ol>
+              <div class="e5-tbl-wrap">
+                <table class="e5-tbl">
+                  <thead><tr><th>Modalidade</th><th>Quando utilizar</th></tr></thead>
+                  <tbody>
+                    <tr><td>Comment</td><td>Registrar observações ou solicitar informações adicionais, sem aprovar</td></tr>
+                    <tr><td>Approve</td><td>Indicar que os critérios de revisão considerados foram atendidos</td></tr>
+                    <tr><td>Request changes</td><td>Solicitar alterações diante de condições impeditivas</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>A modalidade escolhida deve ser sustentada pelas evidências.</p>
+
+              <h4>8.3 Modelo de revisão</h4>
+              <p>Copie o modelo, preencha-o e utilize-o como texto da revisão no GitHub. Não é necessário repetir o mesmo texto em outros lugares: o arquivo <code>05_pipeline.md</code> pode apenas referenciar o link da revisão.</p>
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code class="language-markdown">## Revisão de segurança
+
+### Identificação
+
+- Equipe:
+- Pull Request:
+- Commit investigado:
+- Execução do pipeline:
+
+### Resultados das verificações automatizadas
+
+- Situação do workflow:
+- Resultado do Semgrep:
+- Resultado do Security Gate:
+- Critérios acionados:
+- Limitações:
+
+### Investigação manual
+
+- Alterações relevantes:
+- Requisitos de segurança investigados:
+- Evidências encontradas:
+- Condições não avaliadas pelo pipeline:
+
+### Achados relevantes
+
+| ID | Arquivo/linha | Condição | Requisito | Classificação |
+|---|---|---|---|---|
+
+### Decisão da equipe
+
+- Modalidade de revisão escolhida:
+- Justificativa:
+- Informações ou alterações necessárias:
+
+### Limitações da investigação
+
+- </code></pre>
+              </div>
+
+              <div class="e5-alerta" role="note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <p>Submeter uma revisão não significa realizar o merge. O Pull Request deverá permanecer aberto.</p>
+              </div>
+
+              <div class="e5-evid">
+                <div class="e5-box-label">Evidências esperadas</div>
+                <ul>
+                  <li>Revisão submetida no Pull Request.</li>
+                  <li>Seções 6 (Decisão da equipe) e 7 (Encaminhamentos) de <code>entregas/05_pipeline.md</code>, com o link da revisão.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <h3 id="e5-registros">Registros da Etapa 5</h3>
+          <p>Preserve os dois arquivos de acompanhamento estabelecidos no laboratório. Eles devem ficar disponíveis no repositório da equipe e integram o acompanhamento contínuo do projeto; não há uma terceira entrega.</p>
+          <div class="e5-tbl-wrap">
+            <table class="e5-tbl">
+              <thead><tr><th>Arquivo</th><th>Finalidade</th></tr></thead>
               <tbody>
-                <tr><td>A-XX</td><td>RN-XX</td><td>Encontrou / não</td><td>Alertou / não / N/A</td><td>Alertou / não / N/A</td><td>Sugeriu / não</td><td>Confirmado / hipótese / inconclusivo</td><td>Contexto e limitações</td></tr>
+                <tr><td><code>entregas/05_matriz.md</code></td><td>Consolidar as contribuições das técnicas utilizadas e os achados investigados</td></tr>
+                <tr><td><code>entregas/05_pipeline.md</code></td><td>Documentar a análise do pipeline, do Security Gate e da decisão da equipe</td></tr>
               </tbody>
             </table>
           </div>
+          <p>Evite duplicar conteúdo entre os dois registros: utilize referências cruzadas (por exemplo, citar <code>PR-01</code> em <code>05_pipeline.md</code> sem repetir sua descrição). A revisão realizada diretamente no Pull Request deve ser referenciada em <code>05_pipeline.md</code>.</p>
 
-          <div class="q exemplo">
-            <p class="rot">Exemplo hipotético</p>
-            <p>Uma falha de autorização por propriedade pode ser percebida ao comparar o service com uma regra do negócio, mas passar sem alerta em uma regra Semgrep que procura apenas SQL inseguro. Isso não significa que o Semgrep tenha "errado": o conjunto de regras, o modelo de análise e o objetivo da ferramenta podem não cobrir aquela política. A matriz deve explicar esses limites, não criar um ranking absoluto entre ferramentas.</p>
+          <details class="e5-step" id="e5-modelo-matriz">
+            <summary><span class="e5-step-num">M</span> Modelo de <code>05_matriz.md</code></summary>
+            <div class="e5-corpo">
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code class="language-markdown"># Etapa 5 | Matriz comparativa
+
+## 1. Identificação
+
+- Equipe:
+- Repositório:
+
+## 2. Evidências utilizadas
+
+| Abordagem | Commit | Escopo | Evidência | Situação |
+|---|---|---|---|---|
+| Manual | | | | |
+| Semgrep | | | | |
+| CodeQL (originais e adaptadas) | | | | |
+
+## 3. Matriz consolidada
+
+| ID | RN | Condição | Manual | Semgrep | CodeQL | Classificação | Justificativa |
+|---|---|---|---|---|---|---|---|
+
+## 4. Comparação entre abordagens
+
+- Contribuições da revisão manual:
+- Contribuições do Semgrep:
+- Contribuições do CodeQL:
+- Contribuições complementares da IA (apoio ao CodeQL, quando utilizada):
+- Divergências:
+- Limitações:
+
+## 5. Achados específicos do Pull Request
+
+- URL do PR:
+- Commit analisado:
+
+| ID | Arquivo/linha | Condição | RN | Evidência | Classificação | Risco | Encaminhamento |
+|---|---|---|---|---|---|---|---|
+
+## 6. Conclusão
+
+- Complementaridade entre as abordagens:
+- Limitações da análise automatizada:
+- Investigações que precisam continuar:</code></pre>
+              </div>
+            </div>
+          </details>
+
+          <details class="e5-step" id="e5-modelo-pipeline">
+            <summary><span class="e5-step-num">M</span> Modelo de <code>05_pipeline.md</code></summary>
+            <div class="e5-corpo">
+              <div class="pre-wrap">
+                <button class="copy-btn" type="button">Copiar</button>
+                <pre><code class="language-markdown"># Etapa 5 | Pipeline de segurança
+
+## 1. Identificação
+
+- Equipe:
+- Repositório:
+- URL do Pull Request:
+- Branch de origem:
+- Branch de destino:
+- Commit base:
+- Commit proposto:
+- Commit efetivamente analisado:
+- URL da execução do workflow:
+
+## 2. Configuração do workflow
+
+- Arquivo:
+- Gatilhos:
+- Permissões:
+- Ambiente de execução:
+- Jobs e steps:
+- Ferramentas utilizadas:
+- Dependências:
+- Tratamento de falhas:
+
+## 3. Evidências da execução
+
+| Verificação | Situação | Resultado | Evidência |
+|---|---|---|---|
+
+## 4. Security Gate
+
+- Política utilizada:
+- Decisão automatizada:
+- Critérios acionados:
+- Justificativas:
+- Falhas operacionais:
+- Limitações:
+
+## 5. Avaliação crítica
+
+- Critérios automatizados:
+- Critérios que exigem revisão humana:
+- Condições não avaliadas:
+- Adequação da decisão automatizada:
+
+## 6. Decisão da equipe
+
+- Modalidade de revisão escolhida:
+- Justificativa:
+- Referência aos achados:
+- Link da revisão registrada no GitHub:
+
+## 7. Encaminhamentos
+
+- Problemas que precisam de tratamento:
+- Investigações pendentes:
+- Limitações:</code></pre>
+              </div>
+            </div>
+          </details>
+
+          <h3 id="e5-limitacoes">Limitações operacionais</h3>
+          <div class="e5-tbl-wrap">
+            <table class="e5-tbl">
+              <thead><tr><th>Situação</th><th>Orientação</th></tr></thead>
+              <tbody>
+                <tr><td>Pull Request ainda não disponibilizado</td><td>Utilize as orientações do professor e não crie outro PR por conta própria</td></tr>
+                <tr><td>Workflow não executado</td><td>Registre a situação e consulte o professor</td></tr>
+                <tr><td>Workflow em execução</td><td>Aguarde a conclusão para interpretar seus resultados</td></tr>
+                <tr><td>Falha operacional</td><td>Investigue os logs e registre a causa disponível</td></tr>
+                <tr><td>Artefato indisponível</td><td>Utilize as evidências restantes e documente a limitação</td></tr>
+                <tr><td>CodeQL indisponível no pipeline</td><td>Utilize evidências autorizadas da Etapa 4, identificando sua origem</td></tr>
+                <tr><td>Ausência de permissão para registrar revisão</td><td>Preserve a decisão no registro de acompanhamento e comunique ao professor</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="e5-box">
+            <div class="e5-box-label">Atenção</div>
+            <p>Não habilite recursos pagos nem modifique permissões dos repositórios. Execução indisponível não equivale a zero ocorrências. Quando o professor fornecer evidências alternativas, registre sua origem e não as apresente como resultados produzidos pelo próprio repositório.</p>
           </div>
 
-          <h3>Percurso CI/CD</h3>
-          <p>Um pipeline pode compilar, executar testes e aplicar regras automáticas em uma branch ou Pull Request. A automatização não elimina a necessidade de revisar os resultados. Se um alerta for considerado bloqueante, o critério precisa ser justificável: gravidade, confiança, alcance e política adotada.</p>
+          <h3 id="e5-checklist-titulo">Checklist de conclusão</h3>
+          <p>Uso exclusivamente organizacional: as marcações ficam apenas no seu navegador, não são enviadas e não atribuem nota.</p>
+          <p class="e5-check-grupo">Consolidação</p>
+          <ul class="e5-checklist" id="e5-checklist">
+            <li><label><input type="checkbox"> Reuni as evidências das etapas anteriores.</label></li>
+            <li><label><input type="checkbox"> Consolidei os achados e eliminei duplicidades.</label></li>
+            <li><label><input type="checkbox"> Registrei o escopo e a versão das investigações.</label></li>
+          </ul>
+          <p class="e5-check-grupo">Auditoria do Pull Request</p>
+          <ul class="e5-checklist">
+            <li><label><input type="checkbox"> Acessei o Pull Request didático.</label></li>
+            <li><label><input type="checkbox"> Identifiquei as alterações propostas.</label></li>
+            <li><label><input type="checkbox"> Investiguei a configuração do workflow.</label></li>
+            <li><label><input type="checkbox"> Consultei as verificações automatizadas.</label></li>
+            <li><label><input type="checkbox"> Investiguei os logs e relatórios disponíveis.</label></li>
+            <li><label><input type="checkbox"> Interpretei os critérios e a decisão do Security Gate.</label></li>
+            <li><label><input type="checkbox"> Realizei a revisão manual das alterações.</label></li>
+            <li><label><input type="checkbox"> Identifiquei limitações das ferramentas.</label></li>
+            <li><label><input type="checkbox"> Avaliei os riscos relacionados aos achados.</label></li>
+            <li><label><input type="checkbox"> Formulei uma decisão de segurança fundamentada.</label></li>
+            <li><label><input type="checkbox"> Registrei a revisão no GitHub ou a alternativa autorizada.</label></li>
+            <li><label><input type="checkbox"> Preservei o Pull Request sem realizar merge.</label></li>
+          </ul>
+          <p class="e5-check-grupo">Registros e entrega</p>
+          <ul class="e5-checklist">
+            <li><label><input type="checkbox"> Atualizei os registros <code>05_matriz.md</code> e <code>05_pipeline.md</code>.</label></li>
+            <li><label><input type="checkbox"> Disponibilizei o arquivo <code>05_matriz.md</code> no repositório.</label></li>
+            <li><label><input type="checkbox"> Disponibilizei o arquivo <code>05_pipeline.md</code> no repositório.</label></li>
+            <li><label><input type="checkbox"> Registrei a referência à revisão realizada no Pull Request.</label></li>
+            <li><label><input type="checkbox"> Registrei a conclusão da etapa no formulário de Entregas Contínuas.</label></li>
+          </ul>
+          <p class="e5-check-prog" id="e5-check-prog" aria-live="polite">0 de 20 itens marcados.</p>
 
-          <p><strong>Fluxo conceitual:</strong> mudança de código &rarr; Pull Request &rarr; build/testes &rarr; análise estática &rarr; triagem dos alertas &rarr; decisão técnica &rarr; merge ou correção adicional.</p>
+          <div class="e5-transicao">
+            <h3>Da decisão de segurança ao tratamento dos achados</h3>
+            <p>Nesta etapa, sua equipe investigou como análises de segurança podem ser automatizadas e como seus resultados contribuem para decisões sobre alterações de código.</p>
+            <p>A investigação também demonstrou que a revisão contextual continua necessária, especialmente diante de requisitos de negócio e condições que não são plenamente cobertas pelas ferramentas.</p>
+            <p>Na <a href="#etapa-6">Etapa 6</a>, avançaremos para o tratamento das vulnerabilidades identificadas, a investigação das causas, a validação de correções, os testes de segurança e a prevenção de regressões.</p>
+            <p>Preserve as evidências, os registros e as decisões produzidas nesta atividade. Não inicie a implementação das correções nesta etapa.</p>
+          </div>
 
-          <p>Na atividade prática, utilize o workflow efetivamente disponibilizado para esta etapa. O arquivo de exemplo não precisa estar presente na distribuição inicial. Documente o que foi executado na conta e plano GitHub disponíveis; se o workflow não rodar, registre a limitação e analise o fluxo teórico ou um resultado fornecido, sem afirmar que ocorreu uma execução.</p>
-
-          <h3>O registro esperado</h3>
-          <p>Em <code>entregas/05_matriz.md</code>, guarde a matriz deduplicada com as justificativas. Em <code>entregas/05_pipeline.md</code>, descreva o workflow, gatilhos, comandos, resultados observados e política proposta para tratar alertas. Não utilize "todos os checks verdes" como prova de ausência de vulnerabilidades.</p>
-
-          <h3>Critérios de conclusão</h3>
-          <p>A matriz permite compreender as contribuições e omissões de cada método, separa "não sinalizado" de "não executado" e apresenta critérios coerentes de priorização e integração de verificações ao processo de desenvolvimento.</p>
+          <div class="e5-registro" id="e5-registro">
+            <h3>Registro de conclusão da etapa</h3>
+            <p>Após concluir as atividades desta etapa, atualize os registros de acompanhamento no repositório da sua equipe e registre a entrega por meio do formulário de Registro de Entregas Contínuas da disciplina.</p>
+            <p>Certifique-se de que os arquivos produzidos e as evidências da investigação estejam disponíveis para consulta pelo professor.</p>
+            <a class="e5-cta" href="https://forms.gle/JUs1kM9B6HjSQ43B8" target="_blank" rel="noopener">Registrar entrega da Etapa 5
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
 
         </div>
       </article>
+
+      <script>
+      (function () {
+        var e5 = document.getElementById('etapa-5');
+        if (!e5) return;
+        var boxes = e5.querySelectorAll('.e5-checklist input[type="checkbox"]');
+        var prog = document.getElementById('e5-check-prog');
+        function atualizar() {
+          var n = 0;
+          boxes.forEach(function (b) { if (b.checked) n++; });
+          if (prog) prog.textContent = n + ' de ' + boxes.length + ' itens marcados.';
+        }
+        boxes.forEach(function (b) { b.addEventListener('change', atualizar); });
+        atualizar();
+      })();
+      </script>
+
     </section>
 
     <!-- SEÇÃO 12: ETAPA 6 -->
@@ -4231,11 +5176,11 @@ e para a investigação do código?</code></pre>
           <h3>Modelo 3. Matriz de comparação de métodos</h3>
           <div class="pre-wrap">
             <button class="copy-btn" type="button">Copiar</button>
-            <pre><code class="language-markdown">| Achado | RN | Manual | Semgrep | CodeQL | IA | Status | Explicação |
-|---|---|---|---|---|---|---|---|
-| A-01 | RN-XX | ... | ... | ... | ... | Hipótese | ... |</code></pre>
+            <pre><code class="language-markdown">| Achado | RN | Manual | Semgrep | CodeQL | Status | Explicação |
+|---|---|---|---|---|---|---|
+| A-01 | RN-XX | ... | ... | ... | Hipótese | ... |</code></pre>
           </div>
-          <p>Adote uma legenda consistente: <code>identificou</code>, <code>não sinalizou</code>, <code>não executado</code>, <code>não aplicável</code> ou <code>inconclusivo</code>. Essa diferenciação impede interpretações erradas sobre a cobertura da técnica.</p>
+          <p>Adote uma legenda consistente: <code>identificou</code>, <code>não sinalizou</code>, <code>não executado</code>, <code>não aplicável</code> ou <code>inconclusivo</code>. Essa diferenciação impede interpretações erradas sobre a cobertura da técnica. A coluna CodeQL abrange as consultas originais e as adaptadas com apoio da IA; contribuições da IA, quando houver, são registradas na explicação.</p>
 
           <h3>Modelo 4. Comparação antes/depois</h3>
           <div class="pre-wrap">
