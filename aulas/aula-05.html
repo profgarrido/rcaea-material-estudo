@@ -2932,6 +2932,7 @@ renderRecord(0);
 #conceito-3 .tt{border-bottom:1px dashed var(--muted);cursor:help;position:relative;display:inline}
 #conceito-3 .tt-box{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.77rem;line-height:1.5;color:var(--ink-2);white-space:normal;min-width:160px;max-width:230px;z-index:100;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 #conceito-3 .tt:hover .tt-box,#conceito-3 .tt:focus-within .tt-box{opacity:1}
+#conceito-3 .tt-box.tt-fixed{position:fixed;bottom:auto;transform:none;z-index:9000}
 #conceito-3 .c3-box{background:var(--sunk);border-radius:12px;padding:16px 20px}
 #conceito-3 .c3-box h4{margin:0 0 8px;font-size:.95rem;font-weight:700;color:var(--ink)}
 #conceito-3 .c3-box p{margin:0 0 8px;font-size:.9rem;color:var(--ink-2);line-height:1.6}
@@ -3507,6 +3508,35 @@ renderRecord(0);
     });
     btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click();}});
   });
+})();
+</script>
+<script>
+/* Tooltips do C3 com posição fixa: escapam do overflow da tabela e ficam acima das demais camadas */
+(function(){
+  var active=null;
+  function place(tt){
+    var box=tt.querySelector('.tt-box');if(!box)return;
+    box.classList.add('tt-fixed');
+    var r=tt.getBoundingClientRect(),bw=box.offsetWidth,bh=box.offsetHeight;
+    var vw=document.documentElement.clientWidth,vh=window.innerHeight;
+    var left=r.left+r.width/2-bw/2;
+    if(left+bw>vw-8)left=vw-bw-8;if(left<8)left=8;
+    var top=r.top-bh-6;
+    if(top<8)top=r.bottom+6;
+    if(top+bh>vh-8)top=Math.max(8,vh-bh-8);
+    box.style.left=left+'px';box.style.top=top+'px';
+    active=tt;
+  }
+  function clear(tt){if(active===tt)active=null;}
+  /* Delegação no documento: o slide pode ser recriado ou movido por outros scripts */
+  function on(type,fn){document.addEventListener(type,function(e){var tt=e.target&&e.target.closest&&e.target.closest('#conceito-3 .tt');if(tt)fn(tt,e);});}
+  on('mouseover',function(tt){if(active!==tt)place(tt);});
+  on('focusin',function(tt){place(tt);});
+  on('mouseout',function(tt,e){if(!tt.contains(e.relatedTarget))clear(tt);});
+  on('focusout',function(tt){clear(tt);});
+  function refresh(){if(active)place(active);}
+  window.addEventListener('scroll',refresh,{passive:true,capture:true});
+  window.addEventListener('resize',refresh);
 })();
 </script>
 </section>
@@ -8529,7 +8559,7 @@ $&#123;&#123; needs.codeql.result &#125;&#125;</pre>
 #visual-3 .v3-trans strong{color:var(--orange-ink)}
 /* Tooltips */
 #visual-3 .tt{border-bottom:1px dashed var(--muted);cursor:help;position:relative;display:inline}
-#visual-3 .tt-box{position:absolute;bottom:calc(100%+6px);left:50%;transform:translateX(-50%);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.77rem;line-height:1.5;color:var(--ink-2);white-space:normal;min-width:160px;max-width:230px;z-index:100;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+#visual-3 .tt-box{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.77rem;line-height:1.5;color:var(--ink-2);white-space:normal;min-width:160px;max-width:230px;z-index:100;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 #visual-3 .tt:hover .tt-box,#visual-3 .tt:focus-within .tt-box{opacity:1}
 </style>
 <div class="wrap pilha">
