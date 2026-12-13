@@ -210,8 +210,8 @@
       <li><a href="#etapa-3">Etapa 3: Semgrep e SAST</a></li>
       <li><a href="#etapa-4">Etapa 4: CodeQL e IA</a></li>
       <li><a href="#etapa-5">Etapa 5: automatização e decisão</a></li>
-      <li><a href="#etapa-6">Etapa 6: correção e auditoria</a></li>
-      <li><a href="#entregas">Entregas formais</a></li>
+      <li><a href="#etapa-6">Etapa 6: consolidação e defesa</a></li>
+      <li><a href="#entregas">Registros e defesa</a></li>
       <li><a href="#avaliacao">Como será avaliado</a></li>
       <li><a href="#modelos">Modelos de evidência</a></li>
       <li><a href="#duvidas">Dúvidas frequentes</a></li>
@@ -237,7 +237,7 @@
         <li><a href="#etapa-4">Etapa 4</a></li>
         <li><a href="#etapa-5">Etapa 5</a></li>
         <li><a href="#etapa-6">Etapa 6</a></li>
-        <li><a href="#entregas">Entregas formais</a></li>
+        <li><a href="#entregas">Registros e defesa</a></li>
         <li><a href="#avaliacao">Como será avaliado</a></li>
         <li><a href="#modelos">Modelos de evidência</a></li>
         <li><a href="#duvidas">Dúvidas frequentes</a></li>
@@ -274,7 +274,7 @@
           <h3>Do código à evidência</h3>
           <p>Você participará de uma auditoria de segurança de uma API REST utilizada por empresas fictícias para registrar, consultar, alterar e aprovar pedidos. O sistema já existe, possui funcionalidades implementadas e uma arquitetura organizada. Seu desafio não é desenvolver uma aplicação do zero, mas <strong>investigar como o código aplica as regras de segurança</strong>, identificar problemas ou hipóteses, comparar métodos de análise e demonstrar a efetividade de correções selecionadas.</p>
 
-          <p>A investigação acontecerá progressivamente. Você começará pela leitura humana do código, passará por ferramentas de análise estática, examinará fluxos de dados e respostas assistidas por IA e terminará com uma auditoria integrada. Ao longo do caminho, será necessário justificar suas conclusões com evidências. Um alerta de ferramenta pode indicar uma pista, mas não substitui a compreensão do contexto nem comprova, sozinho, que houve uma exploração.</p>
+          <p>A investigação acontecerá progressivamente. Você começará pela leitura humana do código, passará por ferramentas de análise estática, examinará fluxos de dados com apoio de IA, investigará um pipeline de segurança e terminará com a defesa técnica da auditoria. Ao longo do caminho, será necessário justificar suas conclusões com evidências. Um alerta de ferramenta pode indicar uma pista, mas não substitui a compreensão do contexto nem comprova, sozinho, que houve uma exploração.</p>
 
           <div class="tab">
             <table>
@@ -297,18 +297,16 @@
           </div>
 
           <h3>O que você deverá ser capaz de demonstrar</h3>
-          <p>Ao final do percurso, espera-se que você consiga explicar uma regra de segurança, localizar os componentes de código responsáveis por ela, indicar se existe evidência de descumprimento, comparar resultados entre técnicas manuais e automatizadas e comunicar uma correção com seus testes e limitações. A qualidade do trabalho é medida pela coerência do raciocínio e pela rastreabilidade da análise, não pela quantidade de alertas encontrados.</p>
+          <p>Ao final do percurso, espera-se que você consiga explicar uma regra de segurança, localizar os componentes de código responsáveis por ela, indicar se existe evidência de descumprimento, comparar resultados entre técnicas manuais e automatizadas, priorizar riscos, fundamentar decisões de segurança, compreender estratégias de tratamento e validação e comunicar e defender os resultados. A qualidade do trabalho é medida pela coerência do raciocínio e pela rastreabilidade da análise, não pela quantidade de alertas encontrados.</p>
 
           <p><strong>Fluxo do projeto:</strong></p>
           <div class="fluxo-projeto">
-            <span>compreender o sistema</span><span class="seta">→</span>
-            <span>registrar hipóteses</span><span class="seta">→</span>
-            <span>revisar manualmente</span><span class="seta">→</span>
-            <span>executar/interpretar SAST</span><span class="seta">→</span>
-            <span>analisar fluxo e IA</span><span class="seta">→</span>
-            <span>comparar técnicas</span><span class="seta">→</span>
-            <span>corrigir e validar</span><span class="seta">→</span>
-            <span>comunicar resultados</span>
+            <span>reconhecer</span><span class="seta">→</span>
+            <span>investigar</span><span class="seta">→</span>
+            <span>analisar</span><span class="seta">→</span>
+            <span>comparar</span><span class="seta">→</span>
+            <span>decidir</span><span class="seta">→</span>
+            <span>defender</span>
           </div>
 
           <div class="destinos">
@@ -689,12 +687,12 @@ Authorization: Bearer &lt;TOKEN_RETORNADO_PELO_LOGIN&gt;</code></pre>
       <div class="abre">
         <p class="eyebrow">Percurso</p>
         <h2>Percurso das seis etapas</h2>
-        <p class="enc">O mesmo projeto percorrido em seis etapas progressivas, com duas entregas formais no Moodle.</p>
+        <p class="enc">O mesmo projeto percorrido em seis etapas progressivas, encerradas com a defesa técnica da auditoria.</p>
       </div>
       <article class="cap">
         <div class="pagina">
 
-          <p>Você utilizará o mesmo projeto nas seis etapas. Os registros intermediários são partes do trabalho contínuo, <strong>não seis trabalhos com notas independentes</strong>. Existem <strong>duas entregas formais</strong>: uma revisão manual parcial e uma auditoria final integrada. Consulte os prazos e as instruções oficiais no Moodle.</p>
+          <p>Você utilizará o mesmo projeto nas seis etapas. Os registros intermediários são partes do trabalho contínuo, <strong>não seis trabalhos com notas independentes</strong>. As Etapas 1 a 5 produzem os registros do trabalho, conforme as orientações de cada etapa. A Etapa 6 é a <strong>defesa técnica</strong> desses resultados no último encontro, sem novo arquivo obrigatório.</p>
 
           <div class="tab">
             <table>
@@ -707,7 +705,7 @@ Authorization: Bearer &lt;TOKEN_RETORNADO_PELO_LOGIN&gt;</code></pre>
                 <tr><td><strong>3</strong></td><td>Executar Semgrep, triar resultados e experimentar uma regra própria</td><td><code>entregas/03_semgrep.md</code></td></tr>
                 <tr><td><strong>4</strong></td><td>Investigar fluxo de dados com CodeQL e adaptar consultas com apoio de IA</td><td><code>entregas/04_fluxo_codeql.md</code></td></tr>
                 <tr><td><strong>5</strong></td><td>Consolidar evidências, investigar o pipeline de segurança de um Pull Request didático e fundamentar uma decisão</td><td><code>entregas/05_matriz.md</code> e <code>entregas/05_pipeline.md</code></td></tr>
-                <tr><td><strong>6</strong></td><td>Corrigir, validar, analisar risco residual e concluir auditoria</td><td><code>entregas/06_relatorio_final.md</code></td></tr>
+                <tr><td><strong>6</strong></td><td>Consolidar os conhecimentos e defender tecnicamente a auditoria</td><td>Defesa técnica dos resultados das Etapas 1 a 5, sem novo arquivo obrigatório.</td></tr>
               </tbody>
             </table>
           </div>
@@ -742,8 +740,8 @@ Authorization: Bearer &lt;TOKEN_RETORNADO_PELO_LOGIN&gt;</code></pre>
             </a>
             <a class="etapa-card" href="#etapa-6">
               <span class="num-etapa">6</span>
-              <h3>Correção e auditoria</h3>
-              <p>Corrigir, validar, avaliar risco residual e consolidar o relatório final.</p>
+              <h3>Consolidação e defesa</h3>
+              <p>Retomar as evidências produzidas e defender tecnicamente os resultados da auditoria.</p>
             </a>
           </div>
 
@@ -3964,140 +3962,146 @@ Preencha quando os prompts de auditoria forem utilizados.
         #etapa-5 .pagina { min-width:0; max-width:100%; }
         #etapa-5 .pre-wrap, #etapa-5 pre { max-width:100%; }
         #etapa-5 pre { overflow-x:auto; }
-        #etapa-5 .e5-tbl-wrap { overflow-x:auto; margin:.75rem 0; }
-        #etapa-5 .e5-tbl { width:100%; border-collapse:collapse; font-size:.9rem; }
-        #etapa-5 .e5-tbl th {
+        :is(#etapa-5,#etapa-6) .e5-tbl-wrap { overflow-x:auto; margin:.75rem 0; }
+        :is(#etapa-5,#etapa-6) .e5-tbl { width:100%; border-collapse:collapse; font-size:.9rem; }
+        :is(#etapa-5,#etapa-6) .e5-tbl th {
           text-align:left; padding:.4rem .6rem;
           background:var(--sunk); color:var(--ink); border-bottom:1.5px solid var(--line);
         }
-        #etapa-5 .e5-tbl td { padding:.4rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
-        #etapa-5 .e5-tbl tr:last-child td { border-bottom:none; }
-        #etapa-5 .e5-tbl code { font-size:.82rem; white-space:nowrap; }
-        #etapa-5 .e5-tbl.e5-tbl-larga { min-width:760px; }
+        :is(#etapa-5,#etapa-6) .e5-tbl td { padding:.4rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+        :is(#etapa-5,#etapa-6) .e5-tbl tr:last-child td { border-bottom:none; }
+        :is(#etapa-5,#etapa-6) .e5-tbl code { font-size:.82rem; white-space:nowrap; }
+        :is(#etapa-5,#etapa-6) .e5-tbl.e5-tbl-larga { min-width:760px; }
 
         /* caixas de destaque */
-        #etapa-5 .e5-box {
+        :is(#etapa-5,#etapa-6) .e5-box {
           border-left:3px solid var(--orange); background:var(--orange-soft);
           border-radius:0 .5rem .5rem 0; padding:.6rem 1rem; margin:.75rem 0;
         }
-        #etapa-5 .e5-box p { margin:0; }
-        #etapa-5 .e5-box p + p { margin-top:.4rem; }
-        #etapa-5 .e5-box-label {
+        :is(#etapa-5,#etapa-6) .e5-box p { margin:0; }
+        :is(#etapa-5,#etapa-6) .e5-box p + p { margin-top:.4rem; }
+        :is(#etapa-5,#etapa-6) .e5-box-label {
           font-size:.75rem; font-weight:700; text-transform:uppercase;
           letter-spacing:.06em; color:var(--orange-ink); margin-bottom:.25rem;
         }
-        #etapa-5 .e5-alerta {
+        :is(#etapa-5,#etapa-6) .e5-alerta {
           border:1.5px solid color-mix(in srgb,var(--bad) 45%,transparent); background:var(--bad-soft);
           border-radius:.6rem; padding:.7rem 1rem; margin:.9rem 0; display:flex; gap:.7rem; align-items:flex-start;
         }
-        #etapa-5 .e5-alerta svg { flex-shrink:0; width:20px; height:20px; color:var(--bad); margin-top:.1rem; }
-        #etapa-5 .e5-alerta p { margin:0; color:var(--ink); font-weight:600; }
+        :is(#etapa-5,#etapa-6) .e5-alerta svg { flex-shrink:0; width:20px; height:20px; color:var(--bad); margin-top:.1rem; }
+        :is(#etapa-5,#etapa-6) .e5-alerta p { margin:0; color:var(--ink); font-weight:600; }
 
         /* objetivos */
-        #etapa-5 .e5-objs { list-style:none; padding:0; margin:1rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.75rem; }
-        #etapa-5 .e5-obj { background:var(--surface); border:1.5px solid var(--line); border-radius:.6rem; padding:.8rem .9rem; }
-        #etapa-5 .e5-obj-num { font-family:var(--f-disp); font-weight:700; font-size:1.05rem; color:var(--orange-ink); }
-        #etapa-5 .e5-obj-tit { display:block; font-weight:700; color:var(--ink); margin:.2rem 0 .3rem; line-height:1.3; }
-        #etapa-5 .e5-obj p { margin:0; font-size:.88rem; color:var(--ink-2); line-height:1.45; }
+        :is(#etapa-5,#etapa-6) .e5-objs { list-style:none; padding:0; margin:1rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.75rem; }
+        :is(#etapa-5,#etapa-6) .e5-obj { background:var(--surface); border:1.5px solid var(--line); border-radius:.6rem; padding:.8rem .9rem; }
+        :is(#etapa-5,#etapa-6) .e5-obj-num { font-family:var(--f-disp); font-weight:700; font-size:1.05rem; color:var(--orange-ink); }
+        :is(#etapa-5,#etapa-6) .e5-obj-tit { display:block; font-weight:700; color:var(--ink); margin:.2rem 0 .3rem; line-height:1.3; }
+        :is(#etapa-5,#etapa-6) .e5-obj p { margin:0; font-size:.88rem; color:var(--ink-2); line-height:1.45; }
 
         /* momentos */
-        #etapa-5 .e5-moments { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin:1rem 0; }
-        #etapa-5 .e5-moment { background:var(--surface); border:1.5px solid var(--line); border-radius:.6rem; padding:1rem; }
-        #etapa-5 .e5-moment-num { display:inline-flex; align-items:center; justify-content:center; width:1.8rem; height:1.8rem; border-radius:50%; background:var(--orange); color:#fff; font-weight:700; font-size:.8rem; margin-bottom:.4rem; }
-        #etapa-5 .e5-moment-title { font-weight:700; color:var(--ink); margin:.25rem 0; }
-        #etapa-5 .e5-moment p { margin:0; font-size:.9rem; }
-        #etapa-5 .e5-moment .e5-moment-passos { margin-top:.5rem; font-size:.8rem; color:var(--muted); }
+        :is(#etapa-5,#etapa-6) .e5-moments { display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin:1rem 0; }
+        :is(#etapa-5,#etapa-6) .e5-moment { background:var(--surface); border:1.5px solid var(--line); border-radius:.6rem; padding:1rem; }
+        :is(#etapa-5,#etapa-6) .e5-moment-num { display:inline-flex; align-items:center; justify-content:center; width:1.8rem; height:1.8rem; border-radius:50%; background:var(--orange); color:#fff; font-weight:700; font-size:.8rem; margin-bottom:.4rem; }
+        :is(#etapa-5,#etapa-6) .e5-moment-title { font-weight:700; color:var(--ink); margin:.25rem 0; }
+        :is(#etapa-5,#etapa-6) .e5-moment p { margin:0; font-size:.9rem; }
+        :is(#etapa-5,#etapa-6) .e5-moment .e5-moment-passos { margin-top:.5rem; font-size:.8rem; color:var(--muted); }
 
         /* fluxo com conectores contínuos (vertical) */
-        #etapa-5 .e5-flow { list-style:none; padding:0; margin:1.1rem 0; display:flex; flex-direction:column; align-items:center; }
-        #etapa-5 .e5-flow li { position:relative; display:flex; flex-direction:column; align-items:center; }
-        #etapa-5 .e5-flow .e5-flow-no {
+        :is(#etapa-5,#etapa-6) .e5-flow { list-style:none; padding:0; margin:1.1rem 0; display:flex; flex-direction:column; align-items:center; }
+        :is(#etapa-5,#etapa-6) .e5-flow li { position:relative; display:flex; flex-direction:column; align-items:center; }
+        :is(#etapa-5,#etapa-6) .e5-flow .e5-flow-no {
           background:var(--surface); border:1.5px solid var(--line); border-radius:.55rem;
           padding:.45rem 1rem; font-size:.88rem; color:var(--ink); text-align:center; width:340px; max-width:100%; box-sizing:border-box;
         }
-        #etapa-5 .e5-flow .e5-flow-no small { display:block; font-size:.72rem; color:var(--muted); font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
-        #etapa-5 .e5-flow li.m1 .e5-flow-no { border-color:color-mix(in srgb,var(--orange) 45%,var(--line)); }
-        #etapa-5 .e5-flow li.m2 .e5-flow-no { border-color:var(--orange); background:var(--orange-soft); }
-        #etapa-5 .e5-flow li:not(:last-child)::after {
+        :is(#etapa-5,#etapa-6) .e5-flow .e5-flow-no small { display:block; font-size:.72rem; color:var(--muted); font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+        :is(#etapa-5,#etapa-6) .e5-flow li.m1 .e5-flow-no { border-color:color-mix(in srgb,var(--orange) 45%,var(--line)); }
+        :is(#etapa-5,#etapa-6) .e5-flow li.m2 .e5-flow-no { border-color:var(--orange); background:var(--orange-soft); }
+        :is(#etapa-5,#etapa-6) .e5-flow li:not(:last-child)::after {
           content:''; display:block; width:2px; height:22px; background:var(--muted); margin-bottom:6px;
         }
-        #etapa-5 .e5-flow li:not(:last-child)::before {
+        :is(#etapa-5,#etapa-6) .e5-flow li:not(:last-child)::before {
           content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%);
           border-left:6px solid transparent; border-right:6px solid transparent; border-top:7px solid var(--muted);
         }
         /* fluxo horizontal (arquitetura do pipeline) */
-        #etapa-5 .e5-flow-h { flex-direction:row; flex-wrap:nowrap; justify-content:center; align-items:stretch; }
-        #etapa-5 .e5-flow-h li { flex-direction:row; align-items:center; flex:0 1 auto; min-width:0; }
-        #etapa-5 .e5-flow-h .e5-flow-no { width:auto; padding:.45rem .7rem; font-size:.84rem; }
-        #etapa-5 .e5-flow-h li:not(:last-child)::after { width:20px; height:2px; margin:0 7px 0 0; flex-shrink:0; }
-        #etapa-5 .e5-flow-h li:not(:last-child)::before {
+        :is(#etapa-5,#etapa-6) .e5-flow-h { flex-direction:row; flex-wrap:nowrap; justify-content:center; align-items:stretch; }
+        :is(#etapa-5,#etapa-6) .e5-flow-h li { flex-direction:row; align-items:center; flex:0 1 auto; min-width:0; }
+        :is(#etapa-5,#etapa-6) .e5-flow-h .e5-flow-no { width:auto; padding:.45rem .7rem; font-size:.84rem; }
+        :is(#etapa-5,#etapa-6) .e5-flow-h li:not(:last-child)::after { width:20px; height:2px; margin:0 7px 0 0; flex-shrink:0; }
+        :is(#etapa-5,#etapa-6) .e5-flow-h li:not(:last-child)::before {
           bottom:auto; left:auto; right:0; top:50%; transform:translateY(-50%);
           border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:7px solid var(--muted); border-right:0;
         }
 
         /* accordions dos passos */
-        #etapa-5 .e5-step { border:1px solid var(--line); border-radius:.6rem; margin:.5rem 0; }
-        #etapa-5 .e5-step > summary {
+        :is(#etapa-5,#etapa-6) .e5-step { border:1px solid var(--line); border-radius:.6rem; margin:.5rem 0; }
+        :is(#etapa-5,#etapa-6) .e5-step > summary {
           list-style:none; display:flex; align-items:center; gap:.75rem;
           padding:.6rem 1rem; cursor:pointer; user-select:none; font-weight:600; color:var(--ink);
         }
-        #etapa-5 .e5-step > summary::-webkit-details-marker { display:none; }
-        #etapa-5 .e5-step > summary::before { content:'▶'; font-size:.7rem; color:var(--muted); flex-shrink:0; transition:transform .2s; }
-        #etapa-5 .e5-step[open] > summary::before { transform:rotate(90deg); }
-        #etapa-5 .e5-step > summary:focus-visible { outline:2px solid var(--orange); outline-offset:2px; border-radius:.6rem; }
-        #etapa-5 .e5-step-num {
+        :is(#etapa-5,#etapa-6) .e5-step > summary::-webkit-details-marker { display:none; }
+        :is(#etapa-5,#etapa-6) .e5-step > summary::before { content:'▶'; font-size:.7rem; color:var(--muted); flex-shrink:0; transition:transform .2s; }
+        :is(#etapa-5,#etapa-6) .e5-step[open] > summary::before { transform:rotate(90deg); }
+        :is(#etapa-5,#etapa-6) .e5-step > summary:focus-visible { outline:2px solid var(--orange); outline-offset:2px; border-radius:.6rem; }
+        :is(#etapa-5,#etapa-6) .e5-step-num {
           display:inline-flex; align-items:center; justify-content:center;
           width:1.6rem; height:1.6rem; border-radius:50%; background:var(--orange); color:#fff;
           font-size:.78rem; font-weight:700; flex-shrink:0;
         }
-        #etapa-5 .e5-step-mom { margin-left:auto; font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
-        #etapa-5 .e5-corpo { padding:.75rem 1rem 1rem 1rem; }
-        #etapa-5 .e5-corpo h4 { margin:1.1rem 0 .4rem; }
-        #etapa-5 .e5-corpo h4:first-child { margin-top:.2rem; }
-        #etapa-5 .e5-finalidade { font-size:.92rem; color:var(--ink-2); border-bottom:1px dashed var(--line); padding-bottom:.6rem; margin-bottom:.4rem; }
-        #etapa-5 .e5-finalidade strong { color:var(--ink); }
-        #etapa-5 .e5-evid { border:1px solid var(--line); background:var(--sunk); border-radius:.5rem; padding:.55rem .9rem; margin-top:1rem; }
-        #etapa-5 .e5-evid .e5-box-label { color:var(--ink-2); }
-        #etapa-5 .e5-evid ul { margin:.2rem 0 0; padding-left:1.2rem; font-size:.9rem; }
-        #etapa-5 .e5-tree { font-family:var(--f-mono); font-size:.85rem; line-height:1.6; }
-        #etapa-5 .e5-prompt-label { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:.25rem; }
+        :is(#etapa-5,#etapa-6) .e5-step-mom { margin-left:auto; font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
+        :is(#etapa-5,#etapa-6) .e5-corpo { padding:.75rem 1rem 1rem 1rem; }
+        :is(#etapa-5,#etapa-6) .e5-corpo h4 { margin:1.1rem 0 .4rem; }
+        :is(#etapa-5,#etapa-6) .e5-corpo h4:first-child { margin-top:.2rem; }
+        :is(#etapa-5,#etapa-6) .e5-finalidade { font-size:.92rem; color:var(--ink-2); border-bottom:1px dashed var(--line); padding-bottom:.6rem; margin-bottom:.4rem; }
+        :is(#etapa-5,#etapa-6) .e5-finalidade strong { color:var(--ink); }
+        :is(#etapa-5,#etapa-6) .e5-evid { border:1px solid var(--line); background:var(--sunk); border-radius:.5rem; padding:.55rem .9rem; margin-top:1rem; }
+        :is(#etapa-5,#etapa-6) .e5-evid .e5-box-label { color:var(--ink-2); }
+        :is(#etapa-5,#etapa-6) .e5-evid ul { margin:.2rem 0 0; padding-left:1.2rem; font-size:.9rem; }
+        :is(#etapa-5,#etapa-6) .e5-tree { font-family:var(--f-mono); font-size:.85rem; line-height:1.6; }
+        :is(#etapa-5,#etapa-6) .e5-prompt-label { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:.25rem; }
 
         /* checklist */
-        #etapa-5 .e5-checklist { list-style:none; padding:0; margin:.5rem 0; }
-        #etapa-5 .e5-checklist li { padding:.4rem 0; border-bottom:1px solid var(--line); font-size:.9rem; }
-        #etapa-5 .e5-checklist li:last-child { border-bottom:none; }
-        #etapa-5 .e5-checklist label { display:flex; align-items:flex-start; gap:.6rem; cursor:pointer; }
-        #etapa-5 .e5-checklist input[type="checkbox"] { flex-shrink:0; margin-top:.15rem; accent-color:var(--orange); width:1rem; height:1rem; cursor:pointer; }
-        #etapa-5 .e5-check-grupo { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1rem 0 .1rem; }
-        #etapa-5 .e5-check-prog { font-size:.85rem; color:var(--ink-2); margin:.25rem 0 0; }
+        :is(#etapa-5,#etapa-6) .e5-checklist { list-style:none; padding:0; margin:.5rem 0; }
+        :is(#etapa-5,#etapa-6) .e5-checklist li { padding:.4rem 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+        :is(#etapa-5,#etapa-6) .e5-checklist li:last-child { border-bottom:none; }
+        :is(#etapa-5,#etapa-6) .e5-checklist label { display:flex; align-items:flex-start; gap:.6rem; cursor:pointer; }
+        :is(#etapa-5,#etapa-6) .e5-checklist input[type="checkbox"] { flex-shrink:0; margin-top:.15rem; accent-color:var(--orange); width:1rem; height:1rem; cursor:pointer; }
+        :is(#etapa-5,#etapa-6) .e5-check-grupo { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:1rem 0 .1rem; }
+        :is(#etapa-5,#etapa-6) .e5-check-prog { font-size:.85rem; color:var(--ink-2); margin:.25rem 0 0; }
 
         /* transição e registro */
-        #etapa-5 .e5-transicao { border:2px solid var(--orange); border-radius:.7rem; padding:1rem 1.2rem; margin:1.5rem 0 1rem; background:var(--surface); }
-        #etapa-5 .e5-transicao h3 { margin-top:.1rem; }
-        #etapa-5 .e5-registro { border:1.5px solid var(--line); border-radius:.7rem; padding:1rem 1.2rem; margin:1rem 0; background:var(--sunk); }
-        #etapa-5 .e5-registro h3 { margin-top:.1rem; }
-        #etapa-5 .e5-transicao p, #etapa-5 .e5-registro p { margin:0 0 .6rem; }
-        #etapa-5 .e5-transicao p:last-child { margin-bottom:0; }
-        #etapa-5 .e5-cta { display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1.2rem; border-radius:.5rem; background:var(--orange-ink); color:var(--paper); font-weight:700; font-size:.9rem; text-decoration:none; margin:.6rem 0 .2rem; }
-        #etapa-5 .e5-cta:hover { text-decoration:underline; text-underline-offset:3px; }
-        #etapa-5 .e5-cta:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
+        :is(#etapa-5,#etapa-6) .e5-transicao { border:2px solid var(--orange); border-radius:.7rem; padding:1rem 1.2rem; margin:1.5rem 0 1rem; background:var(--surface); }
+        :is(#etapa-5,#etapa-6) .e5-transicao h3 { margin-top:.1rem; }
+        :is(#etapa-5,#etapa-6) .e5-registro { border:1.5px solid var(--line); border-radius:.7rem; padding:1rem 1.2rem; margin:1rem 0; background:var(--sunk); }
+        :is(#etapa-5,#etapa-6) .e5-registro h3 { margin-top:.1rem; }
+        :is(#etapa-5,#etapa-6) .e5-transicao p, :is(#etapa-5,#etapa-6) .e5-registro p { margin:0 0 .6rem; }
+        :is(#etapa-5,#etapa-6) .e5-transicao p:last-child { margin-bottom:0; }
+        :is(#etapa-5,#etapa-6) .e5-cta { display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1.2rem; border-radius:.5rem; background:var(--orange-ink); color:var(--paper); font-weight:700; font-size:.9rem; text-decoration:none; margin:.6rem 0 .2rem; }
+        :is(#etapa-5,#etapa-6) .e5-cta:hover { text-decoration:underline; text-underline-offset:3px; }
+        :is(#etapa-5,#etapa-6) .e5-cta:focus-visible { outline:2px solid var(--orange); outline-offset:3px; }
 
         @media(max-width:760px){
-          #etapa-5 .e5-flow-h { flex-direction:column; align-items:center; }
-          #etapa-5 .e5-flow-h li { flex-direction:column; }
-          #etapa-5 .e5-flow-h .e5-flow-no { width:260px; }
-          #etapa-5 .e5-flow-h li:not(:last-child)::after { width:2px; height:22px; margin:0 0 6px 0; }
-          #etapa-5 .e5-flow-h li:not(:last-child)::before {
+          :is(#etapa-5,#etapa-6) .e5-flow-h { flex-direction:column; align-items:center; }
+          :is(#etapa-5,#etapa-6) .e5-flow-h li { flex-direction:column; }
+          :is(#etapa-5,#etapa-6) .e5-flow-h .e5-flow-no { width:260px; }
+          :is(#etapa-5,#etapa-6) .e5-flow-h li:not(:last-child)::after { width:2px; height:22px; margin:0 0 6px 0; }
+          :is(#etapa-5,#etapa-6) .e5-flow-h li:not(:last-child)::before {
             top:auto; right:auto; bottom:0; left:50%; transform:translateX(-50%);
             border-left:6px solid transparent; border-right:6px solid transparent; border-top:7px solid var(--muted); border-bottom:0;
           }
         }
         @media(max-width:640px){
-          #etapa-5 .e5-moments { grid-template-columns:1fr; }
-          #etapa-5 .e5-flow .e5-flow-no { width:100%; }
-          #etapa-5 .e5-flow li { align-self:stretch; }
-          #etapa-5 .e5-step-mom { display:none; }
+          :is(#etapa-5,#etapa-6) .e5-moments { grid-template-columns:1fr; }
+          :is(#etapa-5,#etapa-6) .e5-flow .e5-flow-no { width:100%; }
+          :is(#etapa-5,#etapa-6) .e5-flow li { align-self:stretch; }
+          :is(#etapa-5,#etapa-6) .e5-step-mom { display:none; }
         }
+      
+        /* etapa 6: card do construtor */
+        #etapa-6 .e6-construtor { border:2px solid var(--orange); border-radius:.7rem; padding:1rem 1.2rem; margin:1.5rem 0; background:var(--surface); }
+        #etapa-6 .e6-construtor h3 { margin:.2rem 0 .5rem; }
+        #etapa-6 .e6-construtor-nota { font-size:.92rem; color:var(--ink-2); }
+        #etapa-6 .e6-crono td:first-child { white-space:nowrap; font-weight:700; }
       </style>
 
       <div class="abre">
@@ -4925,7 +4929,7 @@ a segurança do código.</code></pre>
             <h3>Da decisão de segurança ao tratamento dos achados</h3>
             <p>Nesta etapa, sua equipe investigou como análises de segurança podem ser automatizadas e como seus resultados contribuem para decisões sobre alterações de código.</p>
             <p>A investigação também demonstrou que a revisão contextual continua necessária, especialmente diante de requisitos de negócio e condições que não são plenamente cobertas pelas ferramentas.</p>
-            <p>Na <a href="#etapa-6">Etapa 6</a>, avançaremos para o tratamento das vulnerabilidades identificadas, a investigação das causas, a validação de correções, os testes de segurança e a prevenção de regressões.</p>
+            <p>O último encontro será dedicado à consolidação dos conhecimentos sobre remediação, validação e comunicação de resultados, seguido da <a href="#etapa-6">defesa técnica</a> das auditorias realizadas.</p>
             <p>Preserve as evidências, os registros e as decisões produzidas nesta atividade. Não inicie a implementação das correções nesta etapa.</p>
           </div>
 
@@ -4964,68 +4968,253 @@ a segurança do código.</code></pre>
       <div class="abre">
         <span class="num">6</span>
         <p class="eyebrow">Etapa 6</p>
-        <h2>Correções, testes e auditoria integrada</h2>
-        <p class="enc">Pergunta orientadora: como demonstrar que uma correção funcionou?</p>
+        <h2>Consolidação e defesa técnica da auditoria</h2>
+        <p class="enc">Pergunta orientadora: como defender decisões de segurança a partir de evidências técnicas, considerando os riscos, as limitações e as possibilidades de tratamento dos problemas identificados?</p>
       </div>
       <article class="cap">
         <div class="pagina">
 
-          <p>Encontrar uma falha e alterar uma função são atividades diferentes de comprovar que o problema foi remediado. A validação precisa confrontar o comportamento anterior e posterior em cenários de sucesso e de negação de acesso. Também é necessário identificar riscos que permanecem fora da cobertura dos testes.</p>
+          <!-- 1. Contextualização -->
+          <h3>O último encontro</h3>
+          <p>A Etapa 6 encerra a investigação desenvolvida ao longo da disciplina. Ela não é uma nova etapa de produção: é o momento de consolidar os conhecimentos e de defender tecnicamente o trabalho que a equipe realizou nas Etapas 1 a 5.</p>
+          <p>O sexto encontro acontece na <strong>terça-feira, 15/12/2026, das 18h30 às 22h00</strong>, e é dividido em dois momentos.</p>
 
-          <h3>Percurso de correção e validação</h3>
-          <ol class="passos">
-            <li><strong>Priorize:</strong> selecione problemas com justificativa de risco e critérios que possam ser verificados.</li>
-            <li><strong>Preserve a linha de base:</strong> identifique o commit da versão inicial e a evidência anterior à correção.</li>
-            <li><strong>Crie uma branch ou Pull Request:</strong> implemente a alteração de forma localizada, respeitando as camadas e os requisitos de negócio.</li>
-            <li><strong>Execute testes positivos e negativos:</strong> um acesso legítimo deve continuar funcionando e o acesso indevido deve ser recusado. Verifique estados e organização quando aplicáveis.</li>
-            <li><strong>Reexecute análises relevantes:</strong> quando a ferramenta estiver disponível, repita a varredura e compare resultados no mesmo escopo e com regras declaradas.</li>
-            <li><strong>Registre antes e depois:</strong> indique commits, entradas, papéis, resposta esperada, resposta observada e diferenças.</li>
-            <li><strong>Avalie o risco residual:</strong> descreva quais cenários não foram cobertos, quais dependências ou integrações não foram verificadas e o que seria necessário em uma auditoria de produção.</li>
-            <li><strong>Consolide o relatório:</strong> apresente escopo, método, resultados, comparação, correções e conclusões sustentadas por evidências.</li>
-          </ol>
+          <div class="e5-moments">
+            <div class="e5-moment">
+              <span class="e5-moment-num">1</span>
+              <p class="e5-moment-title">Exposição e consolidação dos conhecimentos</p>
+              <p>Fundamentação sobre auditoria, causa raiz, remediação, validação, testes de regressão, riscos residuais e comunicação de resultados, com a demonstração do construtor interativo de relatórios.</p>
+              <p class="e5-moment-passos">18h30 às 20h00 · até 1h30</p>
+            </div>
+            <div class="e5-moment">
+              <span class="e5-moment-num">2</span>
+              <p class="e5-moment-title">Defesa técnica das auditorias</p>
+              <p>Apresentação de cada equipe em breakout room do Zoom: 10 minutos de apresentação e 5 minutos de questionamentos e feedback do professor.</p>
+              <p class="e5-moment-passos">A partir das 20h10 · 15 minutos por equipe</p>
+            </div>
+          </div>
 
-          <h3>Exemplo de validação independente do projeto</h3>
-          <p>Uma API fictícia de anotação privada recebeu uma correção de autorização. A equipe precisa demonstrar duas condições: o autor ainda consegue abrir sua própria anotação, e outra pessoa autenticada não consegue acessá-la.</p>
+          <div class="e5-alerta" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <p>Não há nova entrega documental na Etapa 6. A defesa utiliza os materiais, registros e evidências que a equipe já produziu.</p>
+          </div>
 
-          <div class="tab">
-            <table>
-              <thead>
-                <tr><th>Cenário genérico</th><th>Antes</th><th>Depois esperado</th><th>O que a evidência precisa demonstrar</th></tr>
-              </thead>
+          <div class="e5-box">
+            <p class="e5-box-label">O que não é necessário nesta etapa</p>
+            <p>Relatório final adicional ou arquivo <code>06_relatorio_final.md</code>; implementação de correções; execução de novos testes; novas análises Semgrep ou CodeQL; criação de branches ou Pull Requests; apresentação em slides; preenchimento do construtor de relatórios; submissão de novos arquivos no Moodle ou no Google Forms.</p>
+          </div>
+
+          <h3>Registros produzidos ao longo da disciplina</h3>
+          <p>A defesa se apoia nos registros das etapas anteriores. A estrutura reúne seis arquivos Markdown, uma revisão formal no Pull Request da Aula 5 e a defesa técnica do último encontro.</p>
+          <div class="e5-tbl-wrap">
+            <table class="e5-tbl">
+              <thead><tr><th>Etapa</th><th>Registro</th><th>Finalidade</th></tr></thead>
               <tbody>
-                <tr><td>Proprietário acessa seu recurso</td><td>Permitido</td><td>Permitido</td><td>Funcionalidade legítima preservada</td></tr>
-                <tr><td>Outro usuário acessa recurso privado</td><td>Permitido indevidamente, se falha confirmada</td><td>Negado</td><td>Política de acesso aplicada</td></tr>
-                <tr><td>Usuário sem login acessa rota privada</td><td>Negado</td><td>Negado</td><td>Autenticação continua exigida</td></tr>
+                <tr><td>1</td><td><code>entregas/01_inventario.md</code></td><td>Reconhecimento da API, requisitos e hipóteses iniciais.</td></tr>
+                <tr><td>2</td><td><code>entregas/02_revisao_manual.md</code></td><td>Revisão manual, achados, evidências e revisão cruzada.</td></tr>
+                <tr><td>3</td><td><code>entregas/03_semgrep.md</code></td><td>Análise estática, triagem de ocorrências e criação de regra própria.</td></tr>
+                <tr><td>4</td><td><code>entregas/04_fluxo_codeql.md</code></td><td>Investigação de fluxo de dados e adaptação de consultas com auxílio de IA.</td></tr>
+                <tr><td>5</td><td><code>entregas/05_matriz.md</code></td><td>Comparação das técnicas de análise e classificação dos achados.</td></tr>
+                <tr><td>5</td><td><code>entregas/05_pipeline.md</code></td><td>Investigação do pipeline e fundamentação da decisão de segurança.</td></tr>
+                <tr><td>5</td><td>Revisão no Pull Request</td><td>Registro formal da decisão da equipe no GitHub.</td></tr>
+                <tr><td>6</td><td>Defesa técnica</td><td>Apresentação e discussão dos resultados produzidos anteriormente, sem novo arquivo obrigatório.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>As evidências complementares já pedidas nas etapas anteriores, como regras Semgrep, consultas CodeQL, registros de execução, commits e referências, continuam válidas e podem ser mostradas na defesa. Esta consolidação não cria exigências retroativas.</p>
+
+          <!-- 2 e 3. Preparação e conteúdos -->
+          <h3>Preparação da defesa técnica</h3>
+          <p>Use os cinco passos abaixo para organizar a preparação. Eles indicam o que a equipe precisa conseguir explicar, não novos documentos a produzir.</p>
+
+          <details class="e5-step" id="e6-passo-1">
+            <summary><span class="e5-step-num">1</span> Recuperar os materiais produzidos</summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> reunir a base de evidências da defesa.</p>
+              <p>Consulte:</p>
+              <ul>
+                <li><code>entregas/01_inventario.md</code>;</li>
+                <li><code>entregas/02_revisao_manual.md</code>;</li>
+                <li><code>entregas/03_semgrep.md</code>;</li>
+                <li><code>entregas/04_fluxo_codeql.md</code>;</li>
+                <li><code>entregas/05_matriz.md</code>;</li>
+                <li><code>entregas/05_pipeline.md</code>;</li>
+                <li>o Pull Request didático da Aula 5 e a revisão formal registrada pela equipe;</li>
+                <li>as evidências, regras, consultas e relatórios disponíveis.</li>
+              </ul>
+              <p>Esses materiais constituem a base da defesa. Não é necessário reproduzi-los nem consolidá-los em um novo arquivo.</p>
+            </div>
+          </details>
+
+          <details class="e5-step" id="e6-passo-2">
+            <summary><span class="e5-step-num">2</span> Selecionar os principais resultados</summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> escolher os achados e resultados mais relevantes para os dez minutos de apresentação.</p>
+              <p>Para cada resultado selecionado, a equipe deve conseguir explicar:</p>
+              <ul>
+                <li>qual condição foi identificada e qual requisito está relacionado;</li>
+                <li>onde a condição aparece no código e qual versão foi analisada;</li>
+                <li>quais evidências sustentam a interpretação e qual técnica contribuiu para a investigação;</li>
+                <li>qual é a classificação do achado e seu possível impacto.</li>
+              </ul>
+              <p>Não existe quantidade mínima de vulnerabilidades confirmadas, e não é preciso apresentar todos os achados no tempo disponível.</p>
+            </div>
+          </details>
+
+          <details class="e5-step" id="e6-passo-3">
+            <summary><span class="e5-step-num">3</span> Revisar a comparação das técnicas</summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> retomar os resultados da revisão manual, do Semgrep e do CodeQL.</p>
+              <p>Durante a defesa, a equipe deve conseguir explicar:</p>
+              <ul>
+                <li>quais condições foram identificadas por cada abordagem e quais resultados foram complementares;</li>
+                <li>quais ocorrências exigiram investigação contextual;</li>
+                <li>quais limitações foram observadas;</li>
+                <li>como foram tratados os falsos positivos e os resultados inconclusivos;</li>
+                <li>como diferenças de escopo e de versão afetam a comparação.</li>
+              </ul>
+              <p>A IA entra como recurso auxiliar, principalmente na adaptação e na interpretação das consultas CodeQL. Não é preciso executar novas consultas ou ferramentas.</p>
+            </div>
+          </details>
+
+          <details class="e5-step" id="e6-passo-4">
+            <summary><span class="e5-step-num">4</span> Retomar a decisão de segurança da Aula 5</summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> defender a decisão registrada sobre o Pull Request didático já investigado.</p>
+              <p>A equipe deve estar preparada para explicar:</p>
+              <ul>
+                <li>o objetivo do Pull Request e as alterações submetidas;</li>
+                <li>as evidências produzidas pelo pipeline e a diferença entre ocorrências novas e preexistentes;</li>
+                <li>a interpretação dos resultados do Semgrep e a decisão do Security Gate;</li>
+                <li>a decisão humana registrada pela equipe e os argumentos técnicos que a sustentaram.</li>
+              </ul>
+              <div class="e5-box">
+                <p class="e5-box-label">Origem das evidências</p>
+                <p>O pipeline automatizado da Aula 5 utiliza Semgrep. As evidências CodeQL foram produzidas nas etapas anteriores e podem corresponder a versões diferentes do código.</p>
+              </div>
+              <p>Não é preciso baixar artefatos durante a apresentação, desde que as evidências necessárias estejam visíveis na interface do GitHub. Não registre uma nova revisão nem incorpore o Pull Request à branch principal.</p>
+            </div>
+          </details>
+
+          <details class="e5-step" id="e6-passo-5">
+            <summary><span class="e5-step-num">5</span> Refletir sobre remediação e validação</summary>
+            <div class="e5-corpo">
+              <p class="e5-finalidade"><strong>Finalidade:</strong> preparar a discussão sobre o tratamento dos problemas, com base nos conteúdos do último encontro.</p>
+              <p>O professor poderá perguntar:</p>
+              <ul>
+                <li>Qual é a provável causa técnica do problema?</li>
+                <li>Qual estratégia poderia tratar essa condição?</li>
+                <li>Qual propriedade de segurança deveria ser preservada?</li>
+                <li>Como seria possível verificar a efetividade da correção?</li>
+                <li>Quais testes positivos e negativos seriam pertinentes?</li>
+                <li>Como evitar regressões?</li>
+                <li>Quais riscos ou limitações permaneceriam?</li>
+              </ul>
+              <p>Essas perguntas fazem parte da defesa oral. Não é preciso respondê-las antes em um documento, implementar correções ou executar testes.</p>
+              <p>Se a equipe tiver feito voluntariamente alguma correção ou validação, pode apresentar as evidências, deixando claro o que é proposta, o que foi implementado e o que foi efetivamente verificado.</p>
+            </div>
+          </details>
+
+          <!-- Defesa técnica -->
+          <h3>Defesa técnica da auditoria de segurança</h3>
+          <p>Cada equipe apresenta e defende os resultados do trabalho desenvolvido ao longo da disciplina. As apresentações são individuais por equipe, em breakout rooms do Zoom, nos horários preestabelecidos: <strong>10 minutos de apresentação</strong> e <strong>5 minutos de questionamentos e feedback do professor</strong>.</p>
+          <p>Todos os integrantes devem compreender o trabalho e estar preparados para responder às perguntas. A equipe pode compartilhar diretamente os documentos Markdown, o repositório e o código-fonte, os Pull Requests, os resultados do Semgrep, as evidências CodeQL, o Job Summary do GitHub Actions, a matriz comparativa e a revisão formal registrada no Pull Request. Não é necessário criar slides nem um relatório consolidado.</p>
+
+          <p><strong>Roteiro sugerido para os 10 minutos</strong></p>
+          <div class="e5-tbl-wrap">
+            <table class="e5-tbl">
+              <thead><tr><th>Tempo</th><th>Conteúdo</th></tr></thead>
+              <tbody>
+                <tr><td>1 minuto</td><td>Contextualização, objetivo, escopo e metodologia da auditoria.</td></tr>
+                <tr><td>4 minutos</td><td>Principais achados, evidências e interpretação dos problemas identificados.</td></tr>
+                <tr><td>2 minutos</td><td>Comparação das técnicas e priorização dos riscos.</td></tr>
+                <tr><td>2 minutos</td><td>Investigação do pipeline e fundamentação da decisão sobre o Pull Request.</td></tr>
+                <tr><td>1 minuto</td><td>Limitações da auditoria, recomendações e considerações finais.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>O roteiro é uma sugestão para organizar o tempo, não uma estrutura documental obrigatória. As perguntas do professor podem abordar qualquer conteúdo da disciplina, inclusive propostas de remediação e estratégias de validação.</p>
+
+          <!-- 4. Construtor -->
+          <div class="e6-construtor">
+            <p class="e5-box-label">Ferramenta complementar</p>
+            <h3>Construtor de relatório de auditoria de segurança</h3>
+            <p>Explore uma ferramenta interativa para organizar evidências, registrar achados, documentar riscos, estruturar estratégias de remediação e elaborar relatórios técnicos de auditoria. Acompanhe a construção do documento em tempo real e exporte o conteúdo em Markdown para utilização acadêmica ou profissional.</p>
+            <p class="e6-construtor-nota"><strong>O uso do construtor é facultativo.</strong> Não é necessário preencher, exportar ou entregar um relatório adicional para concluir a disciplina.</p>
+            <a class="e5-cta" href="../aulas/aula-06.html#construtor-relatorio">Abrir construtor de relatório</a>
+          </div>
+
+          <!-- 5. Cronograma -->
+          <h3>Cronograma das apresentações</h3>
+          <p>Cada equipe deve estar disponível no Zoom no horário correspondente.</p>
+          <div class="e5-tbl-wrap">
+            <table class="e5-tbl e6-crono">
+              <thead><tr><th>Horário</th><th>Equipe</th></tr></thead>
+              <tbody>
+                <tr><td>20h10 a 20h25</td><td>Equipe 01</td></tr>
+                <tr><td>20h25 a 20h40</td><td>Equipe 02</td></tr>
+                <tr><td>20h40 a 20h55</td><td>Equipe 03</td></tr>
+                <tr><td>20h55 a 21h10</td><td>Equipe 05</td></tr>
+                <tr><td>21h10 a 21h25</td><td>Equipe 06</td></tr>
+                <tr><td>21h25 a 21h40</td><td>Equipe 09</td></tr>
+                <tr><td>21h40 a 21h55</td><td>Equipe 14</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="q cuidado">
-            <p class="rot">Atenção</p>
-            <p>Não transforme essa tabela em um suposto resultado da API da disciplina. Ela é um <strong>modelo de raciocínio</strong>; o relatório real deve conter apenas os resultados efetivamente coletados pela equipe.</p>
-          </div>
-
-          <h3>O registro esperado</h3>
-          <p>O arquivo <code>entregas/06_relatorio_final.md</code>, ou documento equivalente aceito no Moodle, sintetiza a auditoria. Ele deve apontar a versão inicial e a versão corrigida, evidências por achado, matriz comparativa, decisões de remediação, testes, limitações e referências. O repositório da equipe deve permitir localizar os commits e Pull Requests correspondentes.</p>
-
-          <h3>Critérios de conclusão</h3>
-          <p>O relatório não promete "segurança total". Ele demonstra o que foi efetivamente inspecionado, identifica as verificações executadas, mostra a qualidade das correções selecionadas e declara os riscos residuais e as incertezas da análise.</p>
+          <!-- 6. Checklist -->
+          <h3>Checklist de preparação</h3>
+          <p>Use a lista para acompanhar a preparação da equipe. Ela não envia dados nem registra uma entrega.</p>
+          <ul class="e5-checklist e6-checklist">
+            <li><label><input type="checkbox"> Localizamos os documentos produzidos nas Etapas 1 a 5.</label></li>
+            <li><label><input type="checkbox"> Selecionamos os principais achados da auditoria.</label></li>
+            <li><label><input type="checkbox"> Conseguimos localizar os arquivos e trechos de código relacionados.</label></li>
+            <li><label><input type="checkbox"> Conseguimos explicar os requisitos de segurança investigados.</label></li>
+            <li><label><input type="checkbox"> Conseguimos justificar as classificações atribuídas aos achados.</label></li>
+            <li><label><input type="checkbox"> Compreendemos as diferenças entre revisão manual, Semgrep e CodeQL.</label></li>
+            <li><label><input type="checkbox"> Revisamos os resultados do pipeline da Aula 5.</label></li>
+            <li><label><input type="checkbox"> Conseguimos fundamentar a decisão registrada no Pull Request.</label></li>
+            <li><label><input type="checkbox"> Estamos preparados para discutir possíveis estratégias de remediação e validação.</label></li>
+            <li><label><input type="checkbox"> Conhecemos as limitações das análises realizadas.</label></li>
+            <li><label><input type="checkbox"> Organizamos nossa apresentação dentro dos dez minutos disponíveis.</label></li>
+            <li><label><input type="checkbox"> Confirmamos o horário de apresentação da equipe.</label></li>
+          </ul>
+          <p class="e5-check-prog" id="e6-check-prog" aria-live="polite">Preparação: 0 de 12 itens.</p>
 
         </div>
       </article>
+
+      <script>
+      (function () {
+        var e6 = document.getElementById('etapa-6');
+        if (!e6) return;
+        var boxes = e6.querySelectorAll('.e6-checklist input[type="checkbox"]');
+        var prog = document.getElementById('e6-check-prog');
+        function atualizar() {
+          var n = 0;
+          boxes.forEach(function (b) { if (b.checked) n++; });
+          if (prog) prog.textContent = 'Preparação: ' + n + ' de ' + boxes.length + ' itens.';
+        }
+        boxes.forEach(function (b) { b.addEventListener('change', atualizar); });
+        atualizar();
+      })();
+      </script>
     </section>
 
     <!-- SEÇÃO 13: ENTREGAS -->
     <section id="entregas">
       <div class="abre">
         <p class="eyebrow">Avaliação</p>
-        <h2>Entregas formais</h2>
-        <p class="enc">Duas entregas formais registradas no Moodle. As seis etapas organizam o desenvolvimento, não seis avaliações independentes.</p>
+        <h2>Registros, entregas e defesa técnica</h2>
+        <p class="enc">As Etapas 1 a 5 produzem os registros e entregas do trabalho. A Etapa 6 encerra a disciplina com a defesa técnica, sem nova entrega documental.</p>
       </div>
       <article class="cap">
         <div class="pagina">
 
-          <p>O projeto possui <strong>duas entregas formais</strong>, registradas no Moodle. As seis etapas organizam o desenvolvimento, mas não correspondem a seis avaliações independentes. Os documentos escritos e o código versionado no GitHub servem como evidência do mesmo trabalho. Os prazos concretos e eventuais orientações adicionais são os informados no Moodle.</p>
+          <h3>Registros e entregas das Etapas 1 a 5</h3>
+          <p>Os documentos, atividades e evidências produzidos ao longo da disciplina seguem as orientações e os canais de registro de cada etapa, incluindo a revisão manual parcial e os registros de acompanhamento. As seis etapas organizam o desenvolvimento, mas não correspondem a seis avaliações independentes. Os documentos escritos e o código versionado no GitHub servem como evidência do mesmo trabalho.</p>
+          <h3>Defesa técnica final</h3>
+          <p>No último encontro, cada equipe apresenta e defende os resultados da auditoria com base nos materiais já produzidos. Não há submissão de relatório final nem nova entrega documental associada à Etapa 6.</p>
 
           <div class="entregas-duas">
             <div class="entrega-card destaque-entrega">
@@ -5046,22 +5235,12 @@ a segurança do código.</code></pre>
               <p><strong>Procedimento:</strong> salve e faça commit no repositório privado, copie a URL e o hash do commit e envie na atividade oficial no Moodle.</p>
             </div>
             <div class="entrega-card">
-              <h3>Entrega formal 2: Auditoria integrada final</h3>
-              <p><strong>Quando no percurso:</strong> ao concluir a sexta etapa, conforme a atividade de entrega final no Moodle.</p>
-              <p><strong>Objetivo:</strong> apresentar uma visão consolidada do sistema auditado, os resultados de diferentes técnicas, as decisões de priorização e as correções que foram efetivamente implementadas e verificadas.</p>
-              <p><strong>Materiais principais:</strong> relatório <code>entregas/06_relatorio_final.md</code> (ou PDF equivalente), matriz comparativa, evidências de execução e/ou relatórios fornecidos, código atualizado, commits e Pull Requests pertinentes.</p>
-              <p>O relatório deve reunir <strong>oito partes</strong>:</p>
-              <ol>
-                <li>Identificação, objetivo e escopo.</li>
-                <li>Requisitos de segurança e contexto.</li>
-                <li>Metodologia realmente empregada.</li>
-                <li>Achados e evidências.</li>
-                <li>Comparação crítica.</li>
-                <li>Priorização, correções e regressões.</li>
-                <li>Riscos residuais e conclusão.</li>
-                <li>Referências.</li>
-              </ol>
-              <p><strong>Procedimento:</strong> finalize a documentação e faça commit no repositório. Acesse a atividade de auditoria integrada final no Moodle e envie os arquivos e links indicados.</p>
+              <h3>Encerramento avaliativo: Defesa técnica da auditoria</h3>
+              <p><strong>Finalidade:</strong> demonstrar o domínio técnico da equipe sobre os achados, as evidências, as classificações, a comparação das técnicas e a decisão de segurança, além da compreensão de possíveis estratégias de remediação e validação.</p>
+              <p><strong>Materiais de referência:</strong> os registros já produzidos (<code>01_inventario.md</code> a <code>05_pipeline.md</code>), a revisão formal no Pull Request da Aula 5, o repositório, o código-fonte e as evidências das ferramentas. Nenhum novo arquivo é exigido.</p>
+              <p><strong>Formato e duração:</strong> apresentação por equipe em breakout room do Zoom, no último encontro: 10 minutos de apresentação e 5 minutos de questionamentos e feedback. Não é necessário preparar slides.</p>
+              <p><strong>Questionamentos do professor:</strong> podem abordar qualquer conteúdo desenvolvido na disciplina, inclusive causas, estratégias de remediação, testes de validação e riscos residuais.</p>
+              <p><strong>Critérios gerais:</strong> domínio dos achados e evidências, fundamentação das classificações e decisões, compreensão das estratégias de tratamento e validação, comunicação técnica e reconhecimento das limitações. Consulte o roteiro na <a href="#etapa-6">Etapa 6</a>.</p>
             </div>
           </div>
 
@@ -5074,8 +5253,8 @@ a segurança do código.</code></pre>
               <tbody>
                 <tr><td><strong>Etapa de acompanhamento</strong></td><td>Registro incremental para organizar o trabalho</td><td><code>01_inventario.md</code>, <code>03_semgrep.md</code>, <code>05_matriz.md</code></td></tr>
                 <tr><td><strong>Entrega parcial formal</strong></td><td>Submissão avaliada de revisão manual, conforme Moodle</td><td><code>02_revisao_manual.md</code> com commit e link</td></tr>
-                <tr><td><strong>Entrega final formal</strong></td><td>Submissão avaliada da auditoria integrada</td><td>Relatório final, matriz, evidências e repositório/PR</td></tr>
-                <tr><td><strong>Componente da nota</strong></td><td>Critério da rubrica sobre o conjunto de evidências</td><td>Revisão manual 30%, SAST 25%, comparação 25%, correções 20%</td></tr>
+                <tr><td><strong>Defesa técnica final</strong></td><td>Apresentação e questionamentos sobre os resultados, sem nova submissão</td><td>Documentos, repositório, Pull Request e evidências já produzidos</td></tr>
+                <tr><td><strong>Componente da nota</strong></td><td>Critério da rubrica sobre o conjunto de evidências</td><td>Revisão manual 30%, SAST 25%, comparação 25%, defesa técnica 20%</td></tr>
               </tbody>
             </table>
           </div>
@@ -5110,7 +5289,7 @@ a segurança do código.</code></pre>
                 <tr><td><strong>C1. Revisão manual</strong></td><td style="text-align:right"><strong>30</strong></td><td>Compreensão dos requisitos, achados rastreáveis, testes negativos e revisão cruzada</td></tr>
                 <tr><td><strong>C2. Análise automatizada SAST</strong></td><td style="text-align:right"><strong>25</strong></td><td>Execução ou interpretação reprodutível, triagem contextual, regra Semgrep e análise CodeQL/alternativa</td></tr>
                 <tr><td><strong>C3. Comparação crítica</strong></td><td style="text-align:right"><strong>25</strong></td><td>Matriz deduplicada, avaliação de falsos positivos, lacunas de cobertura e hipóteses de IA</td></tr>
-                <tr><td><strong>C4. Correções e validação</strong></td><td style="text-align:right"><strong>20</strong></td><td>Mudanças justificadas, testes antes/depois, riscos residuais e conclusão consistente</td></tr>
+                <tr><td><strong>C4. Defesa técnica e fundamentação da auditoria</strong></td><td style="text-align:right"><strong>20</strong></td><td>Domínio dos achados e evidências, fundamentação das decisões, compreensão de remediação e validação e comunicação técnica</td></tr>
                 <tr class="rubrica-total"><td><strong>Total</strong></td><td style="text-align:right"><strong>100</strong></td><td><code>nota final = pontos obtidos / 10</code></td></tr>
               </tbody>
             </table>
@@ -5123,7 +5302,7 @@ a segurança do código.</code></pre>
 
           <p><strong>C3, comparação crítica (25 pontos):</strong> até 10 pontos por matriz que consolida o mesmo achado entre métodos sem duplicar contagens; até 8 pontos pela discussão de falsos positivos, ausências de detecção e hipóteses da IA validadas; até 7 pontos pela explicação da cobertura, alcançabilidade, limitações e complementaridade das abordagens.</p>
 
-          <p><strong>C4, correções e validação (20 pontos):</strong> até 10 pontos por correções coerentes com os requisitos, implementadas de modo controlado; até 7 pontos por testes de regressão com evidências antes e depois; até 3 pontos por registro de risco residual e qualidade do relatório final.</p>
+          <p><strong>C4, defesa técnica e fundamentação da auditoria (20 pontos):</strong> até 6 pontos pelo domínio técnico dos achados, requisitos e evidências produzidas pela equipe; até 5 pontos pela fundamentação das classificações, riscos e decisões de segurança; até 5 pontos pela compreensão das possíveis estratégias de remediação e validação; até 4 pontos pela comunicação técnica, compreensão das limitações e respostas aos questionamentos. Esses critérios são avaliados na apresentação e nos questionamentos do professor, sem depender de novos documentos, da implementação de correções ou de testes adicionais. A defesa também pode confirmar a compreensão sobre C1, C2 e C3, sem duplicar pontuação.</p>
 
           <h3>O que distingue um trabalho fundamentado</h3>
           <p>Um trabalho consistente não precisa encontrar o maior número de falhas. Ele explica <strong>o que foi inspecionado</strong>, <strong>como foi testado</strong>, <strong>qual evidência sustenta cada conclusão</strong> e <strong>o que continua desconhecido</strong>. Uma análise parcialmente inconclusiva, mas transparente e tecnicamente coerente, é mais útil que uma lista de "vulnerabilidades críticas" sem justificativa.</p>
@@ -5181,6 +5360,11 @@ a segurança do código.</code></pre>
 | A-01 | RN-XX | ... | ... | ... | Hipótese | ... |</code></pre>
           </div>
           <p>Adote uma legenda consistente: <code>identificou</code>, <code>não sinalizou</code>, <code>não executado</code>, <code>não aplicável</code> ou <code>inconclusivo</code>. Essa diferenciação impede interpretações erradas sobre a cobertura da técnica. A coluna CodeQL abrange as consultas originais e as adaptadas com apoio da IA; contribuições da IA, quando houver, são registradas na explicação.</p>
+
+          <div class="q confere">
+            <p class="rot">Recursos complementares</p>
+            <p>Os Modelos 4 e 5, relacionados à remediação, à validação e ao relatório, são recursos complementares de aprendizagem e de uso profissional. Não são entregáveis obrigatórios. Para montar um relatório completo, use também o <a href="../aulas/aula-06.html#construtor-relatorio">construtor interativo de relatório de auditoria</a>, de uso facultativo.</p>
+          </div>
 
           <h3>Modelo 4. Comparação antes/depois</h3>
           <div class="pre-wrap">
@@ -5268,7 +5452,7 @@ a segurança do código.</code></pre>
             <li>
               <details>
                 <summary>Preciso fazer upload dos seis arquivos de etapa no Moodle?</summary>
-                <p>Não como seis avaliações independentes. O percurso possui registros intermediários, mas <strong>duas entregas formais</strong> estão previstas: revisão manual parcial e auditoria final integrada. O Moodle especifica o que deve ser anexado em cada uma. Os registros intermediários ajudam a organizar as evidências que serão utilizadas nelas.</p>
+                <p>Não como seis avaliações independentes. Cada etapa de 1 a 5 indica seus registros e o canal de registro correspondente, incluindo a revisão manual parcial. A Etapa 6 é a defesa técnica desses resultados e não tem nova submissão.</p>
               </details>
             </li>
             <li>
@@ -5311,6 +5495,54 @@ a segurança do código.</code></pre>
               <details>
                 <summary>Uma resposta gerada por IA pode ser usada como evidência empírica?</summary>
                 <p>Não, isoladamente. A IA pode levantar hipóteses e ajudar a organizar testes. Para afirmar que uma vulnerabilidade foi reproduzida, documente o código e/ou a execução realizada. Se o teste não foi executado, declare essa limitação.</p>
+              </details>
+            </li>
+                      <li>
+              <details>
+                <summary>Preciso entregar um relatório final na Aula 6?</summary>
+                <p>Não. O último encontro será destinado à consolidação dos conhecimentos e à defesa técnica das atividades desenvolvidas anteriormente.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Preciso implementar as correções?</summary>
+                <p>Não. Os estudantes deverão compreender possíveis estratégias de tratamento e ser capazes de discuti-las durante a defesa.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Preciso executar novos testes ou análises?</summary>
+                <p>Não. As evidências produzidas nas etapas anteriores serão utilizadas como base da apresentação.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Preciso preencher o construtor de relatórios?</summary>
+                <p>Não. O construtor é uma ferramenta complementar, disponível para aprendizagem e utilização profissional futura.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Preciso preparar slides?</summary>
+                <p>Não. A equipe poderá apresentar diretamente seus documentos, código-fonte, Pull Requests e evidências.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Preciso criar um novo Pull Request?</summary>
+                <p>Não. Utilize os Pull Requests e registros já produzidos durante a disciplina.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Como será realizada a avaliação final?</summary>
+                <p>Por meio da análise dos trabalhos desenvolvidos nas etapas anteriores e da defesa técnica, conforme os critérios de avaliação estabelecidos.</p>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>Preciso registrar uma nova entrega após a apresentação?</summary>
+                <p>Não. A Etapa 6 não possui uma nova submissão documental.</p>
               </details>
             </li>
           </ul>

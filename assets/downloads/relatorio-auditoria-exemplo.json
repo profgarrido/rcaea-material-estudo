@@ -1,0 +1,402 @@
+{
+  "schema": "rcaea-relatorio-auditoria",
+  "versao": 2,
+  "modelo": "disciplina",
+  "observacao": "Arquivo demonstrativo do construtor de relatório de auditoria (Aula 6). Todos os conteúdos estão marcados como exemplo a revisar. Não contém resultados reais, credenciais ou dados pessoais. Pontuação, vetor e severidade CVSS em \"calculado\" são informativos: o construtor os recalcula a partir das métricas na importação.",
+  "campos": {
+    "titulo": "Relatório técnico de auditoria de segurança: case-auditoria-api (exemplo demonstrativo)",
+    "sistema": "case-auditoria-api: API REST multi-tenant de gerenciamento de pedidos, usuários e relatórios",
+    "organizacao": "Equipe XX (substituir pelo número da equipe)",
+    "responsaveis": "Informar os integrantes responsáveis pela auditoria",
+    "periodo": "Encontros 1 a 6 da disciplina (informar as datas efetivas das análises)",
+    "versaoDoc": "1.0 (rascunho de exemplo)",
+    "repositorio": "https://github.com/appsec-labs-cesar-school/ (completar com o repositório da equipe)",
+    "objetivo": "Identificar e avaliar vulnerabilidades e padrões de risco na API case-auditoria-api por meio de revisão manual, Semgrep e CodeQL, comparar a contribuição de cada técnica e propor tratamentos e procedimentos de validação fundamentados nas evidências produzidas pela equipe.",
+    "escopoIncluido": "Módulos auth, users, orders e reports.\nCamadas de routes, middlewares, controllers, services e repositories.\nRequisitos de negócio RN-01 a RN-09.\nWorkflow de segurança do Pull Request didático da Etapa 5.",
+    "escopoExcluido": "Infraestrutura de implantação, configuração do PostgreSQL em produção, dependências de terceiros não analisadas e testes dinâmicos com a API em execução, salvo quando realizados e registrados pela equipe.",
+    "commits": "Informar a branch e o hash do commit analisado em cada etapa: revisão manual, Semgrep, CodeQL e Pull Request da Etapa 5. Se as versões forem diferentes, registrar a diferença.",
+    "resumoExecutivo": "Exemplo de estrutura: em poucas linhas, informe o escopo analisado, quantos achados foram confirmados e quantos permanecem como hipótese, os principais riscos e a situação do tratamento. Substitua este texto pelos resultados reais da equipe.",
+    "descricao": "Duas organizações fictícias utilizam a mesma API para gerenciar solicitações de compra. Cada pessoa pertence a uma organização e recebe um papel de acesso (CUSTOMER, APPROVER ou MANAGER). Há relatórios e exportações que devem incluir apenas dados da organização autenticada.",
+    "arquitetura": "Arquitetura em camadas: routes e middlewares (autenticação, validação e autorização geral), controllers (adaptação de entrada e resposta HTTP), services (regras de negócio e políticas contextuais) e repositories (acesso a dados), com Prisma ORM sobre PostgreSQL.",
+    "tecnologias": "Node.js, TypeScript, Express, Prisma, PostgreSQL, JWT e Zod.",
+    "versoes": "Registrar as versões efetivamente utilizadas: Node.js (o laboratório exige a versão 22 ou posterior), dependências do package.json do commit analisado e versões do Semgrep e do CodeQL.",
+    "dependencias": "Registrar as dependências relevantes para segurança a partir do package.json do commit analisado, como as bibliotecas de autenticação JWT, validação e acesso a dados.",
+    "ambiente": "Análise estática local (VS Code, Semgrep e CodeQL) e investigação do workflow de segurança no GitHub Actions. A análise estática não exige iniciar a API, o Docker ou o PostgreSQL.",
+    "configuracoes": "Regras Semgrep em rules/ (classroom.yml e regra própria da equipe).\nConsultas CodeQL em codeql/queries/ (01-sql-bruto.ql a 05-schema-permissivo.ql) e versões adaptadas com auxílio de IA.\nWorkflow de segurança em .github/workflows/ (confirmar o nome do arquivo no repositório).",
+    "requisitos": "RN-01 a RN-09: autenticação, autorização por papel, isolamento organizacional, criação e alteração de pedidos, campos protegidos, aprovação, estados do pedido e relatórios restritos à organização.",
+    "regrasNegocio": "Exemplo: RN-07, aprovar exige papel APPROVER ou MANAGER, organização correta e status PENDING. Listar as regras efetivamente investigadas pela equipe.",
+    "metManual": "Percurso por routes, controllers, services e repositories a partir de cada requisito RN, com registro de achados e hipóteses em entregas/02_revisao_manual.md.",
+    "metSemgrep": "Execução das regras de rules/classroom.yml e de regra própria da equipe, com triagem contextual dos resultados registrada em entregas/03_semgrep.md.",
+    "metCodeql": "Execução das consultas 01 a 05 disponibilizadas e de consultas adaptadas, com resultados e validação técnica registrados em entregas/04_fluxo_codeql.md.",
+    "metIa": "Uso auxiliar na adaptação das consultas CodeQL. As sugestões foram validadas pela equipe e registradas em entregas/04_fluxo_codeql.md. A IA não é tratada como técnica independente de detecção.",
+    "metPipeline": "Investigação do workflow do Pull Request didático da Etapa 5 (gatilhos, permissões, jobs, logs, artefatos e decisão do Security Gate), registrada em entregas/05_pipeline.md. O pipeline da Aula 5 executa Semgrep; o CodeQL não faz parte dele.",
+    "criterios": "Vulnerabilidade confirmada, hipótese em investigação, ocorrência relevante para revisão, falso positivo e não conclusivo, conforme os critérios trabalhados nas Aulas 3 a 5. Risco avaliado pela matriz qualitativa da Aula 5 (impacto e possibilidade de exploração), com confiança informada separadamente. Fraquezas classificadas pelo catálogo CWE e severidade técnica estimada pelo CVSS 4.0 (CVSS-B), sem substituir a avaliação de risco.",
+    "procValidacao": "Planejados: testes negativos e positivos por requisito afetado, reanálise com as mesmas regras e consultas e revisão manual da alteração. Registrar como executado somente o que tiver evidência.",
+    "naoTratados": "Listar os achados sem tratamento no período da auditoria, com prioridade e encaminhamento.",
+    "remanescentes": "Exemplo de estrutura: descreva o que permaneceria em aberto mesmo após o tratamento proposto, como rotas semelhantes ainda não revisadas.",
+    "hipoteses": "ACH-01 e ACH-02 permanecem como hipóteses neste exemplo: dependem de confirmação do fluxo completo e dos testes planejados T-01 a T-03.",
+    "limFerramentas": "As regras Semgrep e as consultas CodeQL utilizadas avaliam padrões específicos e não verificam todas as regras de negócio. Ausência de alerta não demonstra ausência de vulnerabilidade.",
+    "limEscopo": "Registrar os módulos, rotas e requisitos que não foram investigados.",
+    "limAmbiente": "Exemplo de estrutura: a análise foi estática; a API não foi executada, portanto nenhum comportamento em execução foi observado.",
+    "ausencia": "Os testes T-01, T-02 e T-03 estão planejados e não foram executados neste exemplo.",
+    "compensatorios": "Registrar apenas controles compensatórios existentes e verificados. Nenhum foi verificado neste exemplo.",
+    "futuras": "Registrar investigações recomendadas, como reanálise após correções e testes de autorização para todos os papéis.",
+    "sintese": "Exemplo de estrutura: resuma, por técnica e por achado, o que foi identificado, o que foi descartado e o que permanece inconclusivo. Este arquivo não contém resultados reais.",
+    "principaisRiscos": "Exemplo de estrutura: liste os riscos mais relevantes com a situação de cada um (hipótese, confirmado, tratado).",
+    "decisao": "Exemplo de estrutura: decisão fundamentada dentro do escopo investigado, por exemplo, não recomendar a integração enquanto as hipóteses de controle de acesso não forem verificadas.",
+    "recomendacoes": "Exemplo de estrutura: recomendações priorizadas, com a camada em que cada tratamento seria aplicado.",
+    "proximosPassos": "Exemplo de estrutura: executar os testes planejados, registrar os resultados observados e atualizar as classificações."
+  },
+  "demo": {
+    "titulo": true,
+    "sistema": true,
+    "organizacao": true,
+    "responsaveis": true,
+    "periodo": true,
+    "versaoDoc": true,
+    "repositorio": true,
+    "objetivo": true,
+    "escopoIncluido": true,
+    "escopoExcluido": true,
+    "commits": true,
+    "resumoExecutivo": true,
+    "descricao": true,
+    "arquitetura": true,
+    "tecnologias": true,
+    "versoes": true,
+    "dependencias": true,
+    "ambiente": true,
+    "configuracoes": true,
+    "requisitos": true,
+    "regrasNegocio": true,
+    "metManual": true,
+    "metSemgrep": true,
+    "metCodeql": true,
+    "metIa": true,
+    "metPipeline": true,
+    "criterios": true,
+    "procValidacao": true,
+    "naoTratados": true,
+    "remanescentes": true,
+    "hipoteses": true,
+    "limFerramentas": true,
+    "limEscopo": true,
+    "limAmbiente": true,
+    "ausencia": true,
+    "compensatorios": true,
+    "futuras": true,
+    "sintese": true,
+    "principaisRiscos": true,
+    "decisao": true,
+    "recomendacoes": true,
+    "proximosPassos": true
+  },
+  "ferramentas": [
+    {
+      "uid": "fer-01",
+      "demo": true,
+      "nome": "Semgrep",
+      "versao": "Informar (semgrep --version)",
+      "config": "rules/classroom.yml e regra própria da equipe",
+      "evidencia": "reports/semgrep.sarif; entregas/03_semgrep.md"
+    },
+    {
+      "uid": "fer-02",
+      "demo": true,
+      "nome": "CodeQL",
+      "versao": "Informar (codeql version)",
+      "config": "codeql/queries/01 a 05 e consultas adaptadas",
+      "evidencia": "entregas/04_fluxo_codeql.md"
+    },
+    {
+      "uid": "fer-03",
+      "demo": true,
+      "nome": "GitHub Actions",
+      "versao": "Não se aplica",
+      "config": "Workflow de segurança do Pull Request didático (confirmar o arquivo)",
+      "evidencia": "URL da execução do workflow; entregas/05_pipeline.md"
+    }
+  ],
+  "metodos": {
+    "manual": "Consultado por evidências anteriores",
+    "semgrep": "Consultado por evidências anteriores",
+    "codeql": "Consultado por evidências anteriores",
+    "ia": "Consultado por evidências anteriores",
+    "pipeline": "Consultado por evidências anteriores"
+  },
+  "metodosDemo": true,
+  "achados": [
+    {
+      "uid": "ach-01",
+      "demo": true,
+      "aberto": true,
+      "id": "ACH-01",
+      "titulo": "Exemplo: possível acesso a pedido de outra organização",
+      "categoria": "Controle de acesso",
+      "descricao": "Exemplo de registro. Descreva a condição observada pela equipe com base nas evidências, sem afirmar mais do que foi demonstrado.",
+      "requisito": "RN-02 e RN-03 (isolamento organizacional)",
+      "arquivo": "Informar o arquivo analisado",
+      "funcao": "Informar a função ou o método",
+      "linhas": "Informar as linhas",
+      "commit": "Informar o hash do commit",
+      "trecho": "",
+      "metodo": "Revisão manual",
+      "regra": "Não se aplica (revisão manual) ou informar a regra ou consulta",
+      "sevFerramenta": "Não se aplica (revisão manual)",
+      "condicoes": "Usuário autenticado consulta um pedido identificado por ID que pertence a outra organização.",
+      "causa": "Informar a causa técnica investigada, por exemplo a ausência de filtro por organização na consulta, se as evidências sustentarem essa conclusão.",
+      "impacto": "Alto",
+      "prob": "Média",
+      "risco": "Pendente",
+      "confianca": "Baixa",
+      "classificacao": "Hipótese em investigação",
+      "justificativa": "Exemplo: a hipótese depende da confirmação do fluxo entre controller, service e repository e de um teste negativo.",
+      "cwe": {
+        "estado": "Em investigação",
+        "principal": {
+          "id": "CWE-639",
+          "nome": "Authorization Bypass Through User-Controlled Key"
+        },
+        "relacionados": [
+          {
+            "id": "CWE-863",
+            "nome": "Incorrect Authorization"
+          }
+        ],
+        "justificativa": "Exemplo: CWE-639 é candidato se for confirmado que o identificador do pedido, controlado pelo usuário, permite acessar registros de outra organização. CWE-863 foi registrado como relacionado para discussão: a MITRE permite seu uso somente com revisão adicional, e ele só deve ser mantido se a análise indicar verificação de autorização incorreta."
+      },
+      "cvss": {
+        "estado": "Avaliação preliminar",
+        "versao": "4.0",
+        "metricas": {
+          "AV": "N",
+          "AC": "L",
+          "AT": "N",
+          "PR": "L",
+          "UI": "N",
+          "VC": "H",
+          "VI": "N",
+          "VA": "N",
+          "SC": "N",
+          "SI": "N",
+          "SA": "N"
+        },
+        "extras": "",
+        "justificativa": "Exemplo: métricas escolhidas para o cenário descrito nas premissas. Revisar cada valor após a confirmação do fluxo.",
+        "premissas": "Cenário demonstrativo, não demonstrado: supõe-se que um usuário autenticado com papel comum (PR:L) consiga, pela rede (AV:N), sem condições especiais (AC:L, AT:N) e sem interação de outra pessoa (UI:N), ler pedidos de outra organização (VC:H), sem alterar dados (VI:N) nem afetar a disponibilidade (VA:N), e sem impacto em sistemas subsequentes (SC:N, SI:N, SA:N).",
+        "contexto": "Exemplo: avaliação preliminar sobre o commit informado na Etapa 1, sem execução da API.",
+        "calculado": {
+          "vetor": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+          "pontuacao": 7.1,
+          "severidade": "High",
+          "nomenclatura": "CVSS-B"
+        }
+      },
+      "evidencias": [
+        {
+          "uid": "ev-01",
+          "tipo": "Arquivo",
+          "descricao": "Registro da revisão manual",
+          "ref": "entregas/02_revisao_manual.md"
+        }
+      ]
+    },
+    {
+      "uid": "ach-02",
+      "demo": true,
+      "aberto": false,
+      "id": "ACH-02",
+      "titulo": "Exemplo: possível alteração de campo protegido na atualização de pedido",
+      "categoria": "Validação de entrada e campos protegidos",
+      "descricao": "Exemplo de registro. Investigar se a atualização de pedido aceita campos que o requisito define como protegidos. Substituir pelo que a equipe efetivamente observou.",
+      "requisito": "RN-05 (campos protegidos)",
+      "arquivo": "Informar o arquivo analisado",
+      "funcao": "Informar a função ou o método",
+      "linhas": "Informar as linhas",
+      "commit": "Informar o hash do commit",
+      "trecho": "",
+      "metodo": "CodeQL",
+      "regra": "05-schema-permissivo.ql (confirmar se a consulta da equipe produziu resultado)",
+      "sevFerramenta": "Informar a severidade exibida pela consulta, se houver",
+      "condicoes": "Usuário autenticado envia uma atualização de pedido contendo campos que não deveria controlar.",
+      "causa": "Informar a causa técnica investigada, se as evidências a sustentarem.",
+      "impacto": "Médio",
+      "prob": "Média",
+      "risco": "Médio",
+      "confianca": "Baixa",
+      "classificacao": "Hipótese em investigação",
+      "justificativa": "Exemplo: risco qualitativo registrado pela equipe a partir da matriz da Aula 5; a confiança é baixa porque o fluxo ainda não foi verificado.",
+      "cwe": {
+        "estado": "Em investigação",
+        "principal": {
+          "id": "CWE-915",
+          "nome": "Improperly Controlled Modification of Dynamically-Determined Object Attributes"
+        },
+        "relacionados": [],
+        "justificativa": "Exemplo: candidato caso a atualização repasse ao banco atributos não permitidos. Confirmar na definição oficial."
+      },
+      "cvss": {
+        "estado": "Avaliação em andamento",
+        "versao": "4.0",
+        "metricas": {
+          "AV": "N",
+          "AC": "L",
+          "AT": "N",
+          "PR": "L",
+          "UI": "N",
+          "VC": "",
+          "VI": "",
+          "VA": "",
+          "SC": "",
+          "SI": "",
+          "SA": ""
+        },
+        "extras": "",
+        "justificativa": "Exemplo: apenas as métricas de explorabilidade foram definidas; os impactos dependem da confirmação dos campos afetados.",
+        "premissas": "",
+        "contexto": "",
+        "calculado": null
+      },
+      "evidencias": [
+        {
+          "uid": "ev-02",
+          "tipo": "Arquivo",
+          "descricao": "Registro da análise CodeQL",
+          "ref": "entregas/04_fluxo_codeql.md"
+        }
+      ]
+    }
+  ],
+  "matriz": {
+    "ach-01": {
+      "manual": "Identificado",
+      "semgrep": "Não avaliado",
+      "codeql": "Não avaliado",
+      "evidencias": "entregas/02_revisao_manual.md",
+      "interpretacao": "Exemplo: apenas a revisão manual cobriu esta condição. Preencher com base no que cada técnica efetivamente produziu.",
+      "limitacoes": "As regras e consultas utilizadas não verificam o isolamento organizacional nesta rota.",
+      "divergencia": "Registrar diferenças de versão e escopo entre as análises.",
+      "demo": true
+    },
+    "ach-02": {
+      "manual": "Não avaliado",
+      "semgrep": "Não avaliado",
+      "codeql": "Identificado",
+      "evidencias": "entregas/04_fluxo_codeql.md",
+      "interpretacao": "Exemplo: confirmar se o resultado da consulta corresponde a um fluxo real até o banco.",
+      "limitacoes": "Resultado de consulta ainda não triado manualmente.",
+      "divergencia": "",
+      "demo": true
+    }
+  },
+  "trat": {
+    "ach-01": {
+      "prioridade": "A definir",
+      "justificativa": "Exemplo: definir após a confirmação da hipótese.",
+      "causa": "Informar a causa confirmada antes de priorizar.",
+      "estrategia": "Descrever a estratégia de remediação proposta pela equipe e a camada em que seria aplicada.",
+      "alteracao": "Exemplo de recomendação, não implementada: aplicar o filtro de organização na camada responsável pela consulta.",
+      "propSeg": "Isolamento organizacional (RN-02 e RN-03)",
+      "compFunc": "Usuários continuam acessando os pedidos próprios e da própria organização, conforme o papel.",
+      "responsavel": "",
+      "prazo": "",
+      "status": "Tratamento proposto",
+      "demo": true
+    },
+    "ach-02": {
+      "prioridade": "A definir",
+      "justificativa": "",
+      "causa": "",
+      "estrategia": "Exemplo de recomendação, não implementada: restringir os campos aceitos na atualização a uma lista explícita.",
+      "alteracao": "",
+      "propSeg": "Campos protegidos (RN-05)",
+      "compFunc": "Atualizações legítimas dos campos permitidos continuam funcionando.",
+      "responsavel": "",
+      "prazo": "",
+      "status": "Tratamento proposto",
+      "demo": true
+    }
+  },
+  "testes": [
+    {
+      "uid": "tst-01",
+      "demo": true,
+      "aberto": false,
+      "id": "T-01",
+      "achado": "ach-01",
+      "propriedade": "Isolamento organizacional",
+      "tipo": "Teste negativo",
+      "precond": "Usuário CUSTOMER autenticado da organização A e pedido existente da organização B, nos dados de teste da equipe.",
+      "proc": "Requisição autenticada de consulta ao pedido da organização B.",
+      "esperado": "Acesso negado, com o código de resposta definido no contrato da API.",
+      "observado": "",
+      "evidencia": "",
+      "status": "Planejado (não executado)"
+    },
+    {
+      "uid": "tst-02",
+      "demo": true,
+      "aberto": false,
+      "id": "T-02",
+      "achado": "ach-01",
+      "propriedade": "Preservação do acesso legítimo",
+      "tipo": "Teste positivo",
+      "precond": "Usuário CUSTOMER autenticado da organização A e pedido próprio da organização A.",
+      "proc": "Requisição autenticada de consulta ao pedido próprio.",
+      "esperado": "Pedido retornado com sucesso.",
+      "observado": "",
+      "evidencia": "",
+      "status": "Planejado (não executado)"
+    },
+    {
+      "uid": "tst-03",
+      "demo": true,
+      "aberto": false,
+      "id": "T-03",
+      "achado": "ach-02",
+      "propriedade": "Campos protegidos",
+      "tipo": "Teste negativo",
+      "precond": "Usuário autenticado e pedido próprio, nos dados de teste da equipe.",
+      "proc": "Requisição de atualização incluindo um campo protegido.",
+      "esperado": "Campo protegido não é alterado e a requisição é rejeitada ou o campo é ignorado, conforme o contrato da API.",
+      "observado": "",
+      "evidencia": "",
+      "status": "Planejado (não executado)"
+    }
+  ],
+  "referencias": [
+    {
+      "uid": "ref-01",
+      "demo": true,
+      "texto": "OWASP. Secure Code Review Cheat Sheet.",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html"
+    },
+    {
+      "uid": "ref-02",
+      "demo": true,
+      "texto": "SOUPPAYA, M. et al. NIST SP 800-218: Secure Software Development Framework (SSDF) v1.1. 2022.",
+      "url": "https://doi.org/10.6028/NIST.SP.800-218"
+    },
+    {
+      "uid": "ref-03",
+      "demo": true,
+      "texto": "OWASP. Application Security Verification Standard (ASVS) 5.0.0.",
+      "url": "https://asvs.owasp.org/"
+    },
+    {
+      "uid": "ref-04",
+      "demo": true,
+      "texto": "MITRE. CWE: Common Weakness Enumeration, versão 5.0.",
+      "url": "https://cwe.mitre.org/"
+    },
+    {
+      "uid": "ref-05",
+      "demo": true,
+      "texto": "FIRST. Common Vulnerability Scoring System v4.0: Specification Document.",
+      "url": "https://www.first.org/cvss/v4.0/specification-document"
+    }
+  ],
+  "ui": {
+    "etapa": 0
+  }
+}
